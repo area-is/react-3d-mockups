@@ -13,25 +13,32 @@ breaking change can ship in a minor release, and is always listed under
   on sale since 13 November 2026, as a new kind with both retail forms:
   - **`variant="tabletop"`** (the default): the display on its stainless-steel
     hinge over the domed speaker base, with the perforated grille band and the
-    USB-C port on the back. A new `tilt` prop sets the hinge angle from 0°
-    (upright) to 55°, defaulting to 20°.
-  - **`variant="wall"`**: HomeView (Wall Mounted), the 9.8 mm slab alone.
+    USB-C port flush in it on the back. A new `tilt` prop sets the hinge angle
+    from 0° (upright) to 60°, defaulting to 20°. The display turns on a steel
+    sleeve fixed square to its back, about a point just behind it, so at full
+    tilt its top edge reaches past the back of the base, as the real one's
+    does.
+  - **`variant="wall"`**: HomeView (Wall Mounted), the 9.8 mm slab alone, with
+    its two USB-C connectors on the back.
 
   The face is Apple's published 145.5 mm square. The tabletop stands
-  173.2 × 96.0 mm when upright and 136.7 × 130.2 mm fully reclined, and the
-  model reproduces both. Within that face:
+  173.2 × 96.0 mm when upright and Apple gives 136.7 × 130.2 mm fully
+  reclined; the model is 173.2 × 96.0 and 136.7 × 130.0. Within that face:
   - the 7″ square panel is 1088 px at 220 ppi, so the default screen is
-    544 × 544, the library's first square one, and there is no `orientation`
-    prop;
+    544 × 544 (the panel at 2x; Apple has published no point size), the
+    library's first square one, and there is no `orientation` prop;
   - the panel sits behind a black glass border about 10 mm wide;
-  - the camera and microphone are at the top, a microphone is on each side,
-    and the speaker holes run round the bottom corners.
+  - the camera and a microphone are at the top, a microphone is on each side
+    and a fourth on the back, and the speaker grille runs along the bottom
+    edge and up its two corners.
 
-  The hinge, the dome and the grille are measured off Apple's spec drawings.
-  Colorways come from `HOMEVIEW_COLORWAYS[variant]`: `silver`, `starlight`,
-  `rosepink` and `spacegray` for the tabletop, `silver` and `spacegray` for the
-  wall model. Its dimensions are exported from `react-3d-mockups/core` as
-  `HOMEVIEW_DISPLAY`, `HOMEVIEW_BASE` and `HOMEVIEW_HINGE`.
+  The hinge, the dome and both grilles are measured off Apple's spec drawings
+  and the AR model on its product page. Colorways come from
+  `HOMEVIEW_COLORWAYS[variant]`: `silver`, `starlight`, `rosepink` and
+  `spacegray` for the tabletop, `silver` and `spacegray` for the wall model.
+  Its dimensions are exported from `react-3d-mockups/core` as
+  `HOMEVIEW_DISPLAY`, `HOMEVIEW_WALL`, `HOMEVIEW_BASE`, `HOMEVIEW_GRILLE` and
+  `HOMEVIEW_HINGE`.
 - **Galaxy Tab S12 Ultra.** `GalaxyTabMockup` gains `variant="tabs12ultra"`,
   announced 30 September 2026. Samsung publishes the Tab S11 Ultra's body to
   the tenth of a millimetre (326.3×208.5×5.1 mm) around the same 14.6"

@@ -1,15 +1,16 @@
 import * as React from 'react'
 import * as THREE from 'three'
-import { RoundedBox } from '@react-three/drei'
 import type { ThreeElements } from '@react-three/fiber'
 import {
   HOMEVIEW_BASE,
   HOMEVIEW_COLORWAYS,
   HOMEVIEW_DEFAULT_VARIANT,
   HOMEVIEW_DISPLAY,
+  HOMEVIEW_GRILLE,
   HOMEVIEW_HINGE,
   HOMEVIEW_STAGE_OFFSET,
   HOMEVIEW_VARIANTS,
+  HOMEVIEW_WALL,
   SCREEN_REGIONS,
   findColorway,
   homeViewTilt,
@@ -45,7 +46,7 @@ export interface HomeViewProps extends Omit<GroupProps, 'children' | 'color'>, S
   color?: string
   /**
    * How far the display tilts back on its hinge, in degrees from upright:
-   * 0 to 55, default 20. The tabletop only - the wall slab hangs flat.
+   * 0 to 60, default 20. The tabletop only - the wall slab hangs flat.
    */
   tilt?: number
   /**
@@ -56,26 +57,35 @@ export interface HomeViewProps extends Omit<GroupProps, 'children' | 'color'>, S
 }
 
 const ALUMINIUM = { metalness: 0.5, roughness: 0.42 } as const
-/** The hinge's stainless steel: brighter than the aluminium, with a satin
- * sheen rather than a mirror, which would only show the studio's dark sides. */
-const STEEL = { color: '#dfe2e6', metalness: 0.9, roughness: 0.26, envMapIntensity: 1.4 } as const
+/** The hinge's polished stainless steel: brighter than the aluminium and
+ * glossier. Only part metal to the renderer, though: a full mirror has nothing
+ * to show underneath but the studio's dark floor, where the real one reflects
+ * the pale dome and slab it sits between. */
+const STEEL = { color: '#eef0f2', metalness: 0.6, roughness: 0.3, envMapIntensity: 1.5 } as const
+/** The inside of a hole or a port. */
+const DARK = '#141518'
+/** How far the hinge's sleeve is let into the slab's back, so the two meet
+ * without a seam. */
+const SEAT = 0.01
 
 /**
- * The slab's corners as a list of points round the outline, with each one's
- * outward normal - where the speaker holes on a bottom corner's curved edge
- * go. Follows `roundedRectShape`'s quadratic corner exactly, then steps out by
- * the bevel onto the side wall the extrusion builds there.
+ * Where the display's speaker holes go: three rows along the bottom edge and
+ * on up both bottom corners, each hole with the outward normal of the wall it
+ * is in. Follows `roundedRectShape`'s quadratic corner exactly, then steps out
+ * by the bevel onto the side wall the extrusion builds there.
  */
 function speakerHoles() {
   const { body, speaker } = HOMEVIEW_DISPLAY
   const w = body.width / 2 - body.bevel
   const h = body.height / 2 - body.bevel
   const r = body.radius - body.bevel
-  // Bottom-right corner: from the side's end, through the corner, to the
-  // bottom edge's end.
-  const p0 = new THREE.Vector2(w, -h + r)
+  // The right half of the strip, measured from the middle of the bottom edge:
+  // the straight run, then the bottom-right corner from the bottom edge's end
+  // round to the side's.
+  const straight = w - r
+  const p0 = new THREE.Vector2(w - r, -h)
   const c = new THREE.Vector2(w, -h)
-  const p1 = new THREE.Vector2(w - r, -h)
+  const p1 = new THREE.Vector2(w, -h + r)
   const at = (t: number) =>
     new THREE.Vector2(
       (1 - t) ** 2 * p0.x + 2 * (1 - t) * t * c.x + t ** 2 * p1.x,
@@ -86,51 +96,51 @@ function speakerHoles() {
       2 * (1 - t) * (c.x - p0.x) + 2 * t * (p1.x - c.x),
       2 * (1 - t) * (c.y - p0.y) + 2 * t * (p1.y - c.y)
     )
-    // The tangent runs down the side and then left along the bottom, so a
-    // quarter turn anticlockwise points it out of the slab: (1, 0) on the
-    // side, (0, -1) on the bottom.
-    return new THREE.Vector2(-d.y, d.x).normalize()
+    // The tangent runs right along the bottom and then up the side, so a
+    // quarter turn clockwise points it out of the slab: (0, -1) on the
+    // bottom, (1, 0) on the side.
+    return new THREE.Vector2(d.y, -d.x).normalize()
   }
-  // Walk the curve finely, keeping the stretch whose normal sits between
-  // `from` and `to` degrees below the side, and lay holes along it at the
-  // grid's pitch: the outer columns on whole steps, the middle one on halves.
-  const samples: { point: THREE.Vector2; normal: THREE.Vector2; s: number }[] = []
-  let s = 0
+  // The corner, sampled finely with the distance along the strip to each
+  // sample, so holes can be laid at the grid's pitch.
+  const corner: { s: number; x: number; y: number; nx: number; ny: number }[] = []
+  let s = straight
   let last = at(0)
   for (let i = 0; i <= 400; i++) {
-    const t = i / 400
-    const point = at(t)
+    const point = at(i / 400)
     s += point.distanceTo(last)
     last = point
-    const normal = normalAt(t)
-    const angle = (Math.atan2(-normal.y, normal.x) * 180) / Math.PI
-    if (angle >= speaker.from && angle <= speaker.to) samples.push({ point, normal, s })
+    const normal = normalAt(i / 400)
+    corner.push({
+      s,
+      x: point.x + normal.x * body.bevel,
+      y: point.y + normal.y * body.bevel,
+      nx: normal.x,
+      ny: normal.y,
+    })
   }
-  const start = samples[0]!.s
-  const end = samples[samples.length - 1]!.s
+  const place = (along: number) =>
+    along <= straight ? { x: along, y: -body.height / 2, nx: 0, ny: -1 } : corner.find((sample) => sample.s >= along)
+  // The strip stops where its holes would reach `rise` above the bottom.
+  const top = -body.height / 2 + speaker.rise - speaker.radius
   const holes: { x: number; y: number; z: number; nx: number; ny: number }[] = []
-  speaker.columns.forEach((z, column) => {
-    const offset = column === 1 ? speaker.pitch / 2 : 0
-    for (let along = start + offset; along <= end; along += speaker.pitch) {
-      const sample = samples.reduce((best, x) => (Math.abs(x.s - along) < Math.abs(best.s - along) ? x : best))
-      const { point, normal } = sample
-      holes.push({
-        x: point.x + normal.x * body.bevel,
-        y: point.y + normal.y * body.bevel,
-        z,
-        nx: normal.x,
-        ny: normal.y,
-      })
+  speaker.rows.forEach((z, row) => {
+    // A hex grid: the middle row has a hole on the centre line and the outer
+    // rows straddle it. The left half mirrors the right.
+    for (let along = row % 2 === 1 ? 0 : speaker.pitch / 2; ; along += speaker.pitch) {
+      const hole = place(along)
+      if (!hole || hole.y > top) break
+      holes.push({ x: hole.x, y: hole.y, z, nx: hole.nx, ny: hole.ny })
+      if (along > 0) holes.push({ x: -hole.x, y: hole.y, z, nx: -hole.nx, ny: hole.ny })
     }
   })
-  // Both bottom corners: the left one mirrors the right.
-  return [...holes, ...holes.map((hole) => ({ ...hole, x: -hole.x, nx: -hole.nx }))]
+  return holes
 }
 
 /** Dark pinholes facing out of the slab's edges, in one draw call. */
 function Pinholes({ holes, radius }: { holes: ReturnType<typeof speakerHoles>; radius: number }) {
   const meshRef = React.useRef<THREE.InstancedMesh>(null!)
-  const geometry = React.useMemo(() => new THREE.CircleGeometry(radius, 12), [radius])
+  const geometry = React.useMemo(() => new THREE.CircleGeometry(radius, 16), [radius])
   React.useEffect(() => () => geometry.dispose(), [geometry])
   React.useLayoutEffect(() => {
     const m = new THREE.Matrix4()
@@ -147,25 +157,92 @@ function Pinholes({ holes, radius }: { holes: ReturnType<typeof speakerHoles>; r
   }, [holes])
   return (
     <instancedMesh ref={meshRef} args={[undefined, undefined, holes.length]} geometry={geometry}>
-      <meshStandardMaterial color="#141518" roughness={0.8} />
+      <meshStandardMaterial color={DARK} roughness={0.8} />
     </instancedMesh>
   )
 }
 
 /**
+ * A stadium-shaped patch facing -z, for what sits flush in a back surface:
+ * flat, or wrapped round a cylinder of `bend` radius about the y axis so it
+ * follows the base's wall. `lift` stands it off the surface, enough for the
+ * depth test and no more. Built in strips across its width, because a patch
+ * triangulated from its outline alone would cut straight through the curve.
+ */
+function stadiumPatch(width: number, height: number, lift: number, bend?: number) {
+  const columns = 48
+  const end = height / 2
+  const positions: number[] = []
+  const normals: number[] = []
+  const indices: number[] = []
+  for (let i = 0; i <= columns; i++) {
+    const x = (i / columns - 0.5) * width
+    // Half the patch's height here: full along the middle, rounding off to
+    // nothing over the last `end` of each side.
+    const into = Math.max(0, Math.abs(x) - (width / 2 - end))
+    const half = Math.sqrt(Math.max(0, end * end - into * into))
+    const a = bend ? x / bend : 0
+    const px = bend ? Math.sin(a) * (bend + lift) : x
+    const pz = bend ? -Math.cos(a) * (bend + lift) : -lift
+    for (const y of [half, -half]) {
+      positions.push(px, y, pz)
+      normals.push(Math.sin(a), 0, -Math.cos(a))
+    }
+    if (i < columns) {
+      const k = i * 2
+      indices.push(k, k + 3, k + 1, k, k + 2, k + 3)
+    }
+  }
+  const geometry = new THREE.BufferGeometry()
+  geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3))
+  geometry.setAttribute('normal', new THREE.Float32BufferAttribute(normals, 3))
+  geometry.setIndex(indices)
+  return geometry
+}
+
+/**
+ * A USB-C receptacle, flush in a surface facing -z: the dark opening and the
+ * contact tongue across its middle. `bend` wraps it round the base's wall.
+ */
+function UsbC({ width, height, lift, bend }: { width: number; height: number; lift: number; bend?: number }) {
+  const [opening, tongue] = React.useMemo(
+    () => [stadiumPatch(width, height, lift, bend), stadiumPatch(width * 0.62, height * 0.26, lift + 0.0006, bend)],
+    [width, height, lift, bend]
+  )
+  React.useEffect(
+    () => () => {
+      opening.dispose()
+      tongue.dispose()
+    },
+    [opening, tongue]
+  )
+  return (
+    <>
+      <mesh geometry={opening}>
+        <meshStandardMaterial color="#08090b" roughness={0.6} />
+      </mesh>
+      <mesh geometry={tongue}>
+        <meshStandardMaterial color="#3c4048" metalness={0.65} roughness={0.4} />
+      </mesh>
+    </>
+  )
+}
+
+/**
  * The speaker grille's hex perforation, painted once into a tile that repeats
- * round the base: one hole at the tile's middle and a half-pitch-offset one
- * split across its corners, so neighbouring rows interlock.
+ * round the base. A tile is one hole wide and two rows tall: the lower row's
+ * hole is split across the tile's sides and the upper row's is in its middle,
+ * so neighbouring rows interlock.
  */
 function meshTexture(): THREE.CanvasTexture | null {
   if (typeof document === 'undefined') return null
-  const { mesh, radius } = HOMEVIEW_BASE
-  const row = mesh.pitch * (Math.sqrt(3) / 2)
+  const { mesh } = HOMEVIEW_BASE
+  const { row, count, pitch } = HOMEVIEW_GRILLE
   const canvas = document.createElement('canvas')
-  canvas.width = 64
-  canvas.height = Math.round(64 * ((row * 2) / mesh.pitch))
+  canvas.width = 128
+  canvas.height = Math.round(canvas.width * ((row * 2) / pitch))
   const ctx = canvas.getContext('2d')!
-  const r = (mesh.hole / mesh.pitch) * canvas.width
+  const r = (mesh.hole / pitch) * canvas.width
   ctx.fillStyle = '#ffffff'
   const dot = (x: number, y: number) => {
     ctx.beginPath()
@@ -173,12 +250,13 @@ function meshTexture(): THREE.CanvasTexture | null {
     ctx.fill()
   }
   dot(canvas.width / 2, canvas.height / 4)
-  for (const x of [0, canvas.width]) for (const y of [(canvas.height * 3) / 4]) dot(x, y)
+  for (const x of [0, canvas.width]) dot(x, (canvas.height * 3) / 4)
   const texture = new THREE.CanvasTexture(canvas)
   texture.wrapS = THREE.RepeatWrapping
   texture.wrapT = THREE.RepeatWrapping
-  // A whole number of holes round the circumference, so the seam is invisible.
-  texture.repeat.set(Math.round((2 * Math.PI * radius) / mesh.pitch), (mesh.top - mesh.bottom) / (row * 2))
+  // Whole holes both ways: `count` of them round the wall, so there is no
+  // seam, and `rows` up the band, so none is cut off at its edges.
+  texture.repeat.set(count, mesh.rows / 2)
   texture.anisotropy = 8
   return texture
 }
@@ -187,10 +265,11 @@ function meshTexture(): THREE.CanvasTexture | null {
  * The domed speaker base: a lathe of the side view's profile - the foot's
  * rounded edge, the straight wall, the half-ellipsoid dome - in the slab's
  * aluminium, standing on its satin foot ring, with the perforated band round
- * the bottom of the wall and the USB-C port at the back.
+ * the bottom of the wall and the USB-C port in it at the back.
  */
 function Base({ color }: { color: string }) {
   const { radius, wallHeight, domeHeight, edge, foot, mesh, usbC } = HOMEVIEW_BASE
+  const { row, pitch } = HOMEVIEW_GRILLE
   const bodyGeometry = React.useMemo(() => {
     const points: THREE.Vector2[] = [new THREE.Vector2(0, foot.height)]
     // The bottom edge, rounded up from the foot onto the wall.
@@ -205,14 +284,32 @@ function Base({ color }: { color: string }) {
     }
     return new THREE.LatheGeometry(points, 128)
   }, [radius, wallHeight, domeHeight, edge, foot.height])
+  // The grille's band: the same profile a hair outside the wall, bottom edge's
+  // rounding included, since the band starts on it. Evenly spaced up the band,
+  // so the lathe's v coordinate, and with it the rows, is even too.
+  const grilleGeometry = React.useMemo(() => {
+    const points: THREE.Vector2[] = []
+    for (let i = 0; i <= 24; i++) {
+      const y = mesh.bottom + (i / 24) * (mesh.top - mesh.bottom)
+      const below = Math.max(0, foot.height + edge - y)
+      points.push(new THREE.Vector2(radius - edge + Math.sqrt(edge * edge - below * below) + 0.0008, y))
+    }
+    return new THREE.LatheGeometry(points, 128)
+  }, [radius, edge, foot.height, mesh])
+  // The grille leaves the wall solid round the port: three rows tall, and wide
+  // enough to take five holes out of the middle row and four out of the rows
+  // either side of it, without clipping the next ones along.
+  const island = React.useMemo(() => stadiumPatch(pitch * 4.75, row * 3, 0.0014, radius), [pitch, row, radius])
   const grille = React.useMemo(meshTexture, [])
   const footColor = React.useMemo(() => '#' + new THREE.Color(color).multiplyScalar(0.8).getHexString(), [color])
   React.useEffect(
     () => () => {
       bodyGeometry.dispose()
+      grilleGeometry.dispose()
+      island.dispose()
       grille?.dispose()
     },
-    [bodyGeometry, grille]
+    [bodyGeometry, grilleGeometry, island, grille]
   )
 
   return (
@@ -225,35 +322,19 @@ function Base({ color }: { color: string }) {
         <cylinderGeometry args={[foot.radius, foot.radius, foot.height, 64]} />
         <meshStandardMaterial color={footColor} roughness={0.8} />
       </mesh>
-      {/* the speaker grille's perforations, a hair outside the wall */}
+      {/* the speaker grille's perforations. The lathe starts at the front, so
+          the back is on a tile's side, where the middle row has a hole. */}
       {grille && (
-        <mesh position-y={(mesh.top + mesh.bottom) / 2}>
-          <cylinderGeometry args={[radius + 0.0008, radius + 0.0008, mesh.top - mesh.bottom, 128, 1, true]} />
-          <meshStandardMaterial
-            color="#2c2e32"
-            alphaMap={grille}
-            transparent
-            depthWrite={false}
-            roughness={0.9}
-          />
+        <mesh geometry={grilleGeometry}>
+          <meshStandardMaterial color="#2c2e32" alphaMap={grille} transparent depthWrite={false} roughness={0.9} />
         </mesh>
       )}
-      {/* USB-C on the back, where the cable leaves */}
-      <group position={[0, usbC.y, -radius]}>
-        <RoundedBox
-          args={[usbC.width + 0.02, usbC.height + 0.02, 0.012]}
-          radius={(usbC.height + 0.02) / 2 - 0.002}
-          position-z={-0.001}
-        >
+      {/* USB-C on the back, where the cable leaves: flush, in solid wall */}
+      <group position-y={usbC.y}>
+        <mesh geometry={island}>
           <meshPhysicalMaterial color={color} {...ALUMINIUM} />
-        </RoundedBox>
-        <RoundedBox args={[usbC.width, usbC.height, 0.014]} radius={usbC.height / 2 - 0.002} position-z={-0.002}>
-          <meshStandardMaterial color="#08090b" roughness={0.6} />
-        </RoundedBox>
-        <mesh position-z={-0.0095}>
-          <boxGeometry args={[usbC.width * 0.6, usbC.height * 0.26, 0.002]} />
-          <meshStandardMaterial color="#3c4048" metalness={0.65} roughness={0.4} />
         </mesh>
+        <UsbC width={usbC.width} height={usbC.height} lift={0.002} bend={radius} />
       </group>
     </group>
   )
@@ -279,7 +360,7 @@ function HomeViewImpl({
   const onBase = HOMEVIEW_VARIANTS[variant].base
   const angle = onBase ? (homeViewTilt(tilt) * Math.PI) / 180 : 0
   const offset = HOMEVIEW_STAGE_OFFSET[variant]
-  const { body, glass, display, camera, frontMic, sideMic } = HOMEVIEW_DISPLAY
+  const { body, glass, display, camera, frontMic, sideMic, rearMic } = HOMEVIEW_DISPLAY
   const hinge = HOMEVIEW_HINGE
 
   const bodyGeometry = React.useMemo(() => {
@@ -338,11 +419,25 @@ function HomeViewImpl({
       {([1, -1] as const).map((side) => (
         <mesh key={side} rotation-z={Math.PI / 2} position={[side * (body.width / 2 + 0.0004), 0, 0]}>
           <cylinderGeometry args={[sideMic.radius, sideMic.radius, 0.002, 12]} />
-          <meshStandardMaterial color="#141518" roughness={0.8} />
+          <meshStandardMaterial color={DARK} roughness={0.8} />
         </mesh>
       ))}
 
-      {/* the display's speaker ports round both bottom corners */}
+      {/* the rear microphone, on the back below the top edge */}
+      <mesh rotation-x={Math.PI / 2} position={[0, body.height / 2 - rearMic.fromTop, -face - 0.0004]}>
+        <cylinderGeometry args={[rearMic.radius, rearMic.radius, 0.002, 12]} />
+        <meshStandardMaterial color={DARK} roughness={0.8} />
+      </mesh>
+
+      {/* the wall model's USB-C connectors, flush in the back */}
+      {!onBase &&
+        HOMEVIEW_WALL.usbC.ys.map((y) => (
+          <group key={y} position={[0, y, -face]}>
+            <UsbC width={HOMEVIEW_WALL.usbC.width} height={HOMEVIEW_WALL.usbC.height} lift={0.0006} />
+          </group>
+        ))}
+
+      {/* the display's speaker grille, along the bottom edge and up its corners */}
       <Pinholes holes={holes} radius={HOMEVIEW_DISPLAY.speaker.radius} />
 
       {/* the live screen: real DOM, CSS3D-transformed onto the panel */}
@@ -367,25 +462,17 @@ function HomeViewImpl({
       <group position={[0, offset.y, offset.z]}>
         {onBase ? (
           <>
-            {/* the display pivots on the hinge, which is this group's origin */}
+            {/* the display turns about this group's origin, a point on the
+                hinge's axis behind the slab */}
             <group rotation-x={-angle}>
-              <group position={[0, body.height / 2 - hinge.fromBottom, body.depth / 2]}>{slab}</group>
-              {/* the hinge's steel boss on the slab's back */}
-              <mesh rotation-x={Math.PI / 2} position-z={-0.012}>
-                <cylinderGeometry args={[hinge.radius * 1.2, hinge.radius * 1.2, 0.024, 40]} />
+              <group position={[0, body.height / 2 - hinge.fromBottom, hinge.standoff + body.depth / 2]}>{slab}</group>
+              {/* the polished steel sleeve: fixed square to the slab's back,
+                  from just inside it, through the pivot and on into the dome */}
+              <mesh rotation-x={Math.PI / 2} position-z={(hinge.standoff + SEAT - hinge.sink) / 2}>
+                <cylinderGeometry args={[hinge.radius, hinge.radius, hinge.standoff + SEAT + hinge.sink, 48]} />
                 <meshPhysicalMaterial {...STEEL} />
               </mesh>
             </group>
-            {/* the polished stainless-steel arm out of the dome, rounded where
-                it turns in the boss */}
-            <mesh rotation-x={Math.PI / 2} position-z={-hinge.reach / 2}>
-              <cylinderGeometry args={[hinge.radius, hinge.radius, hinge.reach, 40]} />
-              <meshPhysicalMaterial {...STEEL} />
-            </mesh>
-            <mesh>
-              <sphereGeometry args={[hinge.radius, 40, 20]} />
-              <meshPhysicalMaterial {...STEEL} />
-            </mesh>
             <group position={[0, -hinge.height, -hinge.reach]}>
               <Base color={color} />
             </group>
@@ -406,11 +493,12 @@ export const homeViewSlots = createSlots(SCREEN_REGIONS)
  * A procedurally built Apple HomeView (2026): the 7" square display in its
  * 145.5 mm aluminium slab - black glass to a thin aluminium rim, the Center
  * Stage camera and front microphone in the top border, a microphone halfway
- * up each side and speaker ports round the bottom corners. `variant="tabletop"`
- * stands it on its polished stainless-steel hinge over the domed speaker base,
- * perforated round its foot, with the display tilting back up to 55°;
- * `variant="wall"` is HomeView (Wall Mounted), the slab alone. No 3D asset
- * files are loaded.
+ * up each side and one on the back, and a speaker grille along the bottom
+ * edge and up its corners. `variant="tabletop"` stands it on its polished
+ * stainless-steel hinge over the domed speaker base, perforated round its
+ * foot, with the display tilting back up to 60°; `variant="wall"` is HomeView
+ * (Wall Mounted), the slab alone, its USB-C connectors on the back. No 3D
+ * asset files are loaded.
  *
  * Must be rendered inside a react-three-fiber `<Canvas>` (or `<MockupCanvas>`).
  */

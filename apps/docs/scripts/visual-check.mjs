@@ -155,12 +155,16 @@ const CASES = [
   // watch8 case, which the galaxy-watch harness pose already defends)
   ['watch-ultra2', 'device=watch&wvariant=watchultra2&ry=18'],
   // HomeView: the square face's black border and camera at the default 20°
-  // tilt, the hinge and dome in profile at its 55° stop, the grille band and
-  // USB-C on the base's back, and the wall model's bare slab
+  // tilt, the hinge and dome in profile at its 60° stop with the display's top
+  // past the base's back, the grille band and USB-C on the base's back, the
+  // speaker grille along the display's bottom edge, and the wall model's slab
+  // from the front and from behind, where its connectors are
   ['homeview', 'device=homeview&ry=-28'],
-  ['homeview-side', 'device=homeview&tilt=55&ry=-90'],
+  ['homeview-side', 'device=homeview&tilt=60&ry=-90'],
   ['homeview-back', 'device=homeview&color=rosepink&ry=200&rx=8'],
+  ['homeview-below', 'device=homeview&ry=-25&rx=-35'],
   ['homeview-wall', 'device=homeview&hvariant=wall&color=spacegray&ry=-24'],
+  ['homeview-wall-back', 'device=homeview&hvariant=wall&ry=160&rx=5'],
   ['shelter', 'device=shelter&ry=26'],
   ['tv', 'device=tv&ry=20'],
   // the picture-frame set's rear: One Connect recess, groove, nub, wordmark

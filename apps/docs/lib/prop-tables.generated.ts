@@ -125,7 +125,7 @@ export const COMPONENT_PROPS: Record<string, PropDoc[]> = {
   ],
   "HomeViewMockup": [
     {"name":"variant","type":"'tabletop' | 'wall'","default":"'tabletop'","description":"Which HomeView to render: the display on its hinge over the speaker base, or the wall-mounted slab alone."},
-    {"name":"tilt","type":"number","default":"20","description":"How far the display leans back on its hinge, in degrees from upright: 0 to 55, the hinge's travel. Values outside that range are clamped. Ignored by wall, which hangs flat."},
+    {"name":"tilt","type":"number","default":"20","description":"How far the display leans back on its hinge, in degrees from upright: 0 to 60, the hinge's travel. Values outside that range are clamped. Ignored by wall, which hangs flat."},
     {"name":"color","type":"string","default":"'#d9dadc'","description":"Aluminium finish of the slab and the base. Takes a colorway id from HOMEVIEW_COLORWAYS[variant] (see Colorways) or any CSS color. The hinge stays stainless steel."},
     {"name":"resolution","type":"number","default":"544","description":"CSS pixel width of the virtual display; the panel is square, so the height is the same. The default is the 1088 px panel at 2x."},
   ],

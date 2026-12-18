@@ -3,25 +3,25 @@
  * square Liquid Retina touchscreen, 1088x1088 at 220 ppi, in a 145.5 mm
  * square aluminium slab. It comes two ways:
  *
- * - **tabletop** - the slab on a polished stainless-steel hinge arm over a
- *   domed aluminium speaker base. 145.5 mm wide, 136.7-173.2 mm tall and
+ * - **tabletop** - the slab on a polished stainless-steel hinge over a domed
+ *   aluminium speaker base. 145.5 mm wide, 136.7-173.2 mm tall and
  *   96.0-130.2 mm deep as the display tilts, 952 g.
  * - **wall** - the same slab alone, 145.5 x 145.5 x 9.8 mm, 286 g, for a wall
  *   mount sold separately.
  *
  * Apple publishes the outside sizes and the panel. Everything else is measured
- * off its tech-specs drawings, which share one scale, 3.106 px/mm: the face is
- * 452 px across for the published 145.5 mm. That scale also gives the slab's
- * length in the side view (145.8 mm) and the base's diameter in both the
- * front and side views (83.5 mm), which is what makes it trustworthy:
+ * off two things of Apple's own:
  *
- * - The front view is the display upright: the face projects square, and the
- *   whole stands 172.9 mm, Apple's 173.2 maximum. The face's bottom edge is
- *   27.7 mm above the desk.
- * - The side view is tilted 24.5° back. The hinge arm's centre stands 71.6 mm
- *   up in it, and the display pivots where the arm meets its back: that point
- *   is 86 mm ahead of the base's back in both views, which a pivot anywhere
- *   else would not be.
+ * - **Its tech-specs drawings**, which share one scale, 3.106 px/mm: the face
+ *   is 452 px across for the published 145.5 mm. They give the face - the
+ *   glass, the panel, the camera and microphones - and what is on the wall
+ *   model's back.
+ * - **Its AR model**, the one behind "View in your space" on the product
+ *   page: real geometry in millimetres, posed 19.9° back. It gives what a flat
+ *   drawing cannot: the hinge and where the display turns on it, the dome, and
+ *   both grilles. Turning its display about its own pivot gives 173.2 x 95.9 mm
+ *   upright and 136.8 x 130.1 mm at 60°, Apple's published extremes at both
+ *   ends, which is what makes it trustworthy.
  *
  * Normalized to 50 mm per world unit, so the face is 2.91 units square.
  * The scene's origin is the hinge's pivot. `HOMEVIEW_STAGE_OFFSET` moves the
@@ -45,19 +45,29 @@ const mm = (value: number) => value / HOMEVIEW_MM_PER_UNIT
 export const HOMEVIEW_DISPLAY = {
   /**
    * The aluminium slab: 145.5 mm square, 9.8 mm thick (the wall model's
-   * published depth, and 9.7 mm across the tabletop's tilted slab in the
-   * side view).
+   * published depth).
    *
    * The drawing's face corner measures 27.5 mm at the 45° point.
    * `roundedRectShape`'s quadratic corner reaches 0.854 of its radius there,
-   * offset by the bevel, so the radius is 31.9 mm. The bevel is the 1.9 mm rim
-   * of aluminium the front view shows round the glass.
+   * offset by the bevel, so the radius is 32.0 mm.
+   *
+   * The bevel is the rounding of the slab's edges, front and back: 1.3 mm in
+   * the AR model. It is what the tilted display's published size depends on.
+   * With square edges the slab would stand 0.5 mm taller and 1 mm deeper at
+   * full tilt than Apple says it does.
    */
-  body: { width: mm(145.5), height: mm(145.5), depth: mm(9.8), radius: mm(31.9), bevel: mm(1.9) },
+  body: {
+    width: mm(145.5),
+    height: mm(145.5),
+    depth: mm(9.8),
+    radius: mm(32.0),
+    bevel: mm(1.3),
+  },
   /**
-   * The cover glass: it covers the flat face inside the bevel, concentric
-   * with the slab. It paints the black border round the panel. The drawing's
-   * glass corner is 25.3 mm at 45°, against 25.6 here.
+   * The cover glass: concentric with the slab, inside a 1.9 mm rim of
+   * aluminium - the edge's rounding and a sliver of flat beside it. It paints
+   * the black border round the panel. The drawing's glass corner is 25.3 mm
+   * at 45°, against 25.6 here.
    */
   glass: { width: mm(141.7), height: mm(141.7), radius: mm(30.0) },
   /**
@@ -83,79 +93,140 @@ export const HOMEVIEW_DISPLAY = {
    */
   sideMic: { radius: mm(0.35) },
   /**
-   * The display's speaker ports: a three-column hex grid of holes on each
-   * bottom corner's curved edge. Seen from the side, the grid fills the last
-   * 7 mm of the slab's height, which on a 31.9 mm corner is the arc from
-   * `from` to `to` degrees round from the side (0) to the bottom edge (90).
-   * The columns are 1.85 mm apart across the 9.8 mm edge.
+   * The rear microphone, the fourth of Apple's "four-microphone design": a
+   * pinhole on the back, 15 mm below the top edge in the side view. The
+   * drawing does not show the back straight on, so it is centred, like the
+   * camera it sits behind.
    */
-  speaker: { from: 51, to: 85, columns: [mm(-1.85), 0, mm(1.85)], pitch: mm(1.3), radius: mm(0.4) },
+  rearMic: { fromTop: mm(15), radius: mm(0.35) },
+  /**
+   * The display's speaker grille: three rows of holes on a 2 mm hex pitch,
+   * along the whole bottom edge and on up both bottom corners until the slab
+   * is `rise` above its bottom. The AR model's perforated strip is 5.9 mm
+   * wide down the middle of the 9.8 mm edge, with holes about 1.3 mm across,
+   * and the side view shows it stop 8.3 mm up.
+   *
+   * `rows` are the rows' offsets across the edge: a hex grid's rows are
+   * 0.866 of its pitch apart.
+   */
+  speaker: {
+    rows: [mm(-1.73), 0, mm(1.73)],
+    pitch: mm(2),
+    radius: mm(0.65),
+    rise: mm(8.3),
+  },
 } as const
 
 /**
- * The tabletop model's speaker base: a 83.5 mm aluminium cylinder rising
- * 50 mm into a dome. The dome is a half-ellipsoid with a 41.3 mm rise, so the
- * apex is at 91.3 mm. Measured off the side view, where the profile fits a
- * 41.75 x 41.3 mm ellipse to within 0.6 mm all the way up.
+ * The back of the wall model. Apple lists "USB-C connectors" there, and its
+ * side view brackets two heights for them: 65.8 mm and 78.7 mm below the top
+ * edge. Nothing Apple publishes shows the back straight on, so the two are
+ * drawn centred, one above the other, as the receptacle the base has.
+ */
+export const HOMEVIEW_WALL = {
+  usbC: {
+    ys: [mm(145.5 / 2 - 65.8), mm(145.5 / 2 - 78.7)],
+    width: mm(8.25),
+    height: mm(2.4),
+  },
+} as const
+
+/**
+ * The tabletop model's speaker base: an 84 mm aluminium cylinder rising 48 mm
+ * into a dome. The dome is a half-ellipsoid with a 43.7 mm rise, so the apex
+ * is at 91.7 mm. That ellipse fits the AR model's profile to within 0.5 mm
+ * all the way up, and 84 mm is what leaves the published 96.0 mm depth with
+ * the display upright.
  *
  * Origin: the base's axis at the desk.
  */
 export const HOMEVIEW_BASE = {
-  radius: mm(41.75),
+  radius: mm(42),
   /** Height of the cylinder wall, where the dome springs. */
-  wallHeight: mm(50),
+  wallHeight: mm(48),
   /** The dome's rise above `wallHeight`. */
-  domeHeight: mm(41.3),
-  /**
-   * Rounding of the wall's bottom edge, down onto the foot: the side view's
-   * outline is 79.2 mm across 0.6 mm above the foot and full width 2.9 mm up.
-   */
+  domeHeight: mm(43.7),
+  /** Rounding of the wall's bottom edge, down onto the foot. */
   edge: mm(3),
   /** The dark ring it stands on: 75 mm across, 1.8 mm tall. */
   foot: { radius: mm(37.5), height: mm(1.8) },
   /**
-   * The speaker grille: a perforated band all round the wall, from 5 mm to
-   * 26.5 mm up (the down-firing woofer and passive radiators are behind it).
-   * Holes on a hex pitch of 1.6 mm, 1.1 mm across.
+   * The speaker grille: a perforated band all round the wall, from 3.6 mm to
+   * 27.2 mm up (the down-firing woofer and passive radiators are behind it).
+   * Thirteen rows of holes on a hex grid, counted in Apple's photos, which
+   * makes the pitch 2.1 mm; the holes are 1.3 mm across.
+   *
+   * The band is given in rows rather than by its pitch so that it always
+   * holds whole holes.
    */
-  mesh: { bottom: mm(5), top: mm(26.5), pitch: mm(1.6), hole: mm(0.55) },
+  mesh: { bottom: mm(3.6), top: mm(27.2), rows: 13, hole: mm(0.65) },
   /**
-   * The USB-C port on the back, where Apple's photography has the cable
-   * leave: a stadium 8.4 x 2.6 mm, centred 12 mm up.
+   * The USB-C port on the back, where the cable leaves: a receptacle
+   * 8.25 x 2.4 mm, flush with the wall, at the middle of the grille's band.
+   * It takes the place of a hole in the middle row.
    */
-  usbC: { y: mm(12), width: mm(8.4), height: mm(2.6) },
+  usbC: { y: mm(15.4), width: mm(8.25), height: mm(2.4) },
 } as const
 
 /**
- * The stainless-steel hinge: a 17.7 mm arm running forward out of the dome
- * to the display's back, where the display pivots.
+ * The base grille's hex grid, laid out so the band holds whole holes: `rows`
+ * rows up it, and an even number of holes round the wall. Even, because that
+ * puts one hole of the middle row dead centre at the back, and that is the
+ * hole the USB-C port takes the place of.
+ */
+export const HOMEVIEW_GRILLE = (() => {
+  const { mesh, radius } = HOMEVIEW_BASE
+  const row = (mesh.top - mesh.bottom) / mesh.rows
+  const circumference = 2 * Math.PI * radius
+  // A hex grid's rows are 0.866 of its pitch apart.
+  const count = 2 * Math.round(circumference / (row / (Math.sqrt(3) / 2)) / 2)
+  return {
+    /** Height of one row. */
+    row,
+    /** Holes round the wall, in each row. */
+    count,
+    /** Distance between neighbouring holes in a row. */
+    pitch: circumference / count,
+  }
+})()
+
+/**
+ * The stainless-steel hinge: one polished 19.8 mm sleeve, fixed square to the
+ * display's back and running into the dome. The display turns about a point
+ * on the sleeve's axis, just where it enters the dome, so the sleeve leans
+ * back with the display.
  */
 export const HOMEVIEW_HINGE = {
-  radius: mm(17.7 / 2),
+  radius: mm(19.8 / 2),
   /** The pivot's height above the desk. */
-  height: mm(71.6),
+  height: mm(70.5),
+  /** The pivot's distance behind the slab's back face, along the sleeve. */
+  standoff: mm(7.9),
   /**
-   * The pivot's distance ahead of the base's axis: 86.2 mm from the base's
-   * back, the published 96.0 mm minimum depth less the slab. That leaves
-   * 2.7 mm between the base and the upright display.
+   * How far the sleeve runs on past the pivot, inside the dome. Apple's goes
+   * 8.6 mm and then tapers, all of it hidden. This one stays a plain cylinder,
+   * so it runs deeper: its end has to stay buried at every tilt.
    */
-  reach: mm(44.45),
+  sink: mm(12),
   /**
-   * Where the pivot is on the slab: on its back face, centred, 43.9 mm above
-   * its bottom edge. The upright display then stands 71.6 + 101.6 = 173.2 mm,
-   * as published.
+   * The pivot's distance ahead of the base's axis: the published 96.0 mm
+   * minimum depth, less the base's radius, the slab and the standoff. That
+   * leaves 2.2 mm between the base and the upright display.
    */
-  fromBottom: mm(43.9),
+  reach: mm(36.3),
   /**
-   * Tilt range in degrees back from upright. Apple publishes none. At 55° the
-   * slab's back comes within 3 mm of the dome, and the whole stands 137 mm
-   * tall against Apple's 136.7 minimum.
+   * Where the sleeve meets the slab: centred, 42.8 mm above its bottom edge.
+   * The upright display then stands 70.5 + 102.7 = 173.2 mm, as published.
    */
-  maxTilt: 55,
+  fromBottom: mm(42.8),
   /**
-   * The default tilt: a natural desk pose, between Apple's upright front view
-   * and the 24.5° its side view draws.
+   * Tilt range in degrees back from upright. Apple publishes no angle, but it
+   * does publish the size at the far end, and 60° is the tilt that gives it:
+   * 136.7 mm tall and 130.0 mm deep here, against 136.7 and 130.2. By then
+   * the display's top edge has swung 6 mm past the back of the base.
    */
+  maxTilt: 60,
+  /** The default tilt: a natural desk pose, and the one Apple's AR model is in. */
   defaultTilt: 20,
 } as const
 
@@ -184,16 +255,16 @@ export const HOMEVIEW_DEFAULT_VARIANT: HomeViewVariant = 'tabletop'
 
 /**
  * Where the pivot sits on the stage, in world units, so the stage centres the
- * device. The tabletop is centred on its upright height, 173.2 mm, so it does
- * not move as it tilts, and its depth from the base's back to the upright
- * face. The wall slab is centred as it is.
+ * device. The tabletop is centred on its upright height, 173.2 mm, and on its
+ * upright depth, from the base's back to the face, so it does not move as it
+ * tilts. The wall slab is centred as it is.
  */
 export const HOMEVIEW_STAGE_OFFSET: Record<HomeViewVariant, { y: number; z: number }> = {
   tabletop: {
     y: HOMEVIEW_HINGE.height - mm(173.2) / 2,
-    // From the base's back, reach + radius behind the pivot, to the upright
-    // face, the slab's depth in front of it.
-    z: (HOMEVIEW_HINGE.reach + HOMEVIEW_BASE.radius - HOMEVIEW_DISPLAY.body.depth) / 2,
+    // The base's back is reach + radius behind the pivot; the upright face is
+    // the standoff and the slab's depth in front of it.
+    z: (HOMEVIEW_HINGE.reach + HOMEVIEW_BASE.radius - HOMEVIEW_HINGE.standoff - HOMEVIEW_DISPLAY.body.depth) / 2,
   },
   wall: { y: 0, z: 0 },
 }

@@ -118,24 +118,39 @@ match what the October report took from the pre-order spec page:
 *Applied:* `HomeViewMockup` / `<HomeView>`, kind `homeView`, with `variant` set to
 `tabletop` (the default) or `wall`.
 
-- **Tilt.** `tilt` runs from 0° to 55° and defaults to 20°.
-- **Source.** The geometry comes from Apple's spec drawings, which share one scale of
-  3.106 px per mm (the 452 px face is 145.5 mm).
+The model was reviewed after it merged and corrected against a second source, the AR
+model behind "View in your space" on Apple's product page. The figures below are the
+corrected ones.
+
+- **Tilt.** `tilt` runs from 0° to 60° and defaults to 20°. Apple publishes no angle.
+  60° is the tilt at which the model reaches Apple's published low pose.
+- **Source.** The face comes from Apple's spec drawings, which share one scale of
+  3.106 px per mm (the 452 px face is 145.5 mm). The hinge, the dome and the grilles come
+  from the AR model, which is real geometry in millimetres. Turning its display about
+  its own pivot gives 173.2 × 95.9 mm upright and 136.8 × 130.1 mm at 60°, Apple's
+  published sizes at both ends.
 - **Face.** The black glass border is 10.3 mm and the panel corner 17.6 mm. The camera
   is Ø3.2 mm, 4.8 mm below the top edge, with the microphone 6.9 mm to its left. There is
-  a side microphone at mid-height, and the speaker holes sit on the bottom corners'
-  curve.
-- **Hinge.** It pivots on the slab's back, 71.6 mm above the desk and 43.9 mm above the
-  slab's bottom edge. That gives 173.2 × 96.0 mm upright, as Apple publishes. At 55° it
-  gives about 137 × 128 mm against Apple's 136.7 × 130.2 mm. A test pins both, and checks
-  that the slab clears the dome at full tilt.
-- **Base.** Ø83.5 mm, with a 50 mm wall and the dome's apex at 91.3 mm. The grille band
-  runs from 5 to 26.5 mm, and the USB-C port is on the back.
-- **Check.** A side render overlaid on Apple's side drawing agrees to within about
-  2 mm.
+  a side microphone at mid-height and a rear one 15 mm below the top edge.
+- **Display speakers.** Three rows of holes on a 2 mm hex pitch run along the whole
+  bottom edge and up both corners to 8.3 mm above the bottom.
+- **Hinge.** One Ø19.8 mm steel sleeve, fixed square to the slab's back. The display
+  turns about a point on the sleeve's axis 70.5 mm above the desk, 7.9 mm behind the
+  slab's back and 42.8 mm above its bottom edge. That gives 173.2 × 96.0 mm upright and
+  136.7 × 130.0 mm at 60°, against Apple's 136.7 × 130.2 mm. The slab's edges are rounded
+  by 1.3 mm, which the tilted size depends on. Tests pin both poses and check that the
+  slab clears the base, and the sleeve's far end stays inside the dome, at every tilt.
+- **Base.** Ø84 mm, with a 48 mm wall and the dome's apex at 91.7 mm. The grille band
+  runs from 3.6 to 27.2 mm in 13 rows of holes about 2.1 mm apart. The USB-C port sits
+  flush in the middle row at the back.
+- **Wall model.** Apple lists "USB-C connectors" on the back and its side drawing gives
+  two heights, 65.8 and 78.7 mm below the top edge. Nothing shows the back straight on,
+  so the two are drawn centred.
+- **Check.** The rendered model measures 173.2 × 96.3 mm upright and 136.7 × 130.0 mm at
+  60°. The upright depth includes 0.3 mm of screen and port standing off the surfaces.
 - **Screen.** 544 × 544 stays the derived 2× guess until Apple publishes a logical grid.
 - **Docs.** Each variant gets its own page, `homeview` and `homeview-wall-mounted`, with
-  four visual cases and thumbnails.
+  six visual cases and thumbnails.
 
 #### Apple Watch Series 12 (PRODUCT)RED: already covered
 
