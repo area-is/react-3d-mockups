@@ -33,6 +33,8 @@ import {
   type FoldVariant,
   IPhoneDuoMockup,
   type IPhoneDuoVariant,
+  HomeViewMockup,
+  type HomeViewVariant,
   IDCardMockup,
   Laptop,
   type LaptopVariant,
@@ -189,12 +191,14 @@ function regionProbe(Mockup: object, measuredAt: Record<string, unknown> = {}): 
  * high-resolution frames for model-vs-photo comparisons.
  *
  * Params:
- *   device      tablet | monitor | flip | fold | iphoneduo | watch | laptop
+ *   device      tablet | monitor | homeview | flip | fold | iphoneduo | watch | laptop
  *               | phone | iphone | bus | van | shelter | tv | idcard
  *               | store | magazine | creditcard (default tablet)
  *   pvariant    device variant id                  (phone, iphone)
  *   fvariant    device variant id                  (fold, iphoneduo)
  *   flvariant   device variant id                  (flip)
+ *   hvariant    tabletop | wall                    (homeview)
+ *   tilt        degrees back from upright, 0-55    (homeview tabletop)
  *   wvariant    watch8 | watch9 | watchultra2 - selects the Galaxy watch;
  *               series11 | series12 | ultra4 - the Apple watch (default)
  *   bandOpen    1 | 0 - unbuckled band             (watch)
@@ -500,6 +504,23 @@ function HarnessScene() {
       >
         {screen}
       </StudioDisplayMockup>
+    )
+  }
+
+  if (device === 'homeview') {
+    const dist = Number(params.get('dist') ?? 7.4)
+    return (
+      <HomeViewMockup
+        variant={(params.get('hvariant') ?? undefined) as HomeViewVariant | undefined}
+        tilt={params.get('tilt') ? Number(params.get('tilt')) : undefined}
+        color={color}
+        controls={controls}
+        camera={{ position: [0, cy, dist], fov: 40 }}
+        shadows={shadows}
+        rotation={[rx, ry, 0]}
+      >
+        {screen}
+      </HomeViewMockup>
     )
   }
 

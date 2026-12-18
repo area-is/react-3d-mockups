@@ -30,6 +30,7 @@ const FAMILY_OF = {
   AppleWatchMockup: 'apple-watch',
   GalaxyWatchMockup: 'galaxy-watch',
   StudioDisplayMockup: 'studio-display',
+  HomeViewMockup: 'homeview',
 }
 
 /** Strip markdown emphasis, links and code ticks down to plain text. */

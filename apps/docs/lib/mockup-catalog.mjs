@@ -165,6 +165,12 @@ export const DEVICES = [
   device('studio-display', 'Studio Display', 'StudioDisplayMockup', undefined, 'device=monitor&ry=-15', 'Laptops and displays', [
     'monitor', 'display', 'external display', 'desktop', 'apple monitor', 'screen',
   ]),
+  device('homeview', 'HomeView', 'HomeViewMockup', 'tabletop', 'device=homeview&ry=-20&dist=7', 'Laptops and displays', [
+    'homeview', 'home view', 'smart display', 'smart home', 'home hub', 'homekit', 'home', 'tabletop display', 'speaker',
+  ]),
+  device('homeview-wall-mounted', 'HomeView (Wall Mounted)', 'HomeViewMockup', 'wall', 'device=homeview&hvariant=wall&ry=-24&dist=6.2', 'Laptops and displays', [
+    'wall mounted', 'wall mount', 'wall display', 'smart display', 'smart home', 'home hub', 'control panel', 'homekit',
+  ]),
 ]
 
 const object = (id, label, component, shot, category, keywords) => ({

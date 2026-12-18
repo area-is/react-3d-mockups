@@ -40,7 +40,8 @@ Z Flip 7, the wide Z Fold 8, the Z Fold 8 Ultra and Z Flip 8) and Apple's
 foldable iPhone Duo, the iPhone 17 family and the iPhone 18 Pros, MacBook Air,
 Pro and Neo, the iPad and Galaxy Tab families, three Apple Watches (Series 11,
 Series 12 and the titanium Ultra 4) and three Galaxy Watches (8, 9 and the
-titanium Ultra 2) on full wristbands, and a 27" desktop display. The objects
+titanium Ultra 2) on full wristbands, a 27" desktop display, and Apple's HomeView
+smart display on its tabletop hinge or wall-mounted. The objects
 use the same API for their printable surfaces: books, magazines,
 brochures, business cards, ID badges, credit cards (EMV chip, embossed number
 and name), packaging (product box, mailer box, gable-top milk carton,
@@ -48,8 +49,8 @@ shopping bag),
 custom-size panels and boxes at any millimeter dimensions, posters, vinyl
 records, out-of-home formats (billboard, bus shelter, double-sided DOOH totem,
 A-frame, roll-up banner, storefront), a TV in three designs from 32" to 98", and
-wrap-ready vehicles (transit bus, cargo van, 53 ft semi trailer): 63 models in
-all (38 devices, 25 objects).
+wrap-ready vehicles (transit bus, cargo van, 53 ft semi trailer): 65 models in
+all (40 devices, 25 objects).
 
 ```tsx
 'use client'

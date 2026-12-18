@@ -29,6 +29,8 @@ import {
   type CreditCardTipping,
   IPhoneMockup,
   IPhoneDuoMockup,
+  HomeViewMockup,
+  type HomeViewProps,
   GalaxyMockup,
   type GalaxyProps,
   type IPhoneProps,
@@ -44,6 +46,10 @@ type Expect<T extends true> = T
 type Equal<A, B> = (<T>() => T extends A ? 1 : 2) extends (<T>() => T extends B ? 1 : 2) ? true : false
 type Has<K extends PropertyKey, T> = K extends keyof T ? true : false
 type Not<T extends boolean> = T extends true ? false : true
+
+// ---- HomeView's two models -------------------------------------------------------------
+type _homeViewVariants = Expect<Equal<NonNullable<HomeViewProps['variant']>, 'tabletop' | 'wall'>>
+type _homeViewTilt = Expect<Equal<HomeViewProps['tilt'], number | undefined>>
 
 // ---- the old region-prop API is gone -------------------------------------------------
 type _noBackProp = Expect<Not<Has<'back', AFrameSignProps>>>
@@ -153,6 +159,16 @@ const _slotsUsage = (
         <div />
       </IPhoneDuoMockup.Screen>
     </IPhoneDuoMockup>
+
+    {/* HomeView: two models under one kind, and a tilt only the tabletop uses */}
+    <HomeViewMockup variant="tabletop" tilt={10} color="rosepink">
+      <HomeViewMockup.Screen surfaceBackground="#000">
+        <div />
+      </HomeViewMockup.Screen>
+    </HomeViewMockup>
+    <HomeViewMockup variant="wall">
+      <div />
+    </HomeViewMockup>
 
     <CustomBoxMockup size={{ width: 250, height: 90, depth: 160 }}>
       <div />

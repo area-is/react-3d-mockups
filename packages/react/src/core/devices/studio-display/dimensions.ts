@@ -33,11 +33,20 @@
 import type { MockupFraming, MockupMetrics } from '../../regions'
 
 export const STUDIO_DISPLAY = {
-  /** Aluminum enclosure (glass face). `radius` is the corner radius, `bevel` the edge rounding. */
-  body: { width: 5.417, height: 3.148, depth: 0.17, radius: 0.09, bevel: 0.022 },
-  /** Front cover glass - edge-to-edge, leaving only a hairline of aluminum.
-   * The glass itself paints the uniform black bezel around the panel. */
-  glass: { width: 5.373, height: 3.104, radius: 0.08 },
+  /**
+   * Aluminum enclosure (glass face). `radius` is the corner radius, `bevel` the edge rounding.
+   * Apple's product bezel drawing (Design Resources, "Studio Display 2026")
+   * puts the outline's corners at 4.7-5.0 mm at the 45° point: a tight
+   * machined corner. `roundedRectShape`'s quadratic corners reach 0.854 of
+   * their radius at 45°, so 5.6 mm nominal renders the drawing's 4.85 mm.
+   * The edge is crisp: the drawing shows black glass from the outline in,
+   * with under 0.2 mm of highlight, so the bevel is 0.35 mm.
+   */
+  body: { width: 5.417, height: 3.148, depth: 0.17, radius: 0.0489, bevel: 0.003 },
+  /** Front cover glass - edge-to-edge: it covers the enclosure's whole flat
+   * face, leaving only the bevel's hairline of aluminum, and is concentric
+   * with it. The glass itself paints the uniform black bezel around the panel. */
+  glass: { width: 5.411, height: 3.142, radius: 0.0459 },
   /** Active display area. Content you pass as children maps onto this rect. */
   // The panel's corners are square on Apple's bezel drawing.
   display: { width: 5.189, height: 2.919, radius: 0 },

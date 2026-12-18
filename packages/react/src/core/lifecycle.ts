@@ -42,6 +42,7 @@ export type DeviceKind =
   | 'fold'
   | 'iphoneDuo'
   | 'flip'
+  | 'homeView'
 
 /** The `variant` ids a device kind takes - `'pro'`, `'fold8'`… */
 export type DeviceVariant<K extends DeviceKind> = NonNullable<MockupPropsMap[K]['variant']>
@@ -148,6 +149,12 @@ export const DEVICE_LINEUP: { readonly [K in DeviceKind]: Readonly<Record<Device
   flip: {
     flip7: { name: 'Galaxy Z Flip 7', line: 'Galaxy Z Flip', announced: '2025-07' },
     flip8: { name: 'Galaxy Z Flip 8', line: 'Galaxy Z Flip', announced: '2026-07' },
+  },
+  // Two lines: Apple sells the two side by side at the same price, so
+  // neither replaces the other.
+  homeView: {
+    tabletop: { name: 'HomeView', line: 'HomeView', announced: '2026-10' },
+    wall: { name: 'HomeView (Wall Mounted)', line: 'HomeView (Wall Mounted)', announced: '2026-10' },
   },
 }
 

@@ -36,6 +36,7 @@ import {
   IPHONE_DUO_VARIANTS,
 } from '../devices/fold/dimensions'
 import { FLIP_DEFAULT_VARIANT, FLIP_VARIANTS } from '../devices/flip/dimensions'
+import { HOMEVIEW_DEFAULT_VARIANT, HOMEVIEW_VARIANTS } from '../devices/homeview/dimensions'
 
 /**
  * The device lifecycle's rules, enforced.
@@ -59,6 +60,7 @@ const FAMILIES: Record<DeviceKind, { variants: object; defaultVariant: string }>
   fold: { variants: FOLD_VARIANTS, defaultVariant: FOLD_DEFAULT_VARIANT },
   iphoneDuo: { variants: IPHONE_DUO_VARIANTS, defaultVariant: IPHONE_DUO_DEFAULT_VARIANT },
   flip: { variants: FLIP_VARIANTS, defaultVariant: FLIP_DEFAULT_VARIANT },
+  homeView: { variants: HOMEVIEW_VARIANTS, defaultVariant: HOMEVIEW_DEFAULT_VARIANT },
 }
 
 /*

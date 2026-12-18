@@ -61,6 +61,8 @@ orientations.
 | Samsung Galaxy Watch 9 (44mm) | `watch9` | 46×43.7×8.6 | 1.47" 480×480 round | 240×240 | - |
 | Samsung Galaxy Watch Ultra 2 (47mm) | `watchultra2` | 47.4×47.1×10.7 | 1.52" 498×498 round | 249×249 | - |
 | Apple Studio Display (27", 2026) | - | 623×478×168 | 27" 5120×2880 | - | 2560×1440 |
+| Apple HomeView (tabletop) | `tabletop` | 173.2×145.5×96.0 | 7" 1088×1088 | 544×544 | - |
+| Apple HomeView (Wall Mounted) | `wall` | 145.5×145.5×9.8 | 7" 1088×1088 | 544×544 | - |
 
 **Resolution basis.** The Galaxy S26 (and the foldables' FHD+ panels) are
 their panels at one-third scale. The QHD+ S26 Ultra uses One UI's default FHD+
@@ -69,7 +71,7 @@ density bucket nearest its true 163 dp/in), its 2448×1848 inner panel divides
 by the Fold 7 inner's own 2.4, and the Fold 8 Ultra's sharper inner panel
 keeps the Fold 7's 910×820 grid outright (2504/910 = 2256/820 = 2.75). Galaxy Tabs use their xhdpi dp grid (panel at half scale,
 an estimate since Samsung does not publish logical grids). iPhones, iPads, the
-Watches, the MacBooks, and the Studio Display use their exact point grids
+Watches, the MacBooks, the Studio Display and HomeView use their exact point grids
 (2x or 3x) - the iPhone Duo's inner 2670×1878 panel at 3x is 890×626, given
 open as the unrotated landscape width, as the Fold 8's is. The iPad mini's
 756×1158 is its panel at the 2x every iPad uses, until Apple lists the new
@@ -102,49 +104,50 @@ than 10% past this table.
 
 | Import | Minified | Gzip |
 | --- | --- | --- |
-| `GalaxyMockup` (Galaxy family) | 182.5 KB | 61.0 KB |
-| `IPhoneMockup` (iPhone family) | 187.9 KB | 62.4 KB |
-| `IPhoneDuoMockup` (iPhone Duo) | 196.1 KB | 64.1 KB |
-| `FoldMockup` (Galaxy Z Fold family) | 196.1 KB | 64.1 KB |
-| `FlipMockup` (Galaxy Z Flip family) | 188.4 KB | 62.3 KB |
-| `LaptopMockup` (MacBook Air, Pro + Neo) | 180.5 KB | 60.0 KB |
-| `IPadMockup` (iPad family) | 189.0 KB | 62.3 KB |
-| `GalaxyTabMockup` (Galaxy Tab family) | 189.3 KB | 62.4 KB |
-| `AppleWatchMockup` (Apple Watch) | 181.9 KB | 60.6 KB |
-| `GalaxyWatchMockup` (Galaxy Watch) | 181.9 KB | 60.6 KB |
-| `StudioDisplayMockup` (Studio Display) | 50.2 KB | 19.8 KB |
-| `BookMockup` (hardcover) | 44.7 KB | 17.3 KB |
-| `MagazineMockup` (glossy monthly) | 43.7 KB | 16.9 KB |
+| `GalaxyMockup` (Galaxy family) | 182.7 KB | 61.0 KB |
+| `IPhoneMockup` (iPhone family) | 188.1 KB | 62.4 KB |
+| `IPhoneDuoMockup` (iPhone Duo) | 194.1 KB | 64.1 KB |
+| `FoldMockup` (Galaxy Z Fold family) | 194.1 KB | 64.1 KB |
+| `FlipMockup` (Galaxy Z Flip family) | 188.5 KB | 62.5 KB |
+| `LaptopMockup` (MacBook Air, Pro + Neo) | 180.6 KB | 60.1 KB |
+| `IPadMockup` (iPad family) | 188.6 KB | 62.3 KB |
+| `GalaxyTabMockup` (Galaxy Tab family) | 189.0 KB | 62.4 KB |
+| `AppleWatchMockup` (Apple Watch) | 182.0 KB | 60.6 KB |
+| `GalaxyWatchMockup` (Galaxy Watch) | 182.1 KB | 60.6 KB |
+| `StudioDisplayMockup` (Studio Display) | 51.1 KB | 20.1 KB |
+| `HomeViewMockup` (HomeView) | 52.0 KB | 19.3 KB |
+| `BookMockup` (hardcover) | 44.9 KB | 17.4 KB |
+| `MagazineMockup` (glossy monthly) | 44.4 KB | 17.1 KB |
 | `BrochureMockup` (tri-fold) | 41.1 KB | 15.9 KB |
 | `BusinessCardMockup` (32 pt card) | 40.2 KB | 15.5 KB |
-| `IDCardMockup` (badge + lanyard) | 46.0 KB | 17.7 KB |
-| `CreditCardMockup` (embossed payment card) | 54.2 KB | 20.8 KB |
-| `PosterFrameMockup` (18×24 frame) | 44.5 KB | 17.2 KB |
-| `ProductBoxMockup` (retail carton) | 42.0 KB | 16.0 KB |
-| `RollupBannerMockup` (850×2000 stand) | 41.7 KB | 15.9 KB |
-| `BillboardMockup` (14×48 bulletin) | 42.8 KB | 16.2 KB |
-| `BusMockup` (transit bus) | 63.8 KB | 22.7 KB |
+| `IDCardMockup` (badge + lanyard) | 47.9 KB | 18.4 KB |
+| `CreditCardMockup` (embossed payment card) | 54.4 KB | 20.9 KB |
+| `PosterFrameMockup` (18×24 frame) | 46.7 KB | 18.0 KB |
+| `ProductBoxMockup` (retail carton) | 44.2 KB | 16.9 KB |
+| `RollupBannerMockup` (850×2000 stand) | 44.3 KB | 16.8 KB |
+| `BillboardMockup` (14×48 bulletin) | 44.2 KB | 16.5 KB |
+| `BusMockup` (transit bus) | 64.0 KB | 22.8 KB |
 | `VanMockup` (cargo van) | 66.6 KB | 23.2 KB |
-| `BusShelterMockup` (6-sheet shelter) | 48.5 KB | 18.5 KB |
+| `BusShelterMockup` (6-sheet shelter) | 54.9 KB | 20.1 KB |
 | `GreetingCardMockup` (A7 card) | 40.2 KB | 15.6 KB |
-| `VinylRecordMockup` (12" LP) | 44.1 KB | 16.6 KB |
-| `TVSetMockup` (65" TV) | 56.0 KB | 21.7 KB |
-| `AFrameSignMockup` (sandwich board) | 43.1 KB | 16.8 KB |
-| `DOOHTotemMockup` (digital totem) | 41.7 KB | 16.0 KB |
-| `StorefrontMockup` (shop façade) | 46.1 KB | 17.0 KB |
+| `VinylRecordMockup` (12" LP) | 46.5 KB | 17.6 KB |
+| `TVSetMockup` (65" TV) | 56.0 KB | 21.8 KB |
+| `AFrameSignMockup` (sandwich board) | 44.2 KB | 17.1 KB |
+| `DOOHTotemMockup` (digital totem) | 44.1 KB | 16.7 KB |
+| `StorefrontMockup` (shop façade) | 48.7 KB | 17.8 KB |
 | `SemiTrailerMockup` (53 ft dry van) | 55.3 KB | 19.4 KB |
 | `MailerBoxMockup` (shipper box) | 45.6 KB | 17.3 KB |
 | `MilkCartonMockup` (gable-top carton) | 48.6 KB | 18.5 KB |
-| `ShoppingBagMockup` (kraft carrier) | 45.1 KB | 17.4 KB |
+| `ShoppingBagMockup` (kraft carrier) | 45.6 KB | 17.7 KB |
 | `CustomPanelMockup` (any-size sheet) | 40.5 KB | 15.6 KB |
 | `CustomBoxMockup` (any-size box) | 40.6 KB | 15.7 KB |
-| Whole library (every export) | 499.7 KB | 150.0 KB |
+| Whole library (every export) | 524.3 KB | 157.8 KB |
 
 The phones, foldables, tablets, watches and laptops use a small CSG engine
 ([`three-bvh-csg`](https://github.com/gkjohnson/three-bvh-csg)) that machines
 their USB-C ports, speaker slots, mic holes and band slots into the chassis as
 real cavities. It adds ~35 KB gzip to those families and tree-shakes away
-entirely when you import only the Studio Display or object mockups, which
+entirely when you import only the Studio Display, HomeView or object mockups, which
 have nothing to machine.
 
 ## Renderer-agnostic specs
@@ -164,6 +167,7 @@ import {
   APPLE_WATCH_VARIANTS,
   GALAXY_WATCH_VARIANTS,
   STUDIO_DISPLAY,
+  HOMEVIEW_DISPLAY,
 } from 'react-3d-mockups/core'
 ```
 

@@ -859,6 +859,11 @@ function MockupExplorerImpl({
     // move them all onto the same spot.
     ...(arranged ? ['position', 'rotation', 'scale'] : []),
     ...ownedByItems,
+    // A prop the variant on stage ignores (HomeView's wall slab has no hinge
+    // to `tilt`) would be a control that moves nothing.
+    ...Object.entries(spec.variantOnly ?? {})
+      .filter(([, variants]) => spec.variants && !variants.includes(p.variant))
+      .map(([name]) => name),
   ])
   const panel = panelProps(spec, driven)
   const editable = [...panel.object, ...panel.transform, ...(panel.camera ? [panel.camera] : []), ...panel.stage]

@@ -78,7 +78,12 @@ const ROWS = {
   'flip8-open': ['flip', { variant: 'flip8', openAngle: true }],
   'flip8-closed': ['flip', { variant: 'flip8', openAngle: false }],
   studiodisplay: ['studioDisplay', {}],
+  tabletop: ['homeView', { variant: 'tabletop' }],
+  wall: ['homeView', { variant: 'wall' }],
 }
+
+/** Kinds with a single pose: their props take no `orientation`. */
+const SINGLE_POSE = new Set(['laptop', 'studioDisplay', 'homeView'])
 
 /** Pull (label, variantKey, panel, portrait, landscape) out of the spec table. */
 function parseDoc() {
@@ -128,9 +133,10 @@ for (const row of rows) {
     const doc = row[orientation]
     if (!doc) continue
     const docPx = { width: Number(doc[1]), height: Number(doc[2]) }
-    // Laptops and the Studio Display have a single pose; their props take no
-    // orientation, so asking for one would silently return the same rect twice.
-    const props = kind === 'laptop' || kind === 'studioDisplay' ? baseProps : { ...baseProps, orientation }
+    // Laptops, the Studio Display and HomeView have a single pose; their props
+    // take no orientation, so asking for one would silently return the same
+    // rect twice.
+    const props = SINGLE_POSE.has(kind) ? baseProps : { ...baseProps, orientation }
     const info = mockupInfo(kind, props).primary
     const ok = info.px.width === docPx.width && info.px.height === docPx.height
     const modelled = info.units.width / info.units.height
@@ -175,7 +181,7 @@ for (const row of rows) {
   const entry = ROWS[row.key]
   if (!entry || !row.panel) continue
   const [kind, baseProps] = entry
-  const props = kind === 'laptop' || kind === 'studioDisplay' ? baseProps : { ...baseProps, orientation: 'portrait' }
+  const props = SINGLE_POSE.has(kind) ? baseProps : { ...baseProps, orientation: 'portrait' }
   const info = mockupInfo(kind, props).primary
   // Panel grids are quoted long-edge-first; compare like with like.
   const [pa, pb] = row.panel

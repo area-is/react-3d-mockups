@@ -10,6 +10,7 @@ export { StudioDisplayMockup, type StudioDisplayMockupProps } from './studio-dis
 export { FoldMockup, type FoldMockupProps } from './fold-mockup'
 export { IPhoneDuoMockup, type IPhoneDuoMockupProps } from './iphone-duo-mockup'
 export { FlipMockup, type FlipMockupProps } from './flip-mockup'
+export { HomeViewMockup, type HomeViewMockupProps } from './homeview-mockup'
 export { TumbleControls, type TumbleControlsProps, type TumbleControlsHandle } from './tumble-controls'
 export { usePrefersReducedMotion } from './use-reduced-motion'
 
@@ -117,6 +118,7 @@ export {
 export { StudioDisplay, type StudioDisplayProps } from './devices/studio-display/studio-display'
 export { Fold, type FoldProps, IPhoneDuo, type IPhoneDuoProps, type FoldCommonProps } from './devices/fold/fold'
 export { Flip, type FlipProps } from './devices/flip/flip'
+export { HomeView, type HomeViewProps } from './devices/homeview/homeview'
 export { Book, type BookProps } from './objects/book/book'
 export { Magazine, type MagazineProps } from './objects/magazine/magazine'
 export { Brochure, type BrochureProps } from './objects/brochure/brochure'
@@ -167,6 +169,7 @@ export {
   APPLE_WATCH_COLORWAYS,
   GALAXY_WATCH_COLORWAYS,
   STUDIO_DISPLAY_COLORWAYS,
+  HOMEVIEW_COLORWAYS,
   findColorway,
 } from './core'
 export type {
@@ -180,6 +183,7 @@ export type {
   FoldVariant,
   IPhoneDuoVariant,
   FlipVariant,
+  HomeViewVariant,
   TVVariant,
 } from './core'
 export type {

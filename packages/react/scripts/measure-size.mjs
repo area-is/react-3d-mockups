@@ -52,6 +52,7 @@ const ENTRIES = [
   ['AppleWatchMockup', 'Apple Watch'],
   ['GalaxyWatchMockup', 'Galaxy Watch'],
   ['StudioDisplayMockup', 'Studio Display'],
+  ['HomeViewMockup', 'HomeView'],
   ['BookMockup', 'hardcover'],
   ['MagazineMockup', 'glossy monthly'],
   ['BrochureMockup', 'tri-fold'],

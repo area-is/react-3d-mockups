@@ -27,6 +27,7 @@ import {
   GALAXY_COLORWAYS,
   GALAXY_TAB_COLORWAYS,
   GALAXY_WATCH_COLORWAYS,
+  HOMEVIEW_COLORWAYS,
   IPAD_COLORWAYS,
   IPHONE_COLORWAYS,
   IPHONE_DUO_COLORWAYS,
@@ -52,6 +53,7 @@ const FAMILY_OF = {
   AppleWatchMockup: 'apple-watch',
   GalaxyWatchMockup: 'galaxy-watch',
   StudioDisplayMockup: 'studio-display',
+  HomeViewMockup: 'homeview',
 }
 
 
@@ -68,6 +70,7 @@ const BRANDS = {
   LaptopMockup: 'Apple',
   AppleWatchMockup: 'Apple',
   StudioDisplayMockup: 'Apple',
+  HomeViewMockup: 'Apple',
 }
 
 /** Each family's colorway catalog: keyed by variant, or one list for a single model. */
@@ -83,6 +86,7 @@ const COLORWAYS = {
   AppleWatchMockup: APPLE_WATCH_COLORWAYS,
   GalaxyWatchMockup: GALAXY_WATCH_COLORWAYS,
   StudioDisplayMockup: STUDIO_DISPLAY_COLORWAYS,
+  HomeViewMockup: HOMEVIEW_COLORWAYS,
 }
 
 /**
