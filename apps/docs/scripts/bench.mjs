@@ -302,8 +302,23 @@ const SCENARIOS = {
     await page.goto(`${BASE}/`, { waitUntil: 'load', timeout: 180_000 })
     await firstFrame(page)
     await sleep(1500)
-    const before = await slideIndex(page)
     await setHidden(page, true)
+    // Count from when the page has paused the dwell bar, not from when it was
+    // told. Under SwiftShader a frame of the stage can hold the main thread for
+    // seconds, and the bar's CSS animation runs on through it: a slide that was
+    // already due when the tab went hidden can land before the pause does.
+    // That is autoplay finishing a visible slide, not advancing while hidden.
+    // (No bar at all means autoplay is off, so there is nothing to wait for.)
+    await page.waitForFunction(
+      () => {
+        const bar = document.querySelector('.carousel-dwell-fill')
+        return !bar || bar.dataset.running === 'false'
+      },
+      null,
+      { timeout: 60_000 }
+    )
+    const before = await slideIndex(page)
+    // Longer than two autoplay intervals, as for `offscreen`.
     await sleep(13_000)
     const after = await slideIndex(page)
     await setHidden(page, false)
