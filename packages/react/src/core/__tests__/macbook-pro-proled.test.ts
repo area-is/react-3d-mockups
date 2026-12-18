@@ -54,6 +54,19 @@ describe.each(Object.entries(PUBLISHED))('%s', (variant, published) => {
     expect(spec.display.height).toBeGreaterThan(mini.display.height)
   })
 
+  it('rounds the panel 6.0 mm on all four corners and the lid ~10.7 mm, as Apple’s bezel drawing does', () => {
+    // The OLED panel is rounded alike top and bottom - not the mini-LED
+    // panel's rounded top over a square bottom. The screen is clipped with a
+    // circular CSS radius, so the spec value is what renders.
+    for (const r of spec.display.radius) expect(mm(r)).toBeCloseTo(6.0, 1)
+    expect(mockupInfo('laptop', { variant: key }).primary.radius?.units).toEqual(spec.display.radius)
+    // The outline is `roundedRectShape`'s quadratic corner, which reaches
+    // 0.854 of its radius at 45°, offset by the lid's bevel: what a corner
+    // measures at the 45° point on Apple's drawing (10.65-10.70 mm).
+    const atFortyFive = 0.854 * (spec.footprint.radius - spec.lid.bevel) + spec.lid.bevel
+    expect(mm(atFortyFive)).toBeCloseTo(10.7, 0)
+  })
+
   it('frames the panel in ~4.2 mm bezels', () => {
     const side = mm(spec.footprint.width - spec.display.width) / 2
     const top = mm(spec.footprint.depth / 2 - (spec.display.offsetY + spec.display.height / 2))

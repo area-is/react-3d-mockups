@@ -139,6 +139,23 @@ breaking change can ship in a minor release, and is always listed under
 
 ### Fixed
 
+- **The PROLED MacBook Pros' panel and lid corners.** The panel carried the
+  mini-LED Pro's corners, 3.8 mm at the top and square at the bottom. Apple's
+  product bezel drawing for the PROLED Pros has 6.0 mm on all four, and on
+  both sizes, so `display.radius` (and the screen region `mockupInfo`
+  reports) is now 6.0 mm on every corner. The lid and base outline rendered
+  7.4 mm at the 45° point against the drawing's 10.7 mm, concentric with
+  the panel. It now renders 10.7 mm (`footprint.radius` 0.172, 12.45 mm
+  nominal, since `roundedRectShape`'s quadratic corners reach 0.854 of it).
+  The mini-LED Pros and the Airs are unchanged.
+- **The Studio Display's corners and edge-to-edge glass.** The enclosure's
+  corners rendered 9.5 mm at the 45° point against 4.7-5.0 mm in Apple's
+  2026 bezel drawing, and its 2.5 mm edge bevel plus a glass sheet inset
+  from the flat face showed a 1.9 mm ring of aluminium round the front,
+  where the drawing has black glass to under 0.2 mm of the outline. The
+  corner now renders 4.85 mm, the bevel is 0.35 mm, and the glass covers
+  the whole flat face, concentric with it, as the component's description
+  always said.
 - **A foldable's outer corners changed shape as the hinge reached flat.** The
   flat pose draws one slab with `roundedRectShape`'s quadratic Bézier
   corners; every other angle drew two halves with circular-arc corners of

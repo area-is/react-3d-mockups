@@ -27,6 +27,9 @@
 > Apple's new **Studio Display XDR** bezel shows the same face as the 2026 Studio Display.
 > That makes the XDR a stand variant of a model we already have, not a new model.
 
+**Update, same day:** the three corner fixes are applied in this PR (see *Applied* under
+each finding). HomeView follows as a new mockup kind.
+
 ## Scope and method
 
 Same question as the earlier reports: which Apple and Samsung screens are missing from the
@@ -245,6 +248,9 @@ have.
 its occluder, not its size, so `mockupInfo` regions keep their rects. The
 `laptop-proled14` and `laptop-proled16` visual baselines will change.
 
+**Applied.** Both specs now use `PROLED_PANEL_RADIUS`, 6.0 mm on all four corners, and the
+re-rendered corners match Apple's drawing at the top and the bottom. A test pins it.
+
 #### 2. PROLED MacBook Pro: the lid corners are too tight (medium)
 
 | Lid corner (r_eq) | Apple's bezel | Model, rendered |
@@ -265,6 +271,14 @@ rim follows `footprint.radius - rim`, so it stays concentric on its own.
 The footprint is shared by the lid and the base. The base's plan-view corners move with
 it, so check them against Apple's top-down render of the 16″ before committing. That is
 the render the October commit used for the deck.
+
+**Applied, with a correction.** A quadratic corner reaches 0.854 of its radius at 45°,
+not 0.9: the corner is offset by the bevel, so it measures 0.854 (r − bevel) + bevel. At
+0.163 the lid rendered 10.0 mm (14″) and 10.5 mm (16″), measured from the top at 5.4 and
+4.9 px/mm. Both specs now use **0.172** (12.45 mm nominal), which works out to 10.72 mm.
+Re-rendered, it measures 10.66 mm (14″) and 10.46 mm (16″, one pixel step short). The base
+shares the outline, since lid and base close onto each other, and its 2 mm bevel puts its
+plan corner at 10.9 mm. A test pins the lid's 45° value.
 
 The mini-LED Pros are also about 1.8 mm tight (≈ 0.140 would match). That is pre-existing
 and lower priority. The Air is within about 1 mm, which is at the edge of this method's
@@ -297,6 +311,17 @@ of glass to the edge, and the aluminium shows only on the sides. The model's gla
   front bevel, or glass laid over it; it is a small scene change, not only numbers.
 
 If the XDR is added, it shares this face, so fix this first.
+
+**Applied.** The changes:
+
+- `body.radius` is now 0.0489 (5.6 mm nominal), which renders 4.85 mm at 45°. It measured
+  4.71 mm, one 0.94 mm pixel step from that, against Apple's 4.74 and 4.97.
+- The front bevel is 0.35 mm (`bevel` 0.003, from 0.022).
+- The glass covers the whole flat face: 5.411 × 3.142, radius 0.0459. That is the body
+  inset by the bevel, so it is concentric with it.
+
+The face-on render now shows black glass to a hairline at the edge. The component's
+docstring already described this.
 
 ### Visual pass: nothing new
 
@@ -336,6 +361,13 @@ cases `laptop-proled14`, `laptop-proled16` and their `-lid` poses will move. The
 November report found the committed baselines do not reproduce on this environment's
 Chromium. The baselines should therefore be regenerated on the machine that drew the rest,
 or the change diffed against `main` rendered on the same machine, as #70 did.
+
+**As applied:** the four PROLED baselines do reproduce here on `main`, to 0.004-0.021%.
+The bus, van, storefront, `laptop` and `laptop-neo` cases do not. So only the PROLED
+baselines were regenerated. Their diffs against `main` touch only the lid, base and panel
+corners. The sidebar thumbnails for the two PROLED Pros and the Studio Display were
+regenerated as well. A control thumbnail (`ipad-mini`) moved 30 px on this machine; these
+moved 629 to 2,420 px.
 
 ### Proposed `DEVICE_LINEUP` rows
 

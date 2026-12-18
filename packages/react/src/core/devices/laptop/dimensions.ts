@@ -397,6 +397,27 @@ const MACBOOK_NEO_13: LaptopSpec = {
 const PROLED_ISLAND: LaptopIsland = { width: 0.1623, height: 0.0856, offsetY: 0.0635 }
 
 /**
+ * The PROLED Pros' panel corners: 6.0 mm on all four, the OLED panel rounded
+ * alike top and bottom as on iPad and iPhone. Apple's product bezel drawing
+ * (Design Resources, "MacBook Pro with PROLED XDR Display") measures 5.97 to
+ * 6.06 mm at the 45° point on every corner of both sizes. The same
+ * measurement on the mini-LED Pro's drawing gives its 3.6 mm rounded top and
+ * square bottom, so the difference is the hardware's and not the method's.
+ */
+const PROLED_PANEL_RADIUS = [0.083, 0.083, 0.083, 0.083] as const
+
+/**
+ * The PROLED Pros' outline corner, shared by lid and base (they close onto
+ * each other). Apple's bezel drawing gives the lid 10.65-10.70 mm at the 45°
+ * point on both sizes - 1.5 mm softer than the mini-LED Pro's 9.2 mm on its
+ * own drawing, and concentric with the panel: 10.7 mm less the 4.6 mm drawn
+ * border is the panel's 6.0. `roundedRectShape` corners are quadratic and
+ * reach 0.854 of their nominal radius at 45°, so the lid (0.58 mm bevel)
+ * needs 12.45 mm nominal to render 10.7 mm.
+ */
+const PROLED_FOOTPRINT_RADIUS = 0.172
+
+/**
  * MacBook Pro 14" with PROLED XDR display (M5 Pro / M5 Max, October 2026) -
  * 310.8 x 216.3 x 15.0 mm closed, 14.2" tandem OLED touchscreen at 3024x1986
  * and 254 ppi. A new body, 1.8 mm narrower and 4.9 mm shallower than the
@@ -416,7 +437,7 @@ const PROLED_ISLAND: LaptopIsland = { width: 0.1623, height: 0.0856, offsetY: 0.
  * to a millimetre). Default scaled resolution 1512x993 (2x).
  */
 const MACBOOK_PRO_14_PROLED: LaptopSpec = {
-  footprint: { width: 4.293, depth: 2.988, radius: 0.113 },
+  footprint: { width: 4.293, depth: 2.988, radius: PROLED_FOOTPRINT_RADIUS },
   base: { thickness: 0.149, bevel: 0.028 },
   lid: { thickness: 0.047, bevel: 0.008 },
   // The glass reaches to 1.1 mm from the lid's edge: the panel stops 4.2 mm
@@ -424,10 +445,10 @@ const MACBOOK_PRO_14_PROLED: LaptopSpec = {
   glass: { rim: 0.015 },
   // Active area 302.4 x 198.6 mm (3024:1986 exactly, so 1512 points render
   // 993 tall), 4.3 mm below the lid's top edge. The chin takes the rest of
-  // the lid, 13.4 mm, as it does on the mini-LED Pros. Corners as the
-  // mini-LED's bezel drawing (3.8 mm top, square bottom) - the PROLED's
-  // imagery cannot tell its panel corners from the art's.
-  display: { width: 4.1768, height: 2.7431, radius: [0.052, 0.052, 0, 0], offsetY: 0.063 },
+  // the lid, 13.4 mm, as it does on the mini-LED Pros. The corners are
+  // PROLED_PANEL_RADIUS on all four, not the mini-LED LCD's 3.8 mm top and
+  // square bottom.
+  display: { width: 4.1768, height: 2.7431, radius: PROLED_PANEL_RADIUS, offsetY: 0.063 },
   island: PROLED_ISLAND,
   // The well 9.4 mm from the back edge: the mini-LED 14"'s 14.2 less the
   // 4.9 mm the body lost.
@@ -484,13 +505,14 @@ const MACBOOK_PRO_14_PROLED: LaptopSpec = {
  * the way the 14" PROLED follows the 14". Default scaled 1736x1133 (2x).
  */
 const MACBOOK_PRO_16_PROLED: LaptopSpec = {
-  footprint: { width: 4.91, depth: 3.373, radius: 0.113 },
+  footprint: { width: 4.91, depth: 3.373, radius: PROLED_FOOTPRINT_RADIUS },
   base: { thickness: 0.163, bevel: 0.028 },
   lid: { thickness: 0.047, bevel: 0.008 },
   glass: { rim: 0.015 },
   // Active area 347.2 x 226.6 mm, 4.3 mm below the lid's top edge; the chin
-  // takes the rest, 13.3 mm.
-  display: { width: 4.7956, height: 3.1298, radius: [0.052, 0.052, 0, 0], offsetY: 0.062 },
+  // takes the rest, 13.3 mm. The 14"'s four 6.0 mm corners (5.97-5.98 mm on
+  // the 16"'s own bezel drawing).
+  display: { width: 4.7956, height: 3.1298, radius: PROLED_PANEL_RADIUS, offsetY: 0.062 },
   island: PROLED_ISLAND,
   // 18.8 mm from the back edge: the mini-LED 16"'s 22.6 less the 3.9 mm the
   // body lost. Apple's top-down render puts it ~18 mm behind the deck's edge.
