@@ -21,6 +21,7 @@ import {
   GalaxyTabMockup,
   GalaxyWatchMockup,
   GreetingCardMockup,
+  HomeViewMockup,
   IDCardMockup,
   IPadMockup,
   IPhone,
@@ -49,6 +50,7 @@ import {
   GALAXY_COLORWAYS,
   GALAXY_TAB_COLORWAYS,
   GALAXY_WATCH_COLORWAYS,
+  HOMEVIEW_COLORWAYS,
   IPAD_COLORWAYS,
   IPHONE_COLORWAYS,
   IPHONE_DUO_COLORWAYS,
@@ -90,6 +92,11 @@ export interface ExplorerSpec {
   bareName?: string
   /** Selectable variants, when the family has more than one. */
   variants?: { id: string; label: string }[]
+  /**
+   * Props only some variants use, each with the variants that use it. The
+   * panel leaves the row out while any other variant is on stage.
+   */
+  variantOnly?: Record<string, string[]>
   /** Retail colorways per variant id (`''` for families without variants). */
   colorways?: Record<string, Colorway[]>
   /** Does it accept `orientation`? */
@@ -269,6 +276,18 @@ const DEVICES: Record<string, ExplorerSpec> = {
     kind: 'studioDisplay',
     label: 'Studio Display',
     colorways: single(STUDIO_DISPLAY_COLORWAYS),
+  },
+  HomeViewMockup: {
+    Component: HomeViewMockup,
+    name: 'HomeViewMockup',
+    kind: 'homeView',
+    label: 'HomeView',
+    variants: [
+      { id: 'tabletop', label: 'HomeView' },
+      { id: 'wall', label: 'HomeView (Wall Mounted)' },
+    ],
+    variantOnly: { tilt: ['tabletop'] },
+    colorways: HOMEVIEW_COLORWAYS,
   },
 }
 

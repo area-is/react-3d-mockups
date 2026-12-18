@@ -26,6 +26,7 @@ import {
   MilkCartonMockup,
   MockupCanvas,
   StudioDisplayMockup,
+  HomeViewMockup,
   GalaxyMockup,
   PosterFrameMockup,
   ProductBoxMockup,
@@ -41,6 +42,7 @@ import {
   AppleWatchMockup,
   GalaxyWatchMockup,
   FLIP_COLORWAYS,
+  HOMEVIEW_COLORWAYS,
   FOLD_COLORWAYS,
   GALAXY_COLORWAYS,
   IPHONE_COLORWAYS,
@@ -270,6 +272,17 @@ const MODELS = new Map<unknown, ModelControls>([
     },
   ],
   [StudioDisplayMockup, { catalog: STUDIO_DISPLAY_COLORWAYS }],
+  [
+    HomeViewMockup,
+    {
+      variants: [
+        { value: 'tabletop', label: 'HomeView' },
+        { value: 'wall', label: 'HomeView (Wall Mounted)' },
+      ],
+      catalogs: HOMEVIEW_COLORWAYS as Record<string, Colorway[]>,
+      controls: [{ ...openAngle(0, 55, 20, 'tilt'), label: 'tilt', title: 'How far the display tilts back on its hinge' }],
+    },
+  ],
   [
     FoldMockup,
     {

@@ -21,6 +21,7 @@ import { IPAD_VARIANTS, GALAXY_TAB_VARIANTS } from './devices/tablet/dimensions'
 import { APPLE_WATCH_VARIANTS, GALAXY_WATCH_VARIANTS } from './devices/watch/dimensions'
 import { FOLD_VARIANTS, IPHONE_DUO_VARIANTS } from './devices/fold/dimensions'
 import { FLIP_VARIANTS } from './devices/flip/dimensions'
+import { HOMEVIEW_VARIANTS } from './devices/homeview/dimensions'
 import type { TVVariant } from './objects/tv/dimensions'
 import type { Orientation } from './orientation'
 
@@ -50,6 +51,7 @@ export const CATALOG_AXES: { [K in MockupKind]?: Axes<K> } = {
   fold: { variant: keys(FOLD_VARIANTS), openAngle: POSES, orientation: ORIENTATIONS },
   iphoneDuo: { variant: keys(IPHONE_DUO_VARIANTS), openAngle: POSES, orientation: ORIENTATIONS },
   flip: { variant: keys(FLIP_VARIANTS), openAngle: POSES, orientation: ORIENTATIONS },
+  homeView: { variant: keys(HOMEVIEW_VARIANTS) },
   posterFrame: { mat: [false, true] },
   // `perforated` shares `full`'s rects, so enumerating it would duplicate rows.
   bus: { coverage: ['panel', 'full'] },

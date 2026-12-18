@@ -9,6 +9,29 @@ breaking change can ship in a minor release, and is always listed under
 
 ### Added
 
+- **HomeView (`HomeViewMockup`, `<HomeView>`).** Apple's smart-home display,
+  on sale since 13 November 2026, as a new kind with both retail forms:
+  - **`variant="tabletop"`** (the default): the display on its stainless-steel
+    hinge over the domed speaker base, with the perforated grille band and the
+    USB-C port on the back. A new `tilt` prop sets the hinge angle from 0°
+    (upright) to 55°, defaulting to 20°.
+  - **`variant="wall"`**: HomeView (Wall Mounted), the 9.8 mm slab alone.
+
+  The face is Apple's published 145.5 mm square. The tabletop stands
+  173.2 × 96.0 mm when upright and 136.7 × 130.2 mm fully reclined, and the
+  model reproduces both. Within that face:
+  - the 7″ square panel is 1088 px at 220 ppi, so the default screen is
+    544 × 544, the library's first square one, and there is no `orientation`
+    prop;
+  - the panel sits behind a black glass border about 10 mm wide;
+  - the camera and microphone are at the top, a microphone is on each side,
+    and the speaker holes run round the bottom corners.
+
+  The hinge, the dome and the grille are measured off Apple's spec drawings.
+  Colorways come from `HOMEVIEW_COLORWAYS[variant]`: `silver`, `starlight`,
+  `rosepink` and `spacegray` for the tabletop, `silver` and `spacegray` for the
+  wall model. Its dimensions are exported from `react-3d-mockups/core` as
+  `HOMEVIEW_DISPLAY`, `HOMEVIEW_BASE` and `HOMEVIEW_HINGE`.
 - **Galaxy Tab S12 Ultra.** `GalaxyTabMockup` gains `variant="tabs12ultra"`,
   announced 30 September 2026. Samsung publishes the Tab S11 Ultra's body to
   the tenth of a millimetre (326.3×208.5×5.1 mm) around the same 14.6"

@@ -6,6 +6,7 @@ import type { FlipVariant } from './devices/flip/dimensions'
 import type { LaptopVariant } from './devices/laptop/dimensions'
 import type { GalaxyTabVariant, IPadVariant } from './devices/tablet/dimensions'
 import type { AppleWatchVariant, GalaxyWatchVariant } from './devices/watch/dimensions'
+import type { HomeViewVariant } from './devices/homeview/dimensions'
 
 /**
  * The well-known retail colorways of every device, as pure data. A device's
@@ -265,6 +266,21 @@ export const GALAXY_WATCH_COLORWAYS: Record<GalaxyWatchVariant, Colorway[]> = {
 export const STUDIO_DISPLAY_COLORWAYS: Colorway[] = [
   { id: 'silver', name: 'Silver', color: '#c8cbd0' },
 ]
+
+// The anodised aluminium of the base and the slab, sampled on the lit side of
+// each dome in Apple's colour shots. The wall model comes in two of them.
+const HOMEVIEW_SILVER: Colorway = { id: 'silver', name: 'Silver', color: '#d9dadc' }
+const HOMEVIEW_SPACE_GRAY: Colorway = { id: 'spacegray', name: 'Space Gray', color: '#77767b' }
+
+export const HOMEVIEW_COLORWAYS: Record<HomeViewVariant, Colorway[]> = {
+  tabletop: [
+    HOMEVIEW_SILVER,
+    { id: 'starlight', name: 'Starlight', color: '#ddd3c8' },
+    { id: 'rosepink', name: 'Rose Pink', color: '#d9c1be' },
+    HOMEVIEW_SPACE_GRAY,
+  ],
+  wall: [HOMEVIEW_SILVER, HOMEVIEW_SPACE_GRAY],
+}
 
 /** Resolve a colorway id against a catalog (undefined when not found). */
 export function findColorway(catalog: Colorway[] | undefined, id: string | undefined): Colorway | undefined {

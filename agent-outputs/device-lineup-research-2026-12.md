@@ -28,7 +28,8 @@
 > That makes the XDR a stand variant of a model we already have, not a new model.
 
 **Update, same day:** the three corner fixes are applied in this PR (see *Applied* under
-each finding). HomeView follows as a new mockup kind.
+each finding). HomeView is added in this PR too, as a new mockup kind (see *Applied*
+under its section).
 
 ## Scope and method
 
@@ -113,6 +114,28 @@ match what the October report took from the pre-order spec page:
 
   The October report wanted to wait for photography of the hinge and speaker base. The
   launch-week reviews (9to5Mac's, and the roundup below) now carry it.
+
+*Applied:* `HomeViewMockup` / `<HomeView>`, kind `homeView`, with `variant` set to
+`tabletop` (the default) or `wall`.
+
+- **Tilt.** `tilt` runs from 0° to 55° and defaults to 20°.
+- **Source.** The geometry comes from Apple's spec drawings, which share one scale of
+  3.106 px per mm (the 452 px face is 145.5 mm).
+- **Face.** The black glass border is 10.3 mm and the panel corner 17.6 mm. The camera
+  is Ø3.2 mm, 4.8 mm below the top edge, with the microphone 6.9 mm to its left. There is
+  a side microphone at mid-height, and the speaker holes sit on the bottom corners'
+  curve.
+- **Hinge.** It pivots on the slab's back, 71.6 mm above the desk and 43.9 mm above the
+  slab's bottom edge. That gives 173.2 × 96.0 mm upright, as Apple publishes. At 55° it
+  gives about 137 × 128 mm against Apple's 136.7 × 130.2 mm. A test pins both, and checks
+  that the slab clears the dome at full tilt.
+- **Base.** Ø83.5 mm, with a 50 mm wall and the dome's apex at 91.3 mm. The grille band
+  runs from 5 to 26.5 mm, and the USB-C port is on the back.
+- **Check.** A side render overlaid on Apple's side drawing agrees to within about
+  2 mm.
+- **Screen.** 544 × 544 stays the derived 2× guess until Apple publishes a logical grid.
+- **Docs.** Each variant gets its own page, `homeview` and `homeview-wall-mounted`, with
+  four visual cases and thumbnails.
 
 #### Apple Watch Series 12 (PRODUCT)RED: already covered
 

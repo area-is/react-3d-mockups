@@ -226,6 +226,7 @@ export {
   APPLE_WATCH_COLORWAYS,
   GALAXY_WATCH_COLORWAYS,
   STUDIO_DISPLAY_COLORWAYS,
+  HOMEVIEW_COLORWAYS,
   findColorway,
   railColor,
 } from './colorways'
@@ -237,6 +238,7 @@ export * from './devices/laptop/dimensions'
 export * from './devices/tablet/dimensions'
 export * from './devices/watch/dimensions'
 export * from './devices/studio-display/dimensions'
+export * from './devices/homeview/dimensions'
 export * from './devices/fold/dimensions'
 export * from './devices/flip/dimensions'
 // The foldables' shared hinge linkage (pure math).

@@ -1,0 +1,106 @@
+---
+title: HomeView
+description: The HomeView in WebGL, with a live prop explorer and the full HomeViewMockup reference.
+---
+
+Drive every prop from the inspector; the `demo.tsx` panel rewrites itself to
+exactly what is being passed. The explorer and every example below are pinned to `variant="tabletop"`; the props, regions and colorways apply to the whole family.
+
+<MockupExplorer component="HomeViewMockup" variant="tabletop" />
+
+`<HomeView>` renders Apple's HomeView smart-home display, and `<HomeViewMockup>`
+is the all-in-one version. It comes in both retail forms, chosen with
+`variant`:
+
+- **`tabletop`** (the default): the display on its polished stainless-steel
+  hinge, over the domed aluminium speaker base with its perforated grille.
+- **`wall`**: HomeView (Wall Mounted), the 9.8 mm slab on its own.
+
+Both have the same 7″ square panel behind a black glass border about 10 mm
+wide. The face carries the camera and microphone at the top. The speaker holes
+run round the slab's bottom corners and a microphone sits on each side.
+
+The figures come from Apple's own spec drawings and are checked against its
+published sizes. The face is 145.5 mm square. The tabletop stands 173.2 mm
+tall and 96.0 mm deep when upright, and 136.7 mm by 130.2 mm when tilted all
+the way back. The hinge, the dome and the grille band are measured from the
+drawings. HomeView is the library's first square panel, so there is no
+`orientation` prop: portrait and landscape would be the same 544 × 544 screen.
+
+## `<HomeView>` vs `<HomeViewMockup>`
+
+<BareVsMockup object="HomeView" kind="homeView" slot="Screen" />
+
+To render this model, pass `variant="tabletop"`.
+
+```tsx
+import { MockupCanvas, HomeView, HomeViewMockup } from 'react-3d-mockups'
+
+// The one-liner: its own canvas, with lighting, a ground shadow, drag-to-orbit
+// controls and a camera already framed on the object.
+<HomeViewMockup variant="tabletop" float style={{ height: 520 }}>
+  <YourApp />
+</HomeViewMockup>
+
+// The same model with no stage of its own. Inside a canvas you arrange
+// yourself it can be posed, animated, lit and joined by anything else.
+<MockupCanvas>
+  <HomeView variant="tabletop" rotation={[0, 0.4, 0]}>
+    <YourApp />
+  </HomeView>
+</MockupCanvas>
+```
+
+## Props
+
+Beyond the [shared screen props](/docs/screen-content) and, on the mockup, the
+[shared mockup props](/docs/api):
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `'tabletop' \| 'wall'` | `'tabletop'` | Which HomeView to render: the display on its hinge over the speaker base, or the wall-mounted slab alone. |
+| `tilt` | `number` | `20` | How far the display leans back on its hinge, in degrees from upright: 0 to 55, the hinge's travel. Values outside that range are clamped. Ignored by `wall`, which hangs flat. |
+| `color` | `string` | `'#d9dadc'` | Aluminium finish of the slab and the base. Takes a colorway id from `HOMEVIEW_COLORWAYS[variant]` (see [Colorways](#colorways)) or any CSS color. The hinge stays stainless steel. |
+| `resolution` | `number` | `544` | CSS pixel width of the virtual display; the panel is square, so the height is the same. The default is the 1088 px panel at 2x. |
+
+## Regions
+
+One region: the screen (bare children). Use the explicit
+`<HomeViewMockup.Screen>` slot when you want per-surface overrides:
+`surfaceBackground`, `resolution`, `surfaceStyle`. The same slot exists on
+the bare `<HomeView>`.
+
+## Colorways
+
+Pass a colorway id from `HOMEVIEW_COLORWAYS[variant]` for the retail finish,
+or any CSS color for a custom one. An id wins over a CSS color of the same
+name, so pass hex if you mean the CSS one.
+
+| Model | Colorway ids (body color) |
+| --- | --- |
+| HomeView (`tabletop`) | `silver` (`#d9dadc`), `starlight` (`#ddd3c8`), `rosepink` (`#d9c1be`), `spacegray` (`#77767b`) |
+| HomeView (Wall Mounted) (`wall`) | `silver` (`#d9dadc`), `spacegray` (`#77767b`) |
+
+## This model
+
+### HomeView
+
+The tabletop HomeView, $299 since 13 November 2026, in four finishes:
+`silver`, `starlight`, `rosepink`, `spacegray`. `tilt` sets the hinge angle,
+from upright at 0 to fully reclined at 55:
+
+<MockupExplorer
+  component="HomeViewMockup"
+  variant="tabletop"
+  props={{ tilt: 40, color: 'rosepink', rotation: [0, -0.7, 0] }}
+/>
+
+## Mockup-able areas
+
+Every live surface filled with chroma green, labeled with the slot that
+feeds it - the fastest way to see exactly where your content lands and
+what stays 3D hardware.
+
+<MockupExplorer component="HomeViewMockup" variant="tabletop" screen="chroma" />
+
+<DeviceDisclaimer brands="Apple" />

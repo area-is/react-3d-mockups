@@ -4,7 +4,7 @@
   <img src="https://raw.githubusercontent.com/area-is/react-3d-mockups/main/assets/hero.png" alt="A laptop, a phone and a watch mockup, each screen showing the same budgeting app" width="720" />
 </p>
 
-[Docs, live demos and a gallery of all 63 models →](https://area.is/react-3d-mockups/docs/gallery)
+[Docs, live demos and a gallery of all 65 models →](https://area.is/react-3d-mockups/docs/gallery)
 
 **3D device mockups for React**, generated from code, with no 3D files to host. What you
 put on a device's screen is regular DOM, positioned on the glass with CSS 3D
@@ -19,7 +19,7 @@ prop, `experimentalScreenInput`, lets the screens take clicks, scrolling and typ
 > pin an exact version (`npm install --save-exact react-3d-mockups`) if you need it to
 > stay put.
 
-- **Thirty-eight devices** - the Galaxy S26 line (S26, S26 Ultra), two foldable
+- **Forty devices** - the Galaxy S26 line (S26, S26 Ultra), two foldable
   generations (Z Fold 7, the wide Z Fold 8, Z Fold 8 Ultra, Z Flip 7, Z Flip 8) and
   Apple's foldable iPhone Duo, the full iPhone 17 family (17, 17 Air, 17 Pro, 17 Pro
   Max) and the iPhone 18 Pro / Pro Max, MacBook Air 13"/15", MacBook Pro 14"/16" (M5),
@@ -28,8 +28,8 @@ prop, `experimentalScreenInput`, lets the screens take clicks, scrolling and typ
   Galaxy Tab S11 / S12+ / S11 Ultra and the Tab S12 Ultra, the Apple Watch
   Series 11, Series 12 and Ultra 4 and the Galaxy Watch 8, Watch 9 and Watch
   Ultra 2 on
-  full wristbands, and a Studio Display-style 27" monitor, all procedurally generated
-  at runtime. No GLB files and nothing to host. The phones, foldables, tablets,
+  full wristbands, a Studio Display-style 27" monitor and the HomeView smart display
+  (tabletop and wall-mounted), all procedurally generated at runtime. No GLB files and nothing to host. The phones, foldables, tablets,
   watches and laptops use a small CSG engine (`three-bvh-csg`, a regular dependency)
   to machine their ports and speaker/mic holes into the chassis as real cavities.
 - **Twenty-five objects** on the same live-surface API - books, magazines, brochures,
@@ -253,7 +253,7 @@ notch on the Galaxy Tabs; brand marks as real vector geometry (Apple glyph,
 edge-aligned SAMSUNG wordmark) and model wordmarks on the backs; landscape-edge front
 cameras, USB-C and machined edge buttons on all.
 
-### `<AppleWatch>` / `<GalaxyWatch>` - smartwatches · `<StudioDisplay>` - Studio Display-style
+### `<AppleWatch>` / `<GalaxyWatch>` - smartwatches · `<StudioDisplay>` - Studio Display-style · `<HomeView>` - HomeView
 
 Both watches add `bandColor` and skip orientation. Every device draws its front camera unconditionally - a punch hole, Dynamic Island or notch is hardware, and it obstructs your layout here exactly as it would on the real panel. `<AppleWatch>` is the Apple Watch family (`'series11' | 'series12' | 'ultra4'`):
 the Series' squircle case with the knurled Digital Crown, flush side button and sensor
@@ -267,7 +267,10 @@ two-strap band that `bandOpen` lays out flat. The monitor puts the
 2026 Studio Display's 27" 5K panel on its tilt stand - uniform bezel, centered
 camera, the tight rear 2× Thunderbolt 5 + 2× USB-C slot cluster, the captive power
 cord's circular recess framed by the stand's cable hole and, faithfully, no power
-button.
+button. `<HomeView>` is Apple's square 7" smart display (`'tabletop' | 'wall'`). The
+tabletop stands on its stainless-steel hinge over the domed speaker base, and `tilt`
+leans it back from 0° to 55°. The wall model is the 9.8 mm slab alone. Both have the
+black glass border, camera and mics, and the speaker holes round the bottom corners.
 
 ## Screens and input
 
@@ -366,6 +369,7 @@ Every variant's screen defaults to the real device's logical resolution (CSS px)
 | Galaxy Watch 9 44mm | `watch9` | 240×240 | - | 480×480 round panel at ½ |
 | Galaxy Watch Ultra 2 47mm | `watchultra2` | 249×249 | - | 498×498 round panel at ½ |
 | Studio Display 27" | - | - | 2560×1440 | 5120×2880 @ 2x point grid |
+| HomeView (tabletop / wall) | `tabletop` / `wall` | 544×544 | - | 1088×1088 square panel @ 2x (derived from 220 ppi) |
 
 ## Specs and measurements
 
@@ -373,7 +377,7 @@ The numbers behind every model are plain data in the `react-3d-mockups/core` sub
 the device specs (`GALAXY_VARIANTS`, `IPHONE_VARIANTS`, `IPHONE_DUO_VARIANTS`,
 `FOLD_VARIANTS`, `FLIP_VARIANTS`, `LAPTOP_VARIANTS`, `IPAD_VARIANTS`,
 `GALAXY_TAB_VARIANTS`, `APPLE_WATCH_VARIANTS`, `GALAXY_WATCH_VARIANTS`,
-`STUDIO_DISPLAY`), the object specs (`BOOK`, `VAN`, `POSTER_FRAME`…), each model's
+`STUDIO_DISPLAY`, `HOMEVIEW_DISPLAY`), the object specs (`BOOK`, `VAN`, `POSTER_FRAME`…), each model's
 region list and stage framing, and `mockupInfo`, which reports every live surface's
 size in CSS px and millimetres:
 

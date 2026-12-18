@@ -154,6 +154,13 @@ const CASES = [
   // the Ultra 2's titanium squircle and three-key run (the watch9 shares the
   // watch8 case, which the galaxy-watch harness pose already defends)
   ['watch-ultra2', 'device=watch&wvariant=watchultra2&ry=18'],
+  // HomeView: the square face's black border and camera at the default 20°
+  // tilt, the hinge and dome in profile at its 55° stop, the grille band and
+  // USB-C on the base's back, and the wall model's bare slab
+  ['homeview', 'device=homeview&ry=-28'],
+  ['homeview-side', 'device=homeview&tilt=55&ry=-90'],
+  ['homeview-back', 'device=homeview&color=rosepink&ry=200&rx=8'],
+  ['homeview-wall', 'device=homeview&hvariant=wall&color=spacegray&ry=-24'],
   ['shelter', 'device=shelter&ry=26'],
   ['tv', 'device=tv&ry=20'],
   // the picture-frame set's rear: One Connect recess, groove, nub, wordmark

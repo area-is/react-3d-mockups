@@ -59,6 +59,7 @@ import {
   type IPhoneDuoVariant,
 } from './devices/fold/dimensions'
 import { FLIP_METRICS, type FlipVariant } from './devices/flip/dimensions'
+import { HOMEVIEW_METRICS, type HomeViewVariant } from './devices/homeview/dimensions'
 
 import { BOOK_METRICS, BOOK_REGIONS, type BookSize } from './objects/book/dimensions'
 import { MAGAZINE_METRICS, MAGAZINE_REGIONS, type MagazineSize } from './objects/magazine/dimensions'
@@ -115,6 +116,7 @@ export interface MockupPropsMap {
   fold: { variant?: FoldVariant; openAngle?: boolean | number; orientation?: Orientation; coverScreenUntil?: number }
   iphoneDuo: { variant?: IPhoneDuoVariant; openAngle?: boolean | number; orientation?: Orientation; coverScreenUntil?: number }
   flip: { variant?: FlipVariant; openAngle?: boolean | number; orientation?: Orientation; coverScreenUntil?: number }
+  homeView: { variant?: HomeViewVariant }
   book: { size?: BookSize }
   magazine: { size?: MagazineSize }
   brochure: { size?: BrochureSize }
@@ -179,6 +181,7 @@ const REGISTRY = {
   fold: { regions: SCREEN_REGIONS, metrics: FOLD_METRICS },
   iphoneDuo: { regions: SCREEN_REGIONS, metrics: IPHONE_DUO_METRICS },
   flip: { regions: SCREEN_REGIONS, metrics: FLIP_METRICS },
+  homeView: { regions: SCREEN_REGIONS, metrics: HOMEVIEW_METRICS },
   book: { regions: BOOK_REGIONS, metrics: BOOK_METRICS },
   magazine: { regions: MAGAZINE_REGIONS, metrics: MAGAZINE_METRICS },
   brochure: { regions: BROCHURE_REGIONS, metrics: BROCHURE_METRICS },

@@ -40,6 +40,7 @@ const KIND_OF: Record<string, DeviceKind> = {
   FoldMockup: 'fold',
   IPhoneDuoMockup: 'iphoneDuo',
   FlipMockup: 'flip',
+  HomeViewMockup: 'homeView',
 }
 
 function lifecycleOf(entry: CatalogEntry): [string, ModelLifecycle][] {

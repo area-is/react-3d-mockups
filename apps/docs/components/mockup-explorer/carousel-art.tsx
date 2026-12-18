@@ -134,6 +134,7 @@ export const CAROUSEL_ART: Readonly<Record<string, CarouselFaces>> = {
   appleWatch: { screen: 'SampleWatchDialGraphics' },
   galaxyWatch: { screen: 'WatchFace' },
   studioDisplay: { screen: 'SampleRhythmGraphics' },
+  homeView: { screen: 'SampleEpicentreGraphics' },
 
   // Print objects carry as many faces as the thing has.
   book: { cover: 'JacketCover', spine: 'JacketSpine', back: 'JacketBack' },
