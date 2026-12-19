@@ -280,7 +280,7 @@ const MODELS = new Map<unknown, ModelControls>([
         { value: 'wall', label: 'HomeView (Wall Mounted)' },
       ],
       catalogs: HOMEVIEW_COLORWAYS as Record<string, Colorway[]>,
-      controls: [{ ...openAngle(0, 55, 20, 'tilt'), label: 'tilt', title: 'How far the display tilts back on its hinge' }],
+      controls: [{ ...openAngle(0, 60, 20, 'tilt'), label: 'tilt', title: 'How far the display tilts back on its hinge' }],
     },
   ],
   [

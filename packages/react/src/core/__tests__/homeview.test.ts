@@ -6,19 +6,21 @@ import {
   HOMEVIEW_BASE,
   HOMEVIEW_DISPLAY,
   HOMEVIEW_FRAMING,
+  HOMEVIEW_GRILLE,
   HOMEVIEW_HINGE,
   HOMEVIEW_MM_PER_UNIT,
   HOMEVIEW_STAGE_OFFSET,
+  HOMEVIEW_WALL,
   homeViewTilt,
 } from '../devices/homeview/dimensions'
 
 /**
  * Apple HomeView (October 2026), checked against what Apple published: the
- * sizes on its tech-specs page, the panel's pixels and density, and the
- * finishes each model comes in. What Apple does not publish - the hinge, the
- * base, the corners - is measured off the same page's drawings, and these
- * tests hold the model to the published envelope those measurements have to
- * fit inside.
+ * sizes on its tech-specs page at both ends of the tilt, the panel's pixels
+ * and density, the hardware it lists and the finishes each model comes in.
+ * What Apple does not publish - the hinge, the base, the grilles - is measured
+ * off its drawings and its AR model, and these tests hold the model to the
+ * published envelope those measurements have to fit inside.
  */
 
 const mm = (units: number) => units * HOMEVIEW_MM_PER_UNIT
@@ -26,17 +28,54 @@ const rad = (deg: number) => (deg * Math.PI) / 180
 const { body, display } = HOMEVIEW_DISPLAY
 const slab = mm(body.height)
 const thick = mm(body.depth)
-const pivot = { height: mm(HOMEVIEW_HINGE.height), reach: mm(HOMEVIEW_HINGE.reach), up: mm(HOMEVIEW_HINGE.fromBottom) }
-const baseRadius = mm(HOMEVIEW_BASE.radius)
+const edge = mm(body.bevel)
+const hinge = {
+  height: mm(HOMEVIEW_HINGE.height),
+  reach: mm(HOMEVIEW_HINGE.reach),
+  up: mm(HOMEVIEW_HINGE.fromBottom),
+  standoff: mm(HOMEVIEW_HINGE.standoff),
+  sink: mm(HOMEVIEW_HINGE.sink),
+  radius: mm(HOMEVIEW_HINGE.radius),
+}
+const base = {
+  radius: mm(HOMEVIEW_BASE.radius),
+  wall: mm(HOMEVIEW_BASE.wallHeight),
+  dome: mm(HOMEVIEW_BASE.domeHeight),
+}
 
-/** The tabletop's height and depth at a tilt, from the slab's corners about the pivot. */
-function envelope(tiltDeg: number) {
+/**
+ * A point of the display, given up its slab from the pivot and out from the
+ * pivot toward its face, to where the tilt puts it: height above the desk and
+ * distance ahead of the base's axis.
+ */
+function turned(tiltDeg: number, up: number, out: number) {
   const t = rad(tiltDeg)
-  // The front-top corner is the highest point; the front-bottom one the
-  // furthest forward; the base's back the furthest back.
-  const height = pivot.height + (slab - pivot.up) * Math.cos(t) + thick * Math.sin(t)
-  const front = pivot.reach + pivot.up * Math.sin(t) + thick * Math.cos(t)
-  return { height, depth: front + baseRadius }
+  return {
+    y: hinge.height + up * Math.cos(t) + out * Math.sin(t),
+    z: hinge.reach - up * Math.sin(t) + out * Math.cos(t),
+  }
+}
+
+/**
+ * The tabletop's height and depth at a tilt. The slab's edges are rounded, so
+ * its outline is the four edge roundings' centres grown by their radius, not
+ * its sharp corners.
+ */
+function envelope(tiltDeg: number) {
+  const centres = [hinge.up * -1 + edge, slab - hinge.up - edge].flatMap((up) =>
+    [hinge.standoff + edge, hinge.standoff + thick - edge].map((out) => turned(tiltDeg, up, out))
+  )
+  const height = Math.max(...centres.map((c) => c.y)) + edge
+  const front = Math.max(...centres.map((c) => c.z)) + edge
+  const slabBack = Math.min(...centres.map((c) => c.z)) - edge
+  return { height, depth: front - Math.min(-base.radius, slabBack), slabBack }
+}
+
+/** How far a point is outside the base's wall and dome, near enough: negative inside. */
+function outsideBase(y: number, z: number, x = 0) {
+  const r = Math.hypot(x, z)
+  if (y <= base.wall) return r - base.radius
+  return (Math.hypot(r / base.radius, (y - base.wall) / base.dome) - 1) * Math.min(base.radius, base.dome)
 }
 
 describe('HomeView', () => {
@@ -49,8 +88,14 @@ describe('HomeView', () => {
   it('renders the 1088 × 1088, 220 ppi panel square, on a 2x point grid', () => {
     expect(mm(display.width)).toBeCloseTo((1088 / 220) * 25.4, 1)
     expect(display.width).toBe(display.height)
-    expect(mockupInfo('homeView').primary.px).toEqual({ width: 544, height: 544 })
-    expect(mockupInfo('homeView', { variant: 'wall' }).primary.px).toEqual({ width: 544, height: 544 })
+    expect(mockupInfo('homeView').primary.px).toEqual({
+      width: 544,
+      height: 544,
+    })
+    expect(mockupInfo('homeView', { variant: 'wall' }).primary.px).toEqual({
+      width: 544,
+      height: 544,
+    })
     // Apple's 7-inch class, 6.98" measured.
     expect(Math.hypot(mm(display.width), mm(display.height)) / 25.4).toBeCloseTo(6.99, 1)
   })
@@ -71,35 +116,94 @@ describe('HomeView', () => {
     expect(upright.depth).toBeCloseTo(96.0, 1)
   })
 
-  it('tilts back to within a few mm of Apple’s 136.7 mm low, 130.2 mm deep pose', () => {
+  it('tilts back to Apple’s 136.7 mm low, 130.2 mm deep pose', () => {
     const tilted = envelope(HOMEVIEW_HINGE.maxTilt)
-    // Sharp corners here; the real slab's rounded edges take off another
-    // millimetre or so.
-    expect(Math.abs(tilted.height - 136.7)).toBeLessThan(2)
-    expect(Math.abs(tilted.depth - 130.2)).toBeLessThan(3)
+    expect(Math.abs(tilted.height - 136.7)).toBeLessThan(0.3)
+    expect(Math.abs(tilted.depth - 130.2)).toBeLessThan(0.3)
+    // By then the display's top edge is the rearmost thing, past the base's back.
+    expect(tilted.slabBack).toBeLessThan(-base.radius - 5)
+    // No other stop fits the published pair as well.
+    const miss = (tilt: number) => Math.hypot(envelope(tilt).height - 136.7, envelope(tilt).depth - 130.2)
+    for (const other of [57, 58, 59, 61, 62, 63]) expect(miss(other)).toBeGreaterThan(miss(HOMEVIEW_HINGE.maxTilt))
   })
 
   it('clamps the tilt to the hinge’s range', () => {
+    expect(HOMEVIEW_HINGE.maxTilt).toBe(60)
     expect(homeViewTilt(undefined)).toBe(HOMEVIEW_HINGE.defaultTilt)
     expect(homeViewTilt(-10)).toBe(0)
     expect(homeViewTilt(90)).toBe(HOMEVIEW_HINGE.maxTilt)
     expect(homeViewTilt(Number.NaN)).toBe(HOMEVIEW_HINGE.defaultTilt)
   })
 
-  it('keeps the tilted slab clear of the dome', () => {
-    const t = rad(HOMEVIEW_HINGE.maxTilt)
-    const { wallHeight, domeHeight } = HOMEVIEW_BASE
-    // Walk up the slab's back face from the pivot and check it stays ahead
-    // of the dome's surface at every height.
-    for (let s = 0; s <= slab - pivot.up; s += 1) {
-      const z = pivot.reach - s * Math.sin(t)
-      const y = pivot.height + s * Math.cos(t)
-      const rise = (y - mm(wallHeight)) / mm(domeHeight)
-      // Above the apex there is nothing to meet.
-      if (rise >= 1) continue
-      const dome = rise <= 0 ? baseRadius : baseRadius * Math.sqrt(1 - rise * rise)
-      expect(z - dome).toBeGreaterThan(1)
+  it('keeps the slab clear of the base at every tilt', () => {
+    for (let tilt = 0; tilt <= HOMEVIEW_HINGE.maxTilt; tilt++) {
+      // Walk the slab's back face from its bottom edge to its top.
+      for (let up = -hinge.up; up <= slab - hinge.up; up += 1) {
+        const { y, z } = turned(tilt, up, hinge.standoff)
+        expect(outsideBase(y, z)).toBeGreaterThan(1.5)
+      }
     }
+  })
+
+  it('turns on a steel sleeve that runs from the slab’s back into the dome', () => {
+    // The pivot is on the sleeve's axis, where it enters the dome.
+    expect(Math.abs(outsideBase(hinge.height, hinge.reach))).toBeLessThan(1)
+    // The sleeve meets the slab inside its outline.
+    expect(hinge.up - hinge.radius).toBeGreaterThan(mm(body.radius))
+    for (let tilt = 0; tilt <= HOMEVIEW_HINGE.maxTilt; tilt++) {
+      // Its far end stays buried, all the way round its rim.
+      for (let a = 0; a < 360; a += 15) {
+        const { y, z } = turned(tilt, hinge.radius * Math.cos(rad(a)), -hinge.sink)
+        expect(outsideBase(y, z, hinge.radius * Math.sin(rad(a)))).toBeLessThan(-1)
+      }
+    }
+  })
+
+  it('perforates the base in thirteen whole rows, with the USB-C port in the middle one', () => {
+    const { mesh, usbC } = HOMEVIEW_BASE
+    const { row, count, pitch } = HOMEVIEW_GRILLE
+    expect(mesh.rows).toBe(13)
+    expect(row * mesh.rows).toBeCloseTo(mesh.top - mesh.bottom, 9)
+    // A whole, even number of holes round the wall, about 2.1 mm apart.
+    expect(Number.isInteger(count)).toBe(true)
+    expect(count % 2).toBe(0)
+    expect(mm(pitch)).toBeGreaterThan(2.0)
+    expect(mm(pitch)).toBeLessThan(2.2)
+    // Holes that do not run into their neighbours, along a row or across rows.
+    expect(mesh.hole * 2).toBeLessThan(pitch)
+    expect(mesh.hole).toBeLessThan(row / 2)
+    // The port sits on the middle row and fits between the rows either side.
+    expect(mesh.rows % 2).toBe(1)
+    expect(usbC.y).toBeCloseTo((mesh.top + mesh.bottom) / 2, 6)
+    expect(usbC.height / 2).toBeLessThan(row * 1.5 - mesh.hole)
+  })
+
+  it('runs the display’s speaker grille along the bottom edge and up its corners', () => {
+    const { speaker } = HOMEVIEW_DISPLAY
+    // Three rows, symmetric about the middle of the edge, on its flat.
+    expect(speaker.rows).toHaveLength(3)
+    expect(speaker.rows[0]).toBeCloseTo(-speaker.rows[2], 9)
+    expect(speaker.rows[1]).toBe(0)
+    expect(speaker.rows[2] + speaker.radius).toBeLessThan(body.depth / 2 - body.bevel)
+    // A hex grid: rows 0.866 of the pitch apart, holes clear of each other.
+    expect(speaker.rows[2] / speaker.pitch).toBeCloseTo(Math.sqrt(3) / 2, 2)
+    expect(speaker.radius * 2).toBeLessThan(speaker.pitch)
+    // It stops part of the way up the corner, short of the side's microphone.
+    expect(mm(speaker.rise)).toBeGreaterThan(5)
+    expect(speaker.rise).toBeLessThan(body.radius)
+  })
+
+  it('has Apple’s fourth microphone on the back and the wall model’s connectors', () => {
+    const { rearMic } = HOMEVIEW_DISPLAY
+    // Below the top edge, well above where the hinge's sleeve meets the back.
+    expect(mm(rearMic.fromTop)).toBeCloseTo(15, 1)
+    expect(slab - mm(rearMic.fromTop)).toBeGreaterThan(hinge.up + hinge.radius)
+    // Two receptacles, one above the other about the slab's middle.
+    const { usbC } = HOMEVIEW_WALL
+    expect(usbC.ys).toHaveLength(2)
+    expect(usbC.ys[0] - usbC.ys[1]).toBeGreaterThan(usbC.height * 2)
+    expect(Math.abs(mm(usbC.ys[0] + usbC.ys[1]) / 2)).toBeLessThan(1)
+    expect(usbC.width).toBeLessThan(body.width)
   })
 
   it('grounds the tabletop on its foot and the wall slab under its edge', () => {
@@ -111,6 +215,9 @@ describe('HomeView', () => {
     expect(mm(HOMEVIEW_FRAMING.extent({ variant: 'tabletop' }))).toBeCloseTo(173.2 / 2, 1)
     expect(HOMEVIEW_FRAMING.extent({ variant: 'wall' })).toBeCloseTo(body.height / 2, 6)
     expect(HOMEVIEW_FRAMING.extent({})).toBe(HOMEVIEW_FRAMING.extent({ variant: 'tabletop' }))
+    // And on its upright depth: the face as far ahead as the base's back is behind.
+    const pivot = mm(HOMEVIEW_STAGE_OFFSET.tabletop.z)
+    expect(pivot + hinge.standoff + thick).toBeCloseTo(-(pivot - hinge.reach - base.radius), 6)
   })
 
   it('comes in four finishes on the table and two on the wall', () => {

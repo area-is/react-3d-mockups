@@ -154,8 +154,8 @@ const RANGES: Record<
   foldAngle: { min: 0, max: 90, step: 1, unit: '°' },
   // A hinge angle like `openAngle`, so whole degrees over the same travel.
   coverScreenUntil: { min: 0, max: 180, step: 1, unit: '°' },
-  // HomeView's hinge: upright to its 55° stop, in whole degrees.
-  tilt: { min: 0, max: 55, step: 1, unit: '°', editable: true },
+  // HomeView's hinge: upright to its 60° stop, in whole degrees.
+  tilt: { min: 0, max: 60, step: 1, unit: '°', editable: true },
   cornerRadius: { min: 0, max: 40, step: 0.5, unit: 'mm' },
   // The only numeric `size`: a TV's diagonal, which its own docs clamp.
   size: { min: 32, max: 98, step: 1, unit: '"' },

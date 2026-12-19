@@ -198,7 +198,7 @@ function regionProbe(Mockup: object, measuredAt: Record<string, unknown> = {}): 
  *   fvariant    device variant id                  (fold, iphoneduo)
  *   flvariant   device variant id                  (flip)
  *   hvariant    tabletop | wall                    (homeview)
- *   tilt        degrees back from upright, 0-55    (homeview tabletop)
+ *   tilt        degrees back from upright, 0-60    (homeview tabletop)
  *   wvariant    watch8 | watch9 | watchultra2 - selects the Galaxy watch;
  *               series11 | series12 | ultra4 - the Apple watch (default)
  *   bandOpen    1 | 0 - unbuckled band             (watch)

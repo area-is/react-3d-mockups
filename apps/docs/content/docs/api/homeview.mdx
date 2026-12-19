@@ -13,19 +13,28 @@ is the all-in-one version. It comes in both retail forms, chosen with
 `variant`:
 
 - **`tabletop`** (the default): the display on its polished stainless-steel
-  hinge, over the domed aluminium speaker base with its perforated grille.
-- **`wall`**: HomeView (Wall Mounted), the 9.8 mm slab on its own.
+  hinge, over the domed aluminium speaker base with its perforated grille and
+  the USB-C port on the back.
+- **`wall`**: HomeView (Wall Mounted), the 9.8 mm slab on its own, with its
+  USB-C connectors on the back.
 
 Both have the same 7″ square panel behind a black glass border about 10 mm
-wide. The face carries the camera and microphone at the top. The speaker holes
-run round the slab's bottom corners and a microphone sits on each side.
+wide. The face carries the camera and a microphone at the top. A microphone
+sits on each side and a fourth on the back, and the speaker grille runs along
+the bottom edge and up its two corners.
 
-The figures come from Apple's own spec drawings and are checked against its
-published sizes. The face is 145.5 mm square. The tabletop stands 173.2 mm
-tall and 96.0 mm deep when upright, and 136.7 mm by 130.2 mm when tilted all
-the way back. The hinge, the dome and the grille band are measured from the
-drawings. HomeView is the library's first square panel, so there is no
-`orientation` prop: portrait and landscape would be the same 544 × 544 screen.
+The figures come from Apple's spec drawings and the AR model on its product
+page, and are checked against its published sizes. The face is 145.5 mm
+square. The tabletop stands 173.2 mm tall and 96.0 mm deep when upright, and
+136.7 mm tall and 130.0 mm deep when tilted all the way back, where Apple
+gives 136.7 and 130.2. HomeView is the library's first square panel, so there
+is no `orientation` prop: portrait and landscape would be the same 544 × 544
+screen. Apple has not published a point size for it, so 544 is the 1088 px
+panel at 2x.
+
+The display turns on a steel sleeve fixed square to its back, about a point
+just behind it where the sleeve enters the dome. Tilted all the way, its top
+edge reaches a few millimetres past the back of the base.
 
 ## `<HomeView>` vs `<HomeViewMockup>`
 
@@ -59,7 +68,7 @@ Beyond the [shared screen props](/docs/screen-content) and, on the mockup, the
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `variant` | `'tabletop' \| 'wall'` | `'tabletop'` | Which HomeView to render: the display on its hinge over the speaker base, or the wall-mounted slab alone. |
-| `tilt` | `number` | `20` | How far the display leans back on its hinge, in degrees from upright: 0 to 55, the hinge's travel. Values outside that range are clamped. Ignored by `wall`, which hangs flat. |
+| `tilt` | `number` | `20` | How far the display leans back on its hinge, in degrees from upright: 0 to 60, the hinge's travel. Values outside that range are clamped. Ignored by `wall`, which hangs flat. |
 | `color` | `string` | `'#d9dadc'` | Aluminium finish of the slab and the base. Takes a colorway id from `HOMEVIEW_COLORWAYS[variant]` (see [Colorways](#colorways)) or any CSS color. The hinge stays stainless steel. |
 | `resolution` | `number` | `544` | CSS pixel width of the virtual display; the panel is square, so the height is the same. The default is the 1088 px panel at 2x. |
 
@@ -87,7 +96,7 @@ name, so pass hex if you mean the CSS one.
 
 The tabletop HomeView, $299 since 13 November 2026, in four finishes:
 `silver`, `starlight`, `rosepink`, `spacegray`. `tilt` sets the hinge angle,
-from upright at 0 to fully reclined at 55:
+from upright at 0 to fully reclined at 60:
 
 <MockupExplorer
   component="HomeViewMockup"

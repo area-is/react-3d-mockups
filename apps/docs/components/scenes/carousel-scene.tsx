@@ -5,6 +5,7 @@ import {
   useEffect,
   useRef,
   useState,
+  type AnimationEvent as ReactAnimationEvent,
   type CSSProperties,
   type PointerEvent as ReactPointerEvent,
   type ReactNode,
@@ -1263,9 +1264,19 @@ export default function CarouselScene() {
    * a hidden tab, before the first frame), so what the visitor sees left on
    * the bar is exactly what is left of the slide, and its end moves the
    * carousel on. `dwell` restarts it from full when Play is pressed.
+   *
+   * The bar can end after it was told to stop: a frame that holds the page for
+   * seconds lets it run out, the pause lands, and the browser only reports the
+   * end at the next frame. So the end moves the carousel on only if the bar
+   * was still meant to be running then, in a visible tab. Otherwise the slide
+   * stays and its bar starts again from full, held until autoplay resumes, so
+   * a visitor comes back to the slide they left.
    */
   const [dwell, setDwell] = useState(0)
-  const onDwellEnd = () => step(1)
+  const onDwellEnd = (e: ReactAnimationEvent<HTMLElement>) => {
+    if (e.currentTarget.dataset.running === 'true' && document.visibilityState !== 'hidden') step(1)
+    else setDwell((n) => n + 1)
+  }
 
   const announce = useCallback((i: number) => {
     const to = ((i % N) + N) % N

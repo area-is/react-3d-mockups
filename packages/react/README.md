@@ -269,8 +269,9 @@ camera, the tight rear 2× Thunderbolt 5 + 2× USB-C slot cluster, the captive p
 cord's circular recess framed by the stand's cable hole and, faithfully, no power
 button. `<HomeView>` is Apple's square 7" smart display (`'tabletop' | 'wall'`). The
 tabletop stands on its stainless-steel hinge over the domed speaker base, and `tilt`
-leans it back from 0° to 55°. The wall model is the 9.8 mm slab alone. Both have the
-black glass border, camera and mics, and the speaker holes round the bottom corners.
+leans it back from 0° to 60°. The wall model is the 9.8 mm slab alone, its USB-C
+connectors on the back. Both have the black glass border, camera and four mics, and
+the speaker grille along the bottom edge and up its corners.
 
 ## Screens and input
 
