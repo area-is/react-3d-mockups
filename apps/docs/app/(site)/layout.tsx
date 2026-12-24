@@ -9,6 +9,7 @@ import {
   AUTHOR,
   CHANGELOG_URL,
   GITHUB_URL,
+  INDEXABLE,
   LICENSE_URL,
   SITE_DESCRIPTION,
   SITE_TITLE,
@@ -21,6 +22,7 @@ import '../screens.css'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
+  robots: INDEXABLE,
   title: { default: SITE_TITLE, template: '%s | React 3D Mockups' },
   description: SITE_DESCRIPTION,
   ...socialMetadata({ title: SITE_TITLE, description: SITE_DESCRIPTION }),

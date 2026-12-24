@@ -1,6 +1,6 @@
 ---
 title: iPhone Duo
-description: The iPhone Duo in WebGL, with a live prop explorer and the full IPhoneDuoMockup reference.
+description: 3D mockup of the iPhone Duo for React. Put a live component, a video or a website on its 7.6″ inner and 5.4″ cover screens, in 2 finishes.
 ---
 
 Drive every prop from the inspector; the `demo.tsx` panel rewrites itself to
@@ -15,6 +15,18 @@ landscape 7.6″ inner display, which has no camera hole to design around - a
 faint crease runs down its center - and **closed** (`openAngle={false}`) folds
 to the 5.4″ cover screen with the corner camera, and the two-lens plateau and
 the Apple badge on the back.
+
+## Specifications
+
+| | iPhone Duo |
+| --- | --- |
+| Body | 117.8 × 164.6 × 5.2 mm open<br />117.8 × 84.1 × 11.3 mm folded |
+| Display | 7.6″, 2670 × 1878 px open<br />5.4″, 1398 × 2034 px folded |
+| Screen in CSS px | 890 × 626 open<br />466 × 678 folded |
+| Finishes | Night Sky, Star White |
+
+Your content lays out at the CSS px size, as it would on the device. [Devices
+and resolutions](/docs/devices) compares every model.
 
 ## `<IPhoneDuo>` vs `<IPhoneDuoMockup>`
 
@@ -130,5 +142,7 @@ feeds it - the fastest way to see exactly where your content lands and
 what stays 3D hardware.
 
 <MockupExplorer component="IPhoneDuoMockup" variant="duo" screen="chroma" />
+
+<ModelExamples component="IPhoneDuoMockup" />
 
 <DeviceDisclaimer brands="Apple" />

@@ -1,6 +1,6 @@
 ---
 title: Galaxy Watch Ultra 2
-description: The Galaxy Watch Ultra 2 in WebGL, with a live prop explorer and the full GalaxyWatchMockup reference.
+description: 3D mockup of the Galaxy Watch Ultra 2 for React. Put a live component or a video on its 1.52″ screen (249×249 CSS px), in 2 finishes.
 ---
 
 Drive every prop from the inspector; the `demo.tsx` panel rewrites itself to
@@ -34,6 +34,18 @@ the long strap - and a keeper moulded into the strap behind it holding the
 tail down. The lengths come from the retail fit range rather than being
 eyeballed; the Ultra 2 wears it at its wider strap width, with a titanium
 keeper.
+
+## Specifications
+
+| | Galaxy Watch Ultra 2 |
+| --- | --- |
+| Body | 47.4 × 47.1 × 10.7 mm |
+| Display | 1.52″, 498 × 498 round |
+| Screen in CSS px | 249 × 249 |
+| Finishes | Titanium Silver, Titanium Gray |
+
+Your content lays out at the CSS px size, as it would on the device. [Devices
+and resolutions](/docs/devices) compares every model.
 
 ## `<GalaxyWatch>` vs `<GalaxyWatchMockup>`
 
@@ -132,5 +144,7 @@ off-wrist. The mockup backs the camera off to frame the full length.
   variant="watchultra2"
   props={{ bandOpen: true, color: '#33363c', bandColor: '#23252a', rotation: [0, 3.14, 0] }}
 />
+
+<ModelExamples component="GalaxyWatchMockup" />
 
 <DeviceDisclaimer brands="Samsung" />

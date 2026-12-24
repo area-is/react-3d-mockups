@@ -11,7 +11,7 @@ import { hideGridPages } from '@/lib/sidebar-tree'
 import { fraunces, inter, jetbrainsMono } from '@/lib/fonts'
 import { notoSerifKR } from '@/lib/fonts-ko'
 import { asset } from '@/lib/base-path.mjs'
-import { SITE_URL, socialMetadata } from '@/lib/site'
+import { INDEXABLE, SITE_URL, socialMetadata } from '@/lib/site'
 import './docs.css'
 import '../screens.css'
 
@@ -19,6 +19,7 @@ const DOCS_DESCRIPTION = 'Installation, usage guides and API reference for React
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
+  robots: INDEXABLE,
   title: {
     template: '%s | React 3D Mockups',
     default: 'Documentation | React 3D Mockups',

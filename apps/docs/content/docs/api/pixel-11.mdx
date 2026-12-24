@@ -1,6 +1,6 @@
 ---
 title: Pixel 11
-description: The Pixel 11 in WebGL, with a live prop explorer and the full PixelMockup reference.
+description: 3D mockup of the Pixel 11 for React. Put a live component, a video or a website on its 6.3″ screen (411×923 CSS px), in 4 finishes.
 ---
 
 Drive every prop from the inspector; the `demo.tsx` panel rewrites itself to
@@ -14,6 +14,18 @@ stadium of metal across the back with one sheet of black glass over the
 cameras and the round HiLight. The 11's bar is low and satin; the Pros' is
 polished and stands 4 mm off the back. Every body is Google's published size,
 and the bar, the keys and the ports are measured off its product renders.
+
+## Specifications
+
+| | Pixel 11 |
+| --- | --- |
+| Body | 152.8 × 72.0 × 8.6 mm |
+| Display | 6.3″, 2424 × 1080 px |
+| Screen in CSS px | 411 × 923 portrait, 923 × 411 landscape |
+| Finishes | Obsidian, Frost, Pistachio, Hibiscus |
+
+Your content lays out at the CSS px size, as it would on the device. [Devices
+and resolutions](/docs/devices) compares every model.
 
 ## `<Pixel>` vs `<PixelMockup>`
 
@@ -105,5 +117,7 @@ the phone.
   variant="11"
   props={{ orientation: 'landscape', color: '#2c3344' }}
 />
+
+<ModelExamples component="PixelMockup" />
 
 <DeviceDisclaimer brands="Google" />

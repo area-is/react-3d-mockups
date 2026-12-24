@@ -6,9 +6,9 @@ import { MarkSwatch, Stage, type SceneName } from './campaign-client'
 import { FESTIVAL, INKS } from './campaign-identity'
 
 export const metadata: Metadata = exampleMetadata('campaign', {
-  title: 'Aperture Festival - campaign example | React 3D Mockups',
+  title: '3D billboard and poster campaign in React',
   description:
-    'An isolated example page: a studio case study rolling one generative identity across a billboard, a bus shelter, a digital totem, a phone, a tote, a crew pass and a roll-up, built with react-3d-mockups and tabbied.',
+    'One festival identity on a 3D billboard, bus shelter, digital totem, phone, tote, crew pass and roll-up banner. An example page built with react-3d-mockups.',
 })
 
 /**

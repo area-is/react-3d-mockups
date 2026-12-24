@@ -1,6 +1,6 @@
 ---
 title: iPad mini
-description: The iPad mini in WebGL, with a live prop explorer and the full IPadMockup reference.
+description: 3D mockup of the iPad mini for React. Put a live component, a video or a website on its 8.5″ screen (756×1158 CSS px), in 2 finishes.
 ---
 
 Drive every prop from the inspector; the `demo.tsx` panel rewrites itself to
@@ -21,6 +21,18 @@ The mini has no speaker holes at all: it plays through its display.
 
 In landscape the virtual display swaps to the variant's landscape grid -
 1376×1032 on the 13″ iPad Pro - so desktop-class layouts apply.
+
+## Specifications
+
+| | iPad mini |
+| --- | --- |
+| Body | 195.3 × 132.6 × 5.4 mm |
+| Display | 8.5″, 2316 × 1512 px |
+| Screen in CSS px | 756 × 1158 portrait, 1158 × 756 landscape |
+| Finishes | Midnight, Starlight |
+
+Your content lays out at the CSS px size, as it would on the device. [Devices
+and resolutions](/docs/devices) compares every model.
 
 ## `<IPad>` vs `<IPadMockup>`
 
@@ -102,5 +114,7 @@ feeds it - the fastest way to see exactly where your content lands and
 what stays 3D hardware.
 
 <MockupExplorer component="IPadMockup" variant="ipadmini" screen="chroma" />
+
+<ModelExamples component="IPadMockup" />
 
 <DeviceDisclaimer brands="Apple" />

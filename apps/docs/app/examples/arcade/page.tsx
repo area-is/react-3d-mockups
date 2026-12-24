@@ -3,9 +3,9 @@ import { exampleMetadata } from '../_shared/metadata'
 import { Arcade } from './arcade-client'
 
 export const metadata: Metadata = exampleMetadata('arcade', {
-  title: 'Moth - indie game example | React 3D Mockups',
+  title: 'Live game on a 3D TV: React example',
   description:
-    'An isolated example page: an indie game launch whose TV and phone run a live canvas game on their screens, with a boxed edition and a vinyl soundtrack in the same key art. Built with react-3d-mockups.',
+    'An indie game launch page: a canvas game runs live on a 3D TV and phone, beside a boxed edition and a vinyl record. An example built with react-3d-mockups.',
 })
 
 /**

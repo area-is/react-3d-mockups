@@ -3,9 +3,9 @@ import { exampleMetadata } from '../_shared/metadata'
 import { Fleet } from './fleet-client'
 
 export const metadata: Metadata = exampleMetadata('fleet', {
-  title: 'Northline - fleet livery example | React 3D Mockups',
+  title: '3D van and truck livery: React example',
   description:
-    'An isolated example page: a freight company whose trailer, van, shipping box and tracking app wear one livery, with the van’s wrap coverage and the livery switched from the page. Built with react-3d-mockups and tabbied.',
+    'One livery on a 3D semi trailer, a van, a shipping box and a tracking app, with the wrap and colours switched live. An example page built with react-3d-mockups.',
 })
 
 /**

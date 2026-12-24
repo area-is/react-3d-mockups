@@ -21,6 +21,9 @@ import { z } from 'zod'
  * to diff against, so it lists every file as changed that day, and a CI clone
  * of depth 1 would otherwise stamp every page with the latest commit's date.
  * A page with no known date gets none - better no `lastmod` than a wrong one.
+ *
+ * Workers Builds, which makes the deployed site, clones at exactly that depth;
+ * scripts/fetch-git-history.mjs fetches the rest before the build starts.
  */
 let commitDates: Promise<Map<string, Date>> | undefined
 function gitCommitDates(): Promise<Map<string, Date>> {
@@ -66,6 +69,12 @@ export const docs = defineDocs({
      */
     schema: pageSchema.extend({
       keywords: z.array(z.string()).optional(),
+      /*
+       * The page's `<title>`, where its heading alone would say too little in
+       * a list of search results: "Overview", "Images as artwork". The heading
+       * and the sidebar keep `title`; " | React 3D Mockups" is added after it.
+       */
+      seoTitle: z.string().optional(),
     }),
     // Exposes `page.data.getText('processed')` - the Markdown behind
     // /llms-full.txt. Plain headings: the `[#id]` suffixes are for the site,

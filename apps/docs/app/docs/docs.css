@@ -252,6 +252,70 @@
 }
 
 /* ------------------------------------------------------------------ */
+/*  Examples                                                           */
+/*                                                                     */
+/*  The Examples page's lists (components/model-examples.tsx): each    */
+/*  page's first screen, cropped from the whole-page still at the      */
+/*  16:10 it was shot at. No card, like the gallery.                   */
+/* ------------------------------------------------------------------ */
+
+.docs-examples {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  gap: 2rem 1.75rem;
+  margin: 1.25rem 0 2.5rem;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.docs-example-link {
+  display: block;
+  border-radius: 6px;
+}
+
+.docs-example-link:focus-visible {
+  outline: 2px solid var(--color-fd-ring);
+  outline-offset: 4px;
+}
+
+.docs-examples img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 6px;
+  background: var(--color-fd-muted);
+}
+
+.docs-example-title {
+  display: inline-block;
+  margin-top: 0.65rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--color-fd-foreground);
+  text-underline-offset: 3px;
+}
+
+.docs-example-link:hover .docs-example-title,
+.docs-example-models a:hover {
+  text-decoration: underline;
+}
+
+.docs-examples p {
+  margin: 0.15rem 0 0;
+  color: var(--color-fd-muted-foreground);
+  text-wrap: pretty;
+}
+
+.docs-example-models a {
+  color: var(--color-fd-foreground);
+  text-underline-offset: 3px;
+}
+
+/* ------------------------------------------------------------------ */
 /*  Dotted ground                                                      */
 /*                                                                     */
 /*  What a model stands on wherever the docs show one: the Gallery's   */

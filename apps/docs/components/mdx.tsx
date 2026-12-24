@@ -5,6 +5,7 @@ import type { MDXComponents } from 'mdx/types'
 import { Callout } from './callout'
 import { BareVsMockup } from './bare-vs-mockup'
 import { DeviceDisclaimer } from './device-disclaimer'
+import { ExampleList, ModelExamples } from './model-examples'
 import { ModelGallery } from './model-gallery'
 // Through a `next/dynamic` shell: every docs page gets this map, and a static
 // import here shipped the whole 3D stack to prose-only pages.
@@ -26,6 +27,8 @@ export function getMDXComponents(components?: MDXComponents): MDXComponents {
     Callout,
     BareVsMockup,
     DeviceDisclaimer,
+    ExampleList,
+    ModelExamples,
     ModelGallery,
     MockupExplorer,
     ImageDemo,

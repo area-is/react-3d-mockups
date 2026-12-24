@@ -1,6 +1,6 @@
 ---
 title: Studio Display
-description: The Studio Display in WebGL, with a live prop explorer and the full StudioDisplayMockup reference.
+description: 3D mockup of the Studio Display for React. Put a live component, a video or a website on its 27″ screen (2560×1440 CSS px).
 ---
 
 Drive every prop from the inspector; the `demo.tsx` panel rewrites itself to
@@ -30,6 +30,18 @@ and the 2026 product shots for everything on the back.
   component="StudioDisplayMockup"
   props={{ rotation: [0, -0.25, 0] }}
 />
+
+## Specifications
+
+| | Studio Display |
+| --- | --- |
+| Body | 623 × 478 × 168 mm |
+| Display | 27″, 5120 × 2880 px |
+| Screen in CSS px | 2560 × 1440 |
+| Finishes | Silver |
+
+Your content lays out at the CSS px size, as it would on the device. [Devices
+and resolutions](/docs/devices) compares every model.
 
 ## `<StudioDisplay>` vs `<StudioDisplayMockup>`
 
@@ -104,5 +116,7 @@ that behaves most like a real desktop breakpoint.
   component="StudioDisplayMockup"
   props={{ color: '#e2e4e8', autoRotate: 0.8 }}
 />
+
+<ModelExamples component="StudioDisplayMockup" />
 
 <DeviceDisclaimer brands="Apple" />

@@ -10,7 +10,7 @@
  *
  * It carries the `basePath` too. `metadataBase` keeps its own path when it
  * resolves a relative one - Next joins them, `posix.join('/react-3d-mockups',
- * '/og.png')` - and `app/sitemap.ts` builds every URL from this string, so the
+ * '/social/site.jpg')` - and `app/sitemap.ts` builds every URL from this string, so the
  * prefix has to be in it exactly once. Getting it wrong is not fatal but is
  * visible: social cards would point their image at a path that does not serve
  * it, and canonical links would name the wrong origin.
@@ -19,10 +19,23 @@ export const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL ?? 'https://area.is/react-3d-mockups'
 ).replace(/\/$/, '')
 
-/** The home page's title and description, also the site-wide fallbacks. */
-export const SITE_TITLE = 'React 3D Mockups: 3D mockups for React'
+/**
+ * The home page's title and description, also the site-wide fallbacks.
+ *
+ * Both are what a search result shows, so they carry the words people look
+ * for - device mockup, iPhone, three.js - and stay inside what fits: about 60
+ * characters for a title, 160 for a description.
+ */
+export const SITE_TITLE = '3D device mockups for React and three.js | React 3D Mockups'
 export const SITE_DESCRIPTION =
-  '3D mockups of devices and objects for React, built on three.js. What you put on a screen - a component, a video, an iframe - is live DOM, and keeps running.'
+  'Open-source 3D mockups for React: iPhone, Galaxy, Pixel, MacBook, iPad, packaging, signage and more, with live components, video or websites on the screen.'
+
+/**
+ * Lets search engines show a page's picture large beside its result; without
+ * it Google may keep to a thumbnail. Every root layout sets it. A page that
+ * sets its own `robots` replaces it whole.
+ */
+export const INDEXABLE = { index: true, follow: true, 'max-image-preview': 'large' } as const
 
 /**
  * The repository and the package, for every outbound link the site makes.
@@ -59,13 +72,21 @@ export const INSTALL_COMMANDS = {
  */
 export const THEME_COLOR = '#08090c'
 
-/** The social card shipped at `public/og.png` (1200×630, a real render). */
-export const OG_IMAGE = {
-  url: '/og.png',
-  width: 1200,
-  height: 630,
-  alt: 'react-3d-mockups: a live 3D phone mockup with real DOM on the glass',
-}
+/** Every social card's size, the one the large Twitter and Open Graph previews are cut to. */
+const CARD_SIZE = { width: 1200, height: 630 } as const
+
+/**
+ * The social cards under `public/social/`, made by `npm run social-cards`: one
+ * for the site, one per model and one per example.
+ */
+export const socialCard = (name: string, alt: string): SocialImage => ({
+  url: `/social/${name}.jpg`,
+  ...CARD_SIZE,
+  alt,
+})
+
+/** The site-wide card, for every page without one of its own. */
+export const OG_IMAGE = socialCard('site', '3D mockups for React: a laptop, a phone and a watch, each showing the same live app')
 
 /** An Open Graph image; `url` is relative to `metadataBase` or absolute. */
 export interface SocialImage {
@@ -83,22 +104,17 @@ export interface SocialImage {
  * sets `openGraph` at all replaces its layout's whole block: leaving `url` out
  * here does not inherit the layout's, it drops `og:url` altogether - and a
  * layout-level one would have named the home page on every page under it.
- *
- * `twitterCard: 'summary'` is for a square image, which the large card would
- * crop to a 2:1 strip through the middle.
  */
 export function socialMetadata({
   title,
   description,
   url,
   image = OG_IMAGE,
-  twitterCard = 'summary_large_image',
 }: {
   title: string
   description: string
   url?: string
   image?: SocialImage
-  twitterCard?: 'summary' | 'summary_large_image'
 }) {
   return {
     openGraph: {
@@ -110,7 +126,7 @@ export function socialMetadata({
       images: [image],
     },
     twitter: {
-      card: twitterCard,
+      card: 'summary_large_image' as const,
       title,
       description,
       images: [image.url],

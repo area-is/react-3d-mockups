@@ -133,6 +133,10 @@ function Gallery() {
   return (
     <section className="home-gallery" aria-labelledby="gallery-title">
       <h2 id="gallery-title">Gallery</h2>
+      <p className="home-lede">
+        Phones, foldables, laptops, tablets and watches from Apple, Samsung and Google, sized from their published
+        specifications, plus print, packaging, signage and vehicles.
+      </p>
       <ModelLifecycleProvider value={OLDER_MODELS}>
         <ModelGallery controls={false} />
       </ModelLifecycleProvider>
@@ -149,8 +153,9 @@ function Examples() {
   return (
     <section className="home-examples" id="examples" aria-labelledby="examples-title">
       <h2 id="examples-title">Examples</h2>
-      <p className="home-examples-lede">
-        Complete pages built with these models. Everything on them is live, so open one and drag it around.
+      <p className="home-lede">
+        Complete pages built with these models. Everything on them is live, so open one and drag it around. The docs list{' '}
+        <Link href="/docs/examples">which models each one uses</Link>.
       </p>
       <ExampleGallery />
     </section>

@@ -9,13 +9,12 @@ import { MockupBreadcrumb } from '@/components/mockup-breadcrumb'
 import { ModelStatusNotice } from '@/components/model-status-notice'
 import { OLDER_MODELS } from '@/lib/model-lifecycle'
 import { DEVICES, OBJECTS } from '@/lib/mockup-catalog.mjs'
-import { BASE_PATH } from '@/lib/base-path.mjs'
-import { SITE_URL, jsonLd, pageMetadata } from '@/lib/site'
+import { SITE_URL, jsonLd, pageMetadata, socialCard } from '@/lib/site'
 
 interface CatalogEntry {
+  id: string
   href: string
   label: string
-  thumb: string
 }
 
 /**
@@ -121,32 +120,20 @@ export async function generateMetadata(props: PageParams): Promise<Metadata> {
   const page = source.getPage(params.slug)
   if (!page) notFound()
 
-  let title = page.data.title
+  let title = page.data.seoTitle ?? page.data.title
   let description = page.data.description ?? ''
-  let image: { url: string; width: number; height: number; alt: string } | undefined
 
   /*
    * A model's page is what someone searching "Galaxy S26 mockup" should land
    * on, and its heading - just "Galaxy S26" - says nothing about mockups. The
    * <title> and description say it instead (the on-page heading stays as it
-   * is), and the social card is the model itself rather than the site-wide
-   * phone.
-   *
-   * The catalog's `thumb` already carries the basePath, and `metadataBase`
-   * carries it too; resolving the one against the other would print it
-   * twice, so it comes off first.
+   * is), and the social card is the model itself rather than the site's own.
    */
   const model = MOCKUP_PAGES.get(page.url)
-  if (model) {
-    const name = `${model.label} 3D mockup`
+  const name = model && `${model.label} 3D mockup`
+  if (name) {
     if (!/3d mockup/i.test(title)) title = name
     if (!/3d mockup/i.test(description)) description = `${name} for React. ${description}`.trim()
-    image = {
-      url: model.thumb.startsWith(BASE_PATH) ? model.thumb.slice(BASE_PATH.length) : model.thumb,
-      width: 360,
-      height: 360,
-      alt: name,
-    }
   }
 
   return {
@@ -158,7 +145,7 @@ export async function generateMetadata(props: PageParams): Promise<Metadata> {
       path: page.url,
       title: `${title} | React 3D Mockups`,
       description,
-      ...(image ? { image, twitterCard: 'summary' as const } : {}),
+      ...(model && name ? { image: socialCard(model.id, name) } : {}),
     }),
   }
 }

@@ -190,6 +190,80 @@ function dropEmptyHeadings(text) {
   }
 }
 
+/**
+ * The specification table in devices.mdx, as rows keyed by their `variant` cell
+ * (or, for a device without one, found by name). That table is where the sizes
+ * are kept, half of them checked against the library by `npm run
+ * devices:check`, so the pages read it rather than carry a second copy.
+ */
+const SPEC_ROWS = readFileSync(join(here, '..', 'content', 'docs', 'devices.mdx'), 'utf8')
+  .split('\n## Orientation')[0]
+  .split('\n')
+  .filter((line) => /^\| (Samsung|Apple|Google) /.test(line))
+  .map((line) => {
+    const [name, variant, body, display, portrait, landscape] = line.split('|').slice(1, -1).map((cell) => cell.trim())
+    const [, inches, panel] = display.match(/^([\d.]+)" (.+)$/)
+    return { name, id: variant.match(/^`([^`]+)`/)?.[1], body, inches, panel, portrait, landscape }
+  })
+
+/** `402×874` as people write it in prose, with room around the sign. */
+const spaced = (size) => size.replace(/×/g, ' × ')
+
+/** A variant's rows: one, or two for a foldable - open first, then folded. */
+function specsOf(device) {
+  const rows = SPEC_ROWS.filter((row) => (row.id ? row.id === device.variant : row.name.includes(device.label)))
+  if (!rows.length) throw new Error(`${device.id}: no row in the specification table of content/docs/devices.mdx.`)
+  return rows
+}
+
+function finishesOf(device) {
+  const catalog = COLORWAYS[device.component]
+  return (Array.isArray(catalog) ? catalog : catalog[device.variant]).map((entry) => entry.name)
+}
+
+/**
+ * What a search result and the line under the page's heading say. It used to
+ * be one sentence with the name swapped, which told someone choosing between
+ * two results nothing; the screen and the finishes are each model's own.
+ */
+function describe(device) {
+  const [open, folded] = specsOf(device)
+  const finishes = finishesOf(device).length
+  const inFinishes = finishes > 1 ? `, in ${finishes} finishes` : ''
+  const watch = device.category === 'Wearables'
+  const content = watch ? 'a live component or a video' : 'a live component, a video or a website'
+  const where = folded
+    ? `its ${open.inches}″ inner and ${folded.inches}″ cover screens`
+    : `its ${open.inches}″ screen (${open.portrait === '-' ? open.landscape : open.portrait} CSS px)`
+  return `3D mockup of the ${device.label} for React. Put ${content} on ${where}${inFinishes}.`
+}
+
+/** The page's specification table: the device's own row, the other way up. */
+function specTable(device) {
+  const rows = specsOf(device)
+  const foldable = rows.length > 1
+  const states = foldable ? ['open', 'folded'] : ['']
+  const each = (read) => rows.map((row, i) => (states[i] ? `${read(row)} ${states[i]}` : read(row))).join('<br />')
+  const cssPx = (row) =>
+    [
+      row.portrait !== '-' && `${spaced(row.portrait)}${row.landscape !== '-' && !foldable ? ' portrait' : ''}`,
+      row.landscape !== '-' && !foldable && `${spaced(row.landscape)}${row.portrait !== '-' ? ' landscape' : ''}`,
+    ]
+      .filter(Boolean)
+      .join(', ')
+  return `## Specifications
+
+| | ${device.label} |
+| --- | --- |
+| Body | ${each((row) => `${spaced(row.body)} mm`)} |
+| Display | ${each((row) => `${row.inches}″, ${spaced(row.panel)}${row.panel.endsWith('round') ? '' : ' px'}`)} |
+| Screen in CSS px | ${each(cssPx)} |
+| Finishes | ${finishesOf(device).join(', ')} |
+
+Your content lays out at the CSS px size, as it would on the device. [Devices
+and resolutions](/docs/devices) compares every model.`
+}
+
 for (const device of DEVICES) {
   const family = FAMILY_OF[device.component]
   const reference = readFileSync(join(SHARED, `${family}.mdx`), 'utf8').trim()
@@ -198,9 +272,15 @@ for (const device of DEVICES) {
     ? `The explorer and every example below are pinned to \`variant="${device.variant}"\`; the props, regions and colorways apply to the whole family.`
     : 'Everything below applies to this component.'
 
+  // The specifications go after the family's introduction, as its first section.
+  const body = dropEmptyHeadings(forVariant(reference, device.variant, device.component)).replace(
+    /\n(?=## )/,
+    () => `\n${specTable(device)}\n\n`
+  )
+
   const page = `---
 title: ${device.label}
-description: The ${device.label} in WebGL, with a live prop explorer and the full ${device.component} reference.
+description: ${describe(device)}
 ---
 
 Drive every prop from the inspector; the \`demo.tsx\` panel rewrites itself to
@@ -208,7 +288,9 @@ exactly what is being passed. ${pinned}
 
 <MockupExplorer component="${device.component}"${variantAttr} />
 
-${dropEmptyHeadings(forVariant(reference, device.variant, device.component))}
+${body}
+
+<ModelExamples component="${device.component}" />
 
 <DeviceDisclaimer brands="${BRANDS[device.component] ?? 'the manufacturer'}" />
 `

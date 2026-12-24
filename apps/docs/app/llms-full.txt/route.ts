@@ -1,3 +1,4 @@
+import { SITE_EXAMPLE_GROUPS } from '@/components/site-examples'
 import { SITE_URL } from '@/lib/site'
 import { absoluteUrl, pagesInOrder, type DocsPage } from '@/lib/source'
 
@@ -17,14 +18,21 @@ export const dynamic = 'force-static'
  * they say nothing to someone reading text, so they go. Their text-bearing
  * neighbours (`<Card>`, `<Callout>`) stay.
  */
-const LIVE_DEMO = /^[ \t]*<(?:MockupExplorer|BareVsMockup|ImageDemo|ModelGallery)\b[\s\S]*?\/>[ \t]*\n?/gm
+const LIVE_DEMO = /^[ \t]*<(?:MockupExplorer|BareVsMockup|ImageDemo|ModelGallery|ModelExamples)\b[\s\S]*?\/>[ \t]*\n?/gm
+
+/** The Examples page's lists are data, not a demo, so they are written out. */
+const EXAMPLE_LIST = /^[ \t]*<ExampleList group="([^"]+)" \/>/gm
+const exampleList = (_tag: string, group: string) =>
+  (SITE_EXAMPLE_GROUPS.find((g) => g.label === group)?.examples ?? [])
+    .map((e) => `- [${e.title}](${e.href}): ${e.note}`)
+    .join('\n')
 
 /** `](/docs/x)` and `href="/docs/x"` -> the published address. */
 const absoluteLinks = (markdown: string) =>
   markdown.replace(/\]\(\/(?!\/)/g, `](${SITE_URL}/`).replace(/href="\/(?!\/)/g, `href="${SITE_URL}/`)
 
 async function pageText(page: DocsPage) {
-  const body = absoluteLinks((await page.data.getText('processed')).replace(LIVE_DEMO, ''))
+  const body = absoluteLinks((await page.data.getText('processed')).replace(LIVE_DEMO, '').replace(EXAMPLE_LIST, exampleList))
     .replace(/\n{3,}/g, '\n\n')
     .trim()
   const description = page.data.description ? `\n\n> ${page.data.description}` : ''

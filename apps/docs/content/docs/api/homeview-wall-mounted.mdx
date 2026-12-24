@@ -1,6 +1,6 @@
 ---
 title: HomeView (Wall Mounted)
-description: The HomeView (Wall Mounted) in WebGL, with a live prop explorer and the full HomeViewMockup reference.
+description: 3D mockup of the HomeView (Wall Mounted) for React. Put a live component, a video or a website on its 7″ screen (544×544 CSS px), in 2 finishes.
 ---
 
 Drive every prop from the inspector; the `demo.tsx` panel rewrites itself to
@@ -35,6 +35,18 @@ panel at 2x.
 The display turns on a steel sleeve fixed square to its back, about a point
 just behind it where the sleeve enters the dome. Tilted all the way, its top
 edge reaches a few millimetres past the back of the base.
+
+## Specifications
+
+| | HomeView (Wall Mounted) |
+| --- | --- |
+| Body | 145.5 × 145.5 × 9.8 mm |
+| Display | 7″, 1088 × 1088 px |
+| Screen in CSS px | 544 × 544 |
+| Finishes | Silver, Space Gray |
+
+Your content lays out at the CSS px size, as it would on the device. [Devices
+and resolutions](/docs/devices) compares every model.
 
 ## `<HomeView>` vs `<HomeViewMockup>`
 
@@ -111,5 +123,7 @@ feeds it - the fastest way to see exactly where your content lands and
 what stays 3D hardware.
 
 <MockupExplorer component="HomeViewMockup" variant="wall" screen="chroma" />
+
+<ModelExamples component="HomeViewMockup" />
 
 <DeviceDisclaimer brands="Apple" />

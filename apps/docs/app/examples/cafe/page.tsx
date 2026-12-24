@@ -3,9 +3,9 @@ import { exampleMetadata } from '../_shared/metadata'
 import { Cafe } from './cafe-client'
 
 export const metadata: Metadata = exampleMetadata('cafe', {
-  title: 'Ninefold - coffee shop example | React 3D Mockups',
+  title: '3D storefront and packaging: React example',
   description:
-    'An isolated example page: a neighbourhood coffee shop whose storefront, pavement board, oat-milk carton and loyalty card are live 3D mockups, with the shop repainted and opened from the page. Built with react-3d-mockups and tabbied.',
+    'A coffee shop with a 3D storefront, pavement sign, oat-milk carton and loyalty card, repainted and opened from the page. An example built with react-3d-mockups.',
 })
 
 /**

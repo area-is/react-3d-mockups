@@ -129,6 +129,7 @@ export const CAROUSEL_ART: Readonly<Record<string, CarouselFaces>> = {
   iphone: { screen: 'SampleHalftoneGraphics' },
   pixel: { screen: 'SampleTurnsGraphics' },
   fold: { screen: 'Newspaper' },
+  iphoneDuo: { screen: 'Newspaper' },
   flip: { screen: 'SampleLineFieldGraphics' },
   laptop: { screen: 'SampleWebsite' },
   ipad: { screen: 'SampleEpicentreGraphics' },
@@ -136,6 +137,7 @@ export const CAROUSEL_ART: Readonly<Record<string, CarouselFaces>> = {
   appleWatch: { screen: 'SampleWatchDialGraphics' },
   galaxyWatch: { screen: 'WatchFace' },
   studioDisplay: { screen: 'SampleRhythmGraphics' },
+  tv: { screen: 'SampleRhythmGraphics' },
   homeView: { screen: 'SampleEpicentreGraphics' },
 
   // Print objects carry as many faces as the thing has.
