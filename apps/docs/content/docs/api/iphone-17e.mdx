@@ -1,6 +1,6 @@
 ---
 title: iPhone 17e
-description: The iPhone 17e in WebGL, with a live prop explorer and the full IPhoneMockup reference.
+description: 3D mockup of the iPhone 17e for React. Put a live component, a video or a website on its 6.1″ screen (390×844 CSS px), in 3 finishes.
 ---
 
 Drive every prop from the inspector; the `demo.tsx` panel rewrites itself to
@@ -18,6 +18,18 @@ Apple's dimensional drawings. The 17e has a notch where the others have a
 Dynamic Island, and no Camera Control. The 18 Pro and
 18 Pro Max are the 17 Pros' chassis with the generation's narrower Dynamic
 Island, colour-matched back and larger camera module. For the foldable, see [iPhone Duo](/docs/api/iphone-duo).
+
+## Specifications
+
+| | iPhone 17e |
+| --- | --- |
+| Body | 146.7 × 71.5 × 7.8 mm |
+| Display | 6.1″, 2532 × 1170 px |
+| Screen in CSS px | 390 × 844 portrait, 844 × 390 landscape |
+| Finishes | Black, White, Soft Pink |
+
+Your content lays out at the CSS px size, as it would on the device. [Devices
+and resolutions](/docs/devices) compares every model.
 
 ## `<IPhone>` vs `<IPhoneMockup>`
 
@@ -100,5 +112,7 @@ feeds it - the fastest way to see exactly where your content lands and
 what stays 3D hardware.
 
 <MockupExplorer component="IPhoneMockup" variant="17e" screen="chroma" />
+
+<ModelExamples component="IPhoneMockup" />
 
 <DeviceDisclaimer brands="Apple" />

@@ -25,12 +25,11 @@ const DOCS = '/react-3d-mockups'
 
 /**
  * Mirrors apps/docs/app/robots.ts, which is only ever served at
- * /react-3d-mockups/robots.txt - a path no crawler reads for rules.
+ * /react-3d-mockups/robots.txt - a path no crawler reads for rules - and which
+ * says why nothing is disallowed.
  */
 const ROBOTS = `User-agent: *
 Allow: /
-Disallow: ${DOCS}/harness
-Disallow: ${DOCS}/embedded
 
 Sitemap: ${ORIGIN}${DOCS}/sitemap.xml
 `

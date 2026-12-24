@@ -54,7 +54,8 @@ Two things that are easy to get wrong:
 Those are the stock Workers Builds commands, unedited. They land on OpenNext through
 two indirections worth knowing about:
 
-- **`npm run build` in `apps/docs` is `opennextjs-cloudflare build`, not `next build`.**
+- **`npm run build` in `apps/docs` is `opennextjs-cloudflare build`, not `next build`**
+  (then `scripts/place-asset-headers.mjs`, which writes the static files' cache headers).
   Wrangler needs `.open-next/worker.js`, which a plain Next build never produces. The
   Next build survives as `build:next`, and `open-next.config.ts` sets that as OpenNext's
   `buildCommand`. Without it the adapter would fall back to its own default of
@@ -68,6 +69,19 @@ two indirections worth knowing about:
 That is equivalent today, because the incremental cache is `dummy` and there is nothing
 to populate. If that changes, the non-production command has to become an explicit
 `opennextjs-cloudflare upload` rather than the default.
+
+### Dates in the sitemap
+
+Each docs page's `lastmod` is its last commit, read from git while the MDX compiles
+(`source.config.ts`). Workers Builds clones one commit deep, which leaves nothing to
+read, so there the build fetches the rest of the history first (no file contents, a few
+seconds). To check a deploy, or a pull request's preview URL:
+
+```bash
+curl -s https://area.is/react-3d-mockups/sitemap.xml | grep -c lastmod
+```
+
+Zero means the fetch failed; the build log says so.
 
 ### Worker size
 
@@ -217,7 +231,7 @@ returns the path **without** the prefix (app-router resolves it as
 in `components/mockup-breadcrumb.tsx` and `lib/sidebar-tree.ts` keep working
 untouched. And `metadataBase` keeps its own path when it resolves a relative
 one - Next joins them - so the social card comes out at
-`https://area.is/react-3d-mockups/og.png`.
+`https://area.is/react-3d-mockups/social/site.jpg`.
 
 ### What `basePath` does not reach
 
@@ -329,4 +343,13 @@ new app - `app/robots.ts` stays the written record of them.
   the apex: same cookie jar, same `localStorage`, same service-worker scope. If
   the apex app sets cookies at the apex, this app sends them on every request.
 - **Search Console.** `area.is/react-3d-mockups` is a URL-prefix property, not
-  a domain property.
+  a domain property. Submit `sitemap.xml` there (and in Bing Webmaster Tools):
+  until the apex Worker above is deployed, that is the only way either learns
+  the sitemap exists.
+- **Cloudflare's managed robots.txt.** With no apex Worker, `area.is/robots.txt`
+  is the one Cloudflare writes: search crawlers allowed, AI training crawlers
+  (GPTBot, ClaudeBot, Google-Extended and others) refused, and no `Sitemap:`
+  line. It is the zone's setting, for every path on the domain: Security
+  Settings → Bot traffic → AI Crawler and Agent access policies. Once the apex
+  Worker answers, Cloudflare puts its rules in front of the Worker's own, so
+  the `Sitemap:` line then shows up below them.

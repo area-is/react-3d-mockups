@@ -1,6 +1,6 @@
 ---
 title: Apple Watch Series 12
-description: The Apple Watch Series 12 in WebGL, with a live prop explorer and the full AppleWatchMockup reference.
+description: 3D mockup of the Apple Watch Series 12 for React. Put a live component or a video on its 1.96″ screen (208×248 CSS px), in 8 finishes.
 ---
 
 Drive every prop from the inspector; the `demo.tsx` panel rewrites itself to
@@ -36,6 +36,18 @@ Ultra wears its **Ocean Band**: a 24 mm rubber strap with a moulded ridge every
 6.7 mm and stadium holes in the troughs, closing with a titanium buckle and
 loop in the case's finish that wrap round the strap's edges. Neither unfastens
 here, which is why this component has no `bandOpen` prop. For a band that lays open, see [Galaxy Watch](/docs/api/galaxy-watch-8).
+
+## Specifications
+
+| | Apple Watch Series 12 |
+| --- | --- |
+| Body | 46 × 39 × 9.7 mm |
+| Display | 1.96″, 416 × 496 px |
+| Screen in CSS px | 208 × 248 |
+| Finishes | Dark Bronze, Light Gold, Black, Space Gray, Radiant Gold, Natural, Pearl White, Night Blue |
+
+Your content lays out at the CSS px size, as it would on the device. [Devices
+and resolutions](/docs/devices) compares every model.
 
 ## `<AppleWatch>` vs `<AppleWatchMockup>`
 
@@ -120,5 +132,7 @@ feeds it - the fastest way to see exactly where your content lands and
 what stays 3D hardware.
 
 <MockupExplorer component="AppleWatchMockup" variant="series12" screen="chroma" />
+
+<ModelExamples component="AppleWatchMockup" />
 
 <DeviceDisclaimer brands="Apple" />

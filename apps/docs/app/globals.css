@@ -1695,12 +1695,18 @@ code {
   margin: 0;
 }
 
-.home-examples-lede {
+.home-lede {
   max-width: 56ch;
   margin: 13px 0 0;
   font-size: 16px;
   color: var(--muted);
   text-wrap: pretty;
+}
+
+.home-lede a {
+  color: var(--text);
+  text-decoration: underline 1px;
+  text-underline-offset: 3px;
 }
 
 /* A column per use case, as in the header's menu. Each is its own stack rather

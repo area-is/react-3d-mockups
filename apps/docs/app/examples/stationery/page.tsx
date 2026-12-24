@@ -3,9 +3,9 @@ import { exampleMetadata } from '../_shared/metadata'
 import { Stationery } from './stationery-client'
 
 export const metadata: Metadata = exampleMetadata('stationery', {
-  title: 'Ampersand - wedding stationery example | React 3D Mockups',
+  title: '3D wedding invitations: React example',
   description:
-    'An isolated example page: a stationery studio whose form fields typeset an invitation, a reply card, a welcome sign and a table plan as you type. Built with react-3d-mockups and tabbied.',
+    'Type two names and a date, and a 3D invitation, reply card, welcome sign and table plan typeset themselves. An example page built with react-3d-mockups.',
 })
 
 /**

@@ -3,9 +3,9 @@ import { exampleMetadata } from '../_shared/metadata'
 import { Matchday } from './matchday-client'
 
 export const metadata: Metadata = exampleMetadata('matchday', {
-  title: 'Alcântara FC - match day example | React 3D Mockups',
+  title: '3D bus wrap and TV broadcast: React example',
   description:
-    'An isolated example page: a football club on a match day, with a fully wrapped team coach, a broadcast whose clock runs live on a TV and a watch, and a season ticket on a lanyard. Built with react-3d-mockups.',
+    "A football club's match day: a fully wrapped 3D team coach, a live broadcast on a TV and watch, and a season card. An example page built with react-3d-mockups.",
 })
 
 /**

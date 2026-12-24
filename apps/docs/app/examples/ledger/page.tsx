@@ -3,9 +3,9 @@ import { exampleMetadata } from '../_shared/metadata'
 import { Ledger } from './ledger-client'
 
 export const metadata: Metadata = exampleMetadata('ledger', {
-  title: 'Ledger - multi-device app example | React 3D Mockups',
+  title: 'Finance app on 3D devices: React example',
   description:
-    'An isolated example page: a finance app on a laptop, a phone and a watch composed into one 3D scene, sharing one React state that the page can change live. Built with react-3d-mockups.',
+    'A finance app running on a 3D laptop, phone, watch and two foldables, all sharing one live React state. A complete example page built with react-3d-mockups.',
 })
 
 /**

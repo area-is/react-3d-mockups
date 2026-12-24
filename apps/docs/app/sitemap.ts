@@ -18,8 +18,8 @@ import { SITE_EXAMPLES } from '@/components/site-examples'
  * request time told crawlers every page had changed on every fetch. The home
  * page and the examples carry no date: better none than a wrong one.
  *
- * `/harness` and `/embedded` are excluded here and disallowed in robots.ts -
- * they are tooling and an iframe target, not pages.
+ * `/harness` and `/embedded` are left out, and carry `noindex` - they are
+ * tooling and an iframe target, not pages.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
   const home = {

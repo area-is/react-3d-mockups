@@ -1,6 +1,6 @@
 ---
 title: Galaxy Z Fold 8 Ultra
-description: The Galaxy Z Fold 8 Ultra in WebGL, with a live prop explorer and the full FoldMockup reference.
+description: 3D mockup of the Galaxy Z Fold 8 Ultra for React. Put a live component, a video or a website on its 8.0″ inner and 6.5″ cover screens, in 4 finishes.
 ---
 
 Drive every prop from the inspector; the `demo.tsx` panel rewrites itself to
@@ -14,6 +14,18 @@ version. One device, two form factors: **open** (default) fills your content
 onto the large inner display - a faint crease runs down its center - and
 **closed** (`openAngle={false}`) folds to the cover display with the rear
 camera pill on the back.
+
+## Specifications
+
+| | Galaxy Z Fold 8 Ultra |
+| --- | --- |
+| Body | 158.4 × 143.2 × 4.1 mm open<br />158.4 × 72.8 × 8.9 mm folded |
+| Display | 8.0″, 2504 × 2256 px open<br />6.5″, 2520 × 1080 px folded |
+| Screen in CSS px | 820 × 910 open<br />360 × 835 folded |
+| Finishes | Violet Shadow, Cream, Graphite, Green Shadow |
+
+Your content lays out at the CSS px size, as it would on the device. [Devices
+and resolutions](/docs/devices) compares every model.
 
 ## `<Fold>` vs `<FoldMockup>`
 
@@ -131,5 +143,7 @@ feeds it - the fastest way to see exactly where your content lands and
 what stays 3D hardware.
 
 <MockupExplorer component="FoldMockup" variant="fold8ultra" screen="chroma" />
+
+<ModelExamples component="FoldMockup" />
 
 <DeviceDisclaimer brands="Samsung" />

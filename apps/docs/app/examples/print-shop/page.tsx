@@ -3,9 +3,9 @@ import { exampleMetadata } from '../_shared/metadata'
 import { PrintShop } from './print-shop-client'
 
 export const metadata: Metadata = exampleMetadata('print-shop', {
-  title: 'Grid Editions - print shop example | React 3D Mockups',
+  title: '3D poster configurator: React example',
   description:
-    'An isolated example page: a generative-print shop whose controls re-render the poster inside a 3D frame in real time, built with react-3d-mockups and tabbied.',
+    'A print shop whose controls redraw a poster inside a 3D frame as you change the design, inks, size and frame. An example page built with react-3d-mockups.',
 })
 
 /**

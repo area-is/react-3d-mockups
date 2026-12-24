@@ -21,6 +21,12 @@ import { z } from 'zod'
  * to diff against, so it lists every file as changed that day, and a CI clone
  * of depth 1 would otherwise stamp every page with the latest commit's date.
  * A page with no known date gets none - better no `lastmod` than a wrong one.
+ *
+ * Workers Builds, which makes the deployed site, clones at exactly that depth,
+ * so left alone it dated nothing and the live sitemap carried no `lastmod` at
+ * all. There (`WORKERS_CI`) the history is fetched first: commits and trees
+ * only, which is all `--name-only` reads. If the fetch fails the build goes on
+ * without dates, as before.
  */
 let commitDates: Promise<Map<string, Date>> | undefined
 function gitCommitDates(): Promise<Map<string, Date>> {
@@ -30,6 +36,17 @@ function gitCommitDates(): Promise<Map<string, Date>> {
       const git = (args: string[]) =>
         execFileSync('git', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 64 << 20 })
       const root = git(['rev-parse', '--show-toplevel']).trim()
+      if (process.env.WORKERS_CI && git(['rev-parse', '--is-shallow-repository']).trim() === 'true') {
+        try {
+          execFileSync('git', ['fetch', '--unshallow', '--filter=blob:none', '--no-tags', 'origin'], {
+            stdio: 'ignore',
+            timeout: 60_000,
+            env: { ...process.env, GIT_TERMINAL_PROMPT: '0' },
+          })
+        } catch {
+          console.warn('[docs] could not fetch the git history; the sitemap will have no dates.')
+        }
+      }
       const shallow = resolve(git(['rev-parse', '--git-path', 'shallow']).trim())
       const boundaries = new Set(existsSync(shallow) ? readFileSync(shallow, 'utf8').split('\n') : [])
       const log = git(['-c', 'core.quotepath=off', 'log', '--format=%x00%H %cI', '--name-only'])
@@ -66,6 +83,12 @@ export const docs = defineDocs({
      */
     schema: pageSchema.extend({
       keywords: z.array(z.string()).optional(),
+      /*
+       * The page's `<title>`, where its heading alone would say too little in
+       * a list of search results: "Overview", "Images as artwork". The heading
+       * and the sidebar keep `title`; " | React 3D Mockups" is added after it.
+       */
+      seoTitle: z.string().optional(),
     }),
     // Exposes `page.data.getText('processed')` - the Markdown behind
     // /llms-full.txt. Plain headings: the `[#id]` suffixes are for the site,

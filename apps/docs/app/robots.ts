@@ -3,20 +3,20 @@ import { SITE_URL } from '@/lib/site'
 import { asset } from '@/lib/base-path.mjs'
 
 /**
- * `/harness` is the visual-regression fixture and `/embedded` exists to be
- * iframed by a demo; both already carry `robots: { index: false }` in their
- * layouts, and this keeps well-behaved crawlers from spending the budget to
- * find that out.
+ * Nothing is disallowed. `/harness` (the visual-regression fixture) and
+ * `/embedded` (which exists to be iframed by a demo) should stay out of search
+ * results, and what does that is the `robots: { index: false }` each of them
+ * carries. Disallowing them here as well would undo it: a crawler that may not
+ * fetch a page never reads its `noindex`, and can still list the bare URL if
+ * something links to it.
  *
  * ⚠️ This is NOT the robots.txt that governs this site. Under `basePath` it is
  * served at `/react-3d-mockups/robots.txt`, and a crawler only ever reads
- * `https://area.is/robots.txt` - a path this Worker never sees. The rules
- * below have to be mirrored, prefixed, in whatever serves the apex (today the
- * stand-in Worker in `infra/apex/worker.js`, see DEPLOYMENT.md):
+ * `https://area.is/robots.txt` - a path this Worker never sees. What it says
+ * has to be mirrored in whatever serves the apex (today the stand-in Worker in
+ * `infra/apex/worker.js`, see DEPLOYMENT.md):
  *
  * ```
- * Disallow: /react-3d-mockups/harness
- * Disallow: /react-3d-mockups/embedded
  * Sitemap: https://area.is/react-3d-mockups/sitemap.xml
  * ```
  *
@@ -29,13 +29,10 @@ import { asset } from '@/lib/base-path.mjs'
 export default function robots(): MetadataRoute.Robots {
   return {
     // Prefixed, unlike everywhere else in the app: a robots.txt path is
-    // resolved against the ORIGIN root, never against `basePath`, so bare
-    // `/harness` here would mean `area.is/harness` - a route this Worker does
-    // not own. Written this way the block is also correct to paste straight
-    // into the apex's own robots.txt, which is the file that actually governs.
-    rules: [
-      { userAgent: '*', allow: asset('/'), disallow: [asset('/harness'), asset('/embedded')] },
-    ],
+    // resolved against the ORIGIN root, never against `basePath`. Written this
+    // way the block is also correct to paste straight into the apex's own
+    // robots.txt, which is the file that actually governs.
+    rules: [{ userAgent: '*', allow: asset('/') }],
     sitemap: `${SITE_URL}/sitemap.xml`,
   }
 }

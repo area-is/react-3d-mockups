@@ -1,6 +1,6 @@
 ---
 title: Galaxy Z Flip 8
-description: The Galaxy Z Flip 8 in WebGL, with a live prop explorer and the full FlipMockup reference.
+description: 3D mockup of the Galaxy Z Flip 8 for React. Put a live component, a video or a website on its 6.9″ inner and 4.1″ cover screens, in 4 finishes.
 ---
 
 Drive every prop from the inspector; the `demo.tsx` panel rewrites itself to
@@ -18,6 +18,18 @@ hardware), and the hinge band (complete with its engraved wordmark) capping
 the bottom. Detail geometry (button pills, lens rings, ports, seams) is built
 from the Flip 7's published specifications and product photography; the Flip 8
 carries the same details on its fractionally larger, thinner body.
+
+## Specifications
+
+| | Galaxy Z Flip 8 |
+| --- | --- |
+| Body | 166.9 × 75.4 × 6.1 mm open<br />85.7 × 75.4 × 13.1 mm folded |
+| Display | 6.9″, 2520 × 1080 px open<br />4.1″, 948 × 1048 px folded |
+| Screen in CSS px | 360 × 840 open<br />316 × 349 folded |
+| Finishes | Pink, Cream, Graphite, Mint |
+
+Your content lays out at the CSS px size, as it would on the device. [Devices
+and resolutions](/docs/devices) compares every model.
 
 ## `<Flip>` vs `<FlipMockup>`
 
@@ -134,5 +146,7 @@ feeds it - the fastest way to see exactly where your content lands and
 what stays 3D hardware.
 
 <MockupExplorer component="FlipMockup" variant="flip8" screen="chroma" />
+
+<ModelExamples component="FlipMockup" />
 
 <DeviceDisclaimer brands="Samsung" />

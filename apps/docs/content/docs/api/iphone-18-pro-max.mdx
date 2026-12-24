@@ -1,6 +1,6 @@
 ---
 title: iPhone 18 Pro Max
-description: The iPhone 18 Pro Max in WebGL, with a live prop explorer and the full IPhoneMockup reference.
+description: 3D mockup of the iPhone 18 Pro Max for React. Put a live component, a video or a website on its 6.9″ screen (440×956 CSS px), in 4 finishes.
 ---
 
 Drive every prop from the inspector; the `demo.tsx` panel rewrites itself to
@@ -18,6 +18,18 @@ Apple's dimensional drawings. The 17e has a notch where the others have a
 Dynamic Island, and no Camera Control. The 18 Pro and
 18 Pro Max are the 17 Pros' chassis with the generation's narrower Dynamic
 Island, colour-matched back and larger camera module. For the foldable, see [iPhone Duo](/docs/api/iphone-duo).
+
+## Specifications
+
+| | iPhone 18 Pro Max |
+| --- | --- |
+| Body | 163.4 × 78.0 × 8.75 mm |
+| Display | 6.9″, 2868 × 1320 px |
+| Screen in CSS px | 440 × 956 portrait, 956 × 440 landscape |
+| Finishes | Black, Silver, Glacier, Burgundy |
+
+Your content lays out at the CSS px size, as it would on the device. [Devices
+and resolutions](/docs/devices) compares every model.
 
 ## `<IPhone>` vs `<IPhoneMockup>`
 
@@ -99,5 +111,7 @@ feeds it - the fastest way to see exactly where your content lands and
 what stays 3D hardware.
 
 <MockupExplorer component="IPhoneMockup" variant="18promax" screen="chroma" />
+
+<ModelExamples component="IPhoneMockup" />
 
 <DeviceDisclaimer brands="Apple" />

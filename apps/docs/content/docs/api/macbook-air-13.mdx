@@ -1,6 +1,6 @@
 ---
 title: MacBook Air 13″
-description: The MacBook Air 13″ in WebGL, with a live prop explorer and the full LaptopMockup reference.
+description: 3D mockup of the MacBook Air 13″ for React. Put a live component, a video or a website on its 13.6″ screen (1280×832 CSS px), in 4 finishes.
 ---
 
 Drive every prop from the inspector; the `demo.tsx` panel rewrites itself to
@@ -26,6 +26,18 @@ MagSafe.
 The window on screen is real DOM, not a texture - drag anywhere to orbit. The
 keyboard and palm rest occlude it per-pixel, so the screen's reflection ends
 exactly where the hardware begins.
+
+## Specifications
+
+| | MacBook Air 13″ |
+| --- | --- |
+| Body | 304.1 × 215 × 11.3 mm |
+| Display | 13.6″, 2560 × 1664 px |
+| Screen in CSS px | 1280 × 832 |
+| Finishes | Silver, Starlight, Midnight, Sky Blue |
+
+Your content lays out at the CSS px size, as it would on the device. [Devices
+and resolutions](/docs/devices) compares every model.
 
 ## `<Laptop>` vs `<LaptopMockup>`
 
@@ -147,5 +159,7 @@ Every example renders live: drag to spin it, and the screens are live DOM.
   variant="air13"
   props={{ color: '#2e3642', openAngle: 100, float: true, rotation: [0, 0.3, 0] }}
 />
+
+<ModelExamples component="LaptopMockup" />
 
 <DeviceDisclaimer brands="Apple" />

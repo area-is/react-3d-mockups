@@ -1,6 +1,6 @@
 ---
 title: Galaxy S26
-description: The Galaxy S26 in WebGL, with a live prop explorer and the full GalaxyMockup reference.
+description: 3D mockup of the Galaxy S26 for React. Put a live component, a video or a website on its 6.3″ screen (360×780 CSS px), in 6 finishes.
 ---
 
 Drive every prop from the inspector; the `demo.tsx` panel rewrites itself to
@@ -13,6 +13,18 @@ All three variants keep true relative sizes and per-model camera architecture -
 the 6.3″ Galaxy S26, the 6.7″ Galaxy S26+ and the 6.9″ Galaxy S26 Ultra, with
 detail geometry (button pills, camera island, port cutouts, antenna seams)
 built from published specifications and product photography.
+
+## Specifications
+
+| | Galaxy S26 |
+| --- | --- |
+| Body | 149.6 × 71.7 × 7.2 mm |
+| Display | 6.3″, 2340 × 1080 px |
+| Screen in CSS px | 360 × 780 portrait, 780 × 360 landscape |
+| Finishes | Black, White, Sky Blue, Cobalt Violet, Silver Shadow, Pink Gold |
+
+Your content lays out at the CSS px size, as it would on the device. [Devices
+and resolutions](/docs/devices) compares every model.
 
 ## `<Galaxy>` vs `<GalaxyMockup>`
 
@@ -106,5 +118,7 @@ A CSS color in place of a colorway id: the frame is derived from it.
   props={{ autoRotate: true, float: true, color: '#2c3344', surfaceBackground: '#000' }}
 />
 
+
+<ModelExamples component="GalaxyMockup" />
 
 <DeviceDisclaimer brands="Samsung" />

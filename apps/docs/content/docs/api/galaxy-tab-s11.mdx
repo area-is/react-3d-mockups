@@ -1,6 +1,6 @@
 ---
 title: Galaxy Tab S11
-description: The Galaxy Tab S11 in WebGL, with a live prop explorer and the full GalaxyTabMockup reference.
+description: 3D mockup of the Galaxy Tab S11 for React. Put a live component, a video or a website on its 11″ screen (800×1280 CSS px), in 2 finishes.
 ---
 
 Drive every prop from the inspector; the `demo.tsx` panel rewrites itself to
@@ -20,6 +20,18 @@ on the S12+), and the SAMSUNG wordmark set for the landscape hold - so
 it lies along the edge in portrait, exactly like the print on the hardware.
 The Ultras add the front camera's U-shaped display notch, which rides the right
 edge in portrait and the top center in landscape, just like the physical panel.
+
+## Specifications
+
+| | Galaxy Tab S11 |
+| --- | --- |
+| Body | 253.8 × 165.3 × 5.5 mm |
+| Display | 11″, 2560 × 1600 px |
+| Screen in CSS px | 800 × 1280 portrait, 1280 × 800 landscape |
+| Finishes | Gray, Silver |
+
+Your content lays out at the CSS px size, as it would on the device. [Devices
+and resolutions](/docs/devices) compares every model.
 
 ## `<GalaxyTab>` vs `<GalaxyTabMockup>`
 
@@ -97,5 +109,7 @@ feeds it - the fastest way to see exactly where your content lands and
 what stays 3D hardware.
 
 <MockupExplorer component="GalaxyTabMockup" variant="tabs11" screen="chroma" />
+
+<ModelExamples component="GalaxyTabMockup" />
 
 <DeviceDisclaimer brands="Samsung" />

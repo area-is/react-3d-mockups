@@ -1,6 +1,6 @@
 ---
 title: iPad 11″
-description: The iPad 11″ in WebGL, with a live prop explorer and the full IPadMockup reference.
+description: 3D mockup of the iPad 11″ for React. Put a live component, a video or a website on its 10.86″ screen (820×1180 CSS px), in 4 finishes.
 ---
 
 Drive every prop from the inspector; the `demo.tsx` panel rewrites itself to
@@ -21,6 +21,18 @@ The mini has no speaker holes at all: it plays through its display.
 
 In landscape the virtual display swaps to the variant's landscape grid -
 1376×1032 on the 13″ iPad Pro - so desktop-class layouts apply.
+
+## Specifications
+
+| | iPad 11″ |
+| --- | --- |
+| Body | 248.6 × 179.5 × 7.0 mm |
+| Display | 10.86″, 2360 × 1640 px |
+| Screen in CSS px | 820 × 1180 portrait, 1180 × 820 landscape |
+| Finishes | Silver, Blue, Pink, Yellow |
+
+Your content lays out at the CSS px size, as it would on the device. [Devices
+and resolutions](/docs/devices) compares every model.
 
 ## `<IPad>` vs `<IPadMockup>`
 
@@ -99,5 +111,7 @@ feeds it - the fastest way to see exactly where your content lands and
 what stays 3D hardware.
 
 <MockupExplorer component="IPadMockup" variant="ipad11" screen="chroma" />
+
+<ModelExamples component="IPadMockup" />
 
 <DeviceDisclaimer brands="Apple" />

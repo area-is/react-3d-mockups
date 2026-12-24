@@ -1,6 +1,6 @@
 ---
 title: MacBook Neo 13″
-description: The MacBook Neo 13″ in WebGL, with a live prop explorer and the full LaptopMockup reference.
+description: 3D mockup of the MacBook Neo 13″ for React. Put a live component, a video or a website on its 13″ screen (1204×753 CSS px), in 4 finishes.
 ---
 
 Drive every prop from the inspector; the `demo.tsx` panel rewrites itself to
@@ -26,6 +26,18 @@ MagSafe.
 The window on screen is real DOM, not a texture - drag anywhere to orbit. The
 keyboard and palm rest occlude it per-pixel, so the screen's reflection ends
 exactly where the hardware begins.
+
+## Specifications
+
+| | MacBook Neo 13″ |
+| --- | --- |
+| Body | 297.5 × 206.4 × 12.7 mm |
+| Display | 13″, 2408 × 1506 px |
+| Screen in CSS px | 1204 × 753 |
+| Finishes | Silver, Blush, Citrus, Indigo |
+
+Your content lays out at the CSS px size, as it would on the device. [Devices
+and resolutions](/docs/devices) compares every model.
 
 ## `<Laptop>` vs `<LaptopMockup>`
 
@@ -147,5 +159,7 @@ Every example renders live: drag to spin it, and the screens are live DOM.
   variant="neo13"
   props={{ color: '#2e3642', openAngle: 100, float: true, rotation: [0, 0.3, 0] }}
 />
+
+<ModelExamples component="LaptopMockup" />
 
 <DeviceDisclaimer brands="Apple" />
