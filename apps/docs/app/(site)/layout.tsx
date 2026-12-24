@@ -3,7 +3,6 @@ import Link from 'next/link'
 import { FooterBand } from '@/components/footer-band'
 import { Logo } from '@/components/logo'
 import { SiteNav } from '@/components/site-nav'
-import { SITE_EXAMPLES } from '@/components/site-examples'
 import { fraunces, inter, jetbrainsMono } from '@/lib/fonts'
 import { notoSerifKR } from '@/lib/fonts-ko'
 import {
@@ -35,15 +34,15 @@ export const viewport: Viewport = {
 
 /**
  * The footer's links: the site's own places first, then where the project
- * lives off-site. Examples points at the first one rather than at a list,
- * because there is no index page - the header's Examples menu lists them all.
+ * lives off-site. Examples points at the home page's section of them, the one
+ * place they are all shown at once.
  * No npm link: the install command under the carousel is where the package
  * is met, and GitHub links on to it.
  */
 const FOOTER_LINKS: { label: string; href: string; external?: boolean }[] = [
   { label: 'Docs', href: '/docs' },
   { label: 'Gallery', href: '/docs/gallery' },
-  { label: 'Examples', href: SITE_EXAMPLES[0].href },
+  { label: 'Examples', href: '/#examples' },
   { label: 'GitHub', href: GITHUB_URL, external: true },
   { label: 'Changelog', href: CHANGELOG_URL, external: true },
   { label: 'License', href: LICENSE_URL, external: true },

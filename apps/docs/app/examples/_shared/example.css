@@ -1,4 +1,16 @@
-/* Shared by the example pages' root layouts: the one rule every stage needs. */
+/* Shared by the example pages' root layouts. */
+
+/* No headline or caption ends on a stray word or two. `balance` for the
+   paragraphs too, not `pretty`: the copy on these pages runs to two, three or
+   four lines, and `pretty` only rescues a word that is quite alone.
+   Page copy only: a mockup's screen or printed face is DOM too, inside the
+   layer the library hangs its surfaces on, and the line breaks there are part
+   of the artwork. */
+main :is(h1, h2, h3, p, article span):not(.react-3d-mockups-screen-layer *) {
+  text-wrap: balance;
+}
+
+/* What every stage shows until its scene is there. */
 
 .ex-loading {
   position: absolute;

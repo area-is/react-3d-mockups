@@ -110,7 +110,7 @@ export function PrintShop() {
               <Scene order={order} artRef={artRef} />
             </SceneBoundary>
           </div>
-          <p className="ps-stage-hint">Shown with a hardback for scale · drag to turn, pinch to zoom</p>
+          <p className="ps-stage-hint">Hardback for scale · drag to turn, pinch to zoom</p>
         </div>
 
         <div className="ps-config">

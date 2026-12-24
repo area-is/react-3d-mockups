@@ -71,9 +71,10 @@ export default function CampaignExamplePage() {
       <section className="cp-hero">
         <p className="cp-eyebrow">Case study · Identity, campaign &amp; wayfinding</p>
         <h1>
-          One pattern.
-          <br />
-          Every surface in the city
+          {/* Two blocks rather than a <br>: a forced break switches off the
+              balanced wrapping, and on a phone the second line is long
+              enough to need it. */}
+          <span>One pattern.</span> <span>Every surface in the city</span>
         </h1>
         <p className="cp-lede">
           {FESTIVAL.name} is {FESTIVAL.tagline.toLowerCase()} on the Lisbon docks. It needed an identity that could be a

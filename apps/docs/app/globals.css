@@ -1499,7 +1499,8 @@ code {
 
 /* The home page's section headings sit a weight under the site's default. */
 .quickstart-copy h2,
-.home-gallery h2 {
+.home-gallery h2,
+.home-examples h2 {
   font-weight: 500;
 }
 
@@ -1678,6 +1679,160 @@ code {
 
 .home-gallery .model-gallery {
   margin: 22px 0 0;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Examples                                                           */
+/* ------------------------------------------------------------------ */
+
+.home-examples {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: clamp(40px, 6.3vw, 65px) clamp(14px, 3.6vw, 43px) 0;
+}
+
+.home-examples h2 {
+  margin: 0;
+}
+
+.home-examples-lede {
+  max-width: 56ch;
+  margin: 13px 0 0;
+  font-size: 16px;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+/* A column per use case, as in the header's menu. Each is its own stack rather
+   than a cell of one grid, so on a narrower screen a group stays together. */
+.example-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px 28px;
+  margin-top: 28px;
+}
+
+.example-group {
+  display: grid;
+  gap: 28px;
+  align-content: start;
+}
+
+.example-group h3 {
+  margin: 0 0 -14px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-low);
+}
+
+.example-link {
+  display: flex;
+  flex-direction: column;
+}
+
+/* The page's first screen, at the 16:10 it was shot at. `container-type` is
+   what lets the still, whose height is whatever the page's is, travel exactly
+   as far as it overhangs: up by its own height, back by the frame's. */
+.example-shot {
+  display: block;
+  aspect-ratio: 16 / 10;
+  container-type: size;
+  overflow: clip;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.04);
+  position: relative;
+}
+
+/* A hairline over the picture, for the pages as dark as this one. */
+.example-shot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+  pointer-events: none;
+}
+
+.example-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.example-title {
+  margin-top: 12px;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.example-note {
+  margin-top: 3px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--muted);
+  text-wrap: pretty;
+  /* Two lines whether it needs them or not, so the three columns, which are
+     separate stacks, keep their pictures in rows. */
+  min-height: 2lh;
+}
+
+.example-link:focus-visible {
+  outline: none;
+}
+
+.example-link:focus-visible .example-shot {
+  outline: 2px solid var(--accent-2);
+  outline-offset: 3px;
+}
+
+/* Down at a reading pace, back quickly. The short delay keeps a pointer that
+   is only passing through from setting every still off on its way. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .example-shot img {
+    transition: transform 0.7s ease;
+  }
+
+  .example-link:hover .example-shot img,
+  .example-link:focus-visible .example-shot img {
+    transform: translateY(calc(100cqh - 100%));
+    transition: transform 6s 0.15s cubic-bezier(0.4, 0, 0.4, 1);
+  }
+}
+
+@media (max-width: 860px) {
+  .example-gallery {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .example-group {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 18px;
+  }
+
+  /* One grid now, whose rows line up by themselves. */
+  .example-note {
+    min-height: 0;
+  }
+
+  .example-group h3 {
+    grid-column: 1 / -1;
+    margin-bottom: -10px;
+  }
+}
+
+@media (max-width: 420px) {
+  .example-title {
+    margin-top: 9px;
+    font-size: 15px;
+  }
+
+  .example-note {
+    font-size: 13px;
+  }
 }
 
 /* ------------------------------------------------------------------ */

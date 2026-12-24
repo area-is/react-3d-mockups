@@ -1,6 +1,7 @@
 'use client'
 
 import { AFrameSignMockup, BusinessCardMockup, MilkCartonMockup, StorefrontMockup } from 'react-3d-mockups'
+import { useNarrow } from '../_shared/use-narrow'
 import { BOARD, BoardBack, BoardFront, CREAM, CardBack, CardFront, CartonFace, CartonGable, Door, Fascia, WindowPoster } from './cafe-art'
 
 /**
@@ -17,9 +18,15 @@ const GLASS_CLOSED = '#3a4448'
 export function StorefrontScene({ open, paint }: { open: boolean; paint: string }) {
   // Every pane is the glass tint with its vinyl on it, not a sheet over it.
   const glass = open ? GLASS_OPEN : GLASS_CLOSED
+  // Closer than the stock framing, which leaves room on every side for a
+  // shop that can be turned: this one is the page's picture, and the stage
+  // in cafe.css is as tall as it needs. A phone's stage runs out of width
+  // first, so there it stands a little further off.
+  const narrow = useNarrow()
   return (
     <StorefrontMockup
       float
+      camera={{ position: [0, 0.4, narrow ? 11 : 8.4], fov: 40 }}
       color={paint}
       // Darker glass once the lights are off: the panes are a reflection tint,
       // so a shop that has closed reads as closed from across the street.
@@ -105,8 +112,18 @@ export function CartonScene() {
 }
 
 export function CardScene({ paint }: { paint: string }) {
+  // The stock framing is for a landscape box; on a phone the stage is not
+  // one, and the card's near corner ran off the edge of it.
+  const narrow = useNarrow()
   return (
-    <BusinessCardMockup float color={CREAM} edgeColor={paint} surfaceBackground={CREAM} rotation={[-0.1, -0.35, 0]}>
+    <BusinessCardMockup
+      float
+      color={CREAM}
+      edgeColor={paint}
+      surfaceBackground={CREAM}
+      rotation={[-0.1, -0.35, 0]}
+      camera={{ position: [0, 0.3, narrow ? 7 : 5.6], fov: 40 }}
+    >
       <BusinessCardMockup.Front>
         <CardFront />
       </BusinessCardMockup.Front>

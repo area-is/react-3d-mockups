@@ -369,8 +369,10 @@
     font-size: 16px;
   }
 
+  /* As tall as a 16:9 set drawn across the width needs; the camera distance
+     in arcade-scenes.tsx is matched to it. */
   .ar-tv-stage {
-    height: 50vh;
+    height: 72vw;
   }
 
   .ar-levels {

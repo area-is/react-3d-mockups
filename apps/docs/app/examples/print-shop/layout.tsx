@@ -1,6 +1,7 @@
 import { fraunces, inter, jetbrainsMono } from '@/lib/fonts'
 import { notoSerifKR } from '@/lib/fonts-ko'
 import '../../globals.css'
+import '../_shared/example.css'
 import './print-shop.css'
 
 // Root layout for the standalone /examples/print-shop route. Like the other

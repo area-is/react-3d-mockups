@@ -151,10 +151,12 @@
   transition: --cf-dot 0.4s ease;
 }
 
-/* A wide, definite box for a building. */
+/* A wide, definite box for a building, no taller than the shop: the camera is
+   matched to it (cafe-scenes.tsx), so the front is in the first screen rather
+   than under a band of empty pavement. */
 .cf-shop-stage {
   position: relative;
-  height: min(72vh, 700px);
+  height: min(62vh, 600px);
   overflow: clip;
 }
 
@@ -413,7 +415,7 @@
   }
 
   .cf-shop-stage {
-    height: 56vh;
+    height: 88vw;
   }
 
   .cf-board-stage,

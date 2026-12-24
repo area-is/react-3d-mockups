@@ -182,7 +182,9 @@
 /* Choices have no box and no border: the one that is on is at full strength and the rest recede; hover brings one forward. */
 .st-picker-row {
   display: grid;
-  grid-template-columns: repeat(8, 1fr);
+  /* `minmax(0, …)`: a title is one unbroken line, and a plain `1fr` column
+     would be as wide as the longest of them, leaving the posters four sizes. */
+  grid-template-columns: repeat(8, minmax(0, 1fr));
   gap: 12px;
 }
 
@@ -358,7 +360,7 @@
 
 @media (max-width: 1000px) {
   .st-picker-row {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
   .st-grid,
@@ -398,8 +400,10 @@
     font-size: 16px;
   }
 
+  /* As tall as a 16:9 set drawn across the width needs, not as tall as the
+     screen: the camera distance in stream-scenes.tsx is matched to it. */
   .st-tv-stage {
-    height: 50vh;
+    height: 72vw;
   }
 
   .st-card-stage {

@@ -2,8 +2,8 @@
  * The standalone examples the site links to.
  *
  * One list, several renderings: the header's `Examples` dropdown on a wide
- * screen, the nav sheet's rows on a narrow one, the sitemap, and the bar
- * across the top of every example with its "next example" link. They were
+ * screen, the nav sheet's rows on a narrow one, the home page's screenshots,
+ * the sitemap, and the "next example" link. They were
  * written out separately to begin with, which meant the second example added
  * would have appeared in the dropdown and quietly not on any phone.
  *
@@ -17,6 +17,8 @@ export interface SiteExample {
   slug: string
   href: string
   title: string
+  /** What the page is, and which mockups carry it. Under its screenshot on the home page. */
+  note: string
 }
 
 export interface SiteExampleGroup {
@@ -24,38 +26,39 @@ export interface SiteExampleGroup {
   examples: SiteExample[]
 }
 
-const example = (slug: string, title: string): SiteExample => ({
+const example = (slug: string, title: string, note: string): SiteExample => ({
   slug,
   href: `/examples/${slug}`,
   title,
+  note,
 })
 
 export const SITE_EXAMPLE_GROUPS: SiteExampleGroup[] = [
   {
     label: 'Apps and screens',
     examples: [
-      example('ledger', 'Ledger'),
-      example('stream', 'Stream'),
-      example('arcade', 'Arcade'),
-      example('ambient', 'Ambient'),
+      example('ledger', 'Ledger', 'A finance app on a laptop, a phone, a watch and two foldables'),
+      example('stream', 'Stream', 'A streaming service on a TV, a Fold, a Flip and an iPad'),
+      example('arcade', 'Arcade', 'An indie game on a TV, a phone, a game case and a record'),
+      example('ambient', 'Ambient', 'Generative art on a TV, a monitor, a tablet and a watch'),
     ],
   },
   {
     label: 'Print and packaging',
     examples: [
-      example('print-shop', 'Print Shop'),
-      example('packaging', 'Packaging'),
-      example('stationery', 'Stationery'),
-      example('atlas', 'Atlas'),
+      example('print-shop', 'Print Shop', 'A poster configurator: design, inks, size and frame'),
+      example('packaging', 'Packaging', 'A box configurator, built to the millimetres you set'),
+      example('stationery', 'Stationery', 'A wedding suite that sets the names you type'),
+      example('atlas', 'Atlas', 'A magazine issue, with its print, notecards and annual'),
     ],
   },
   {
     label: 'Brand and out of home',
     examples: [
-      example('campaign', 'Campaign'),
-      example('cafe', 'Café'),
-      example('fleet', 'Fleet'),
-      example('matchday', 'Match day'),
+      example('campaign', 'Campaign', 'A festival identity from a billboard to a crew pass'),
+      example('cafe', 'Café', 'A coffee shop: its front, menu board, carton and card'),
+      example('fleet', 'Fleet', 'One livery on a trailer, a van, a box and an app'),
+      example('matchday', 'Match day', 'A football club on a coach, a broadcast and a season card'),
     ],
   },
 ]
