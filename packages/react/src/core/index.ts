@@ -217,6 +217,7 @@ export {
   type Colorway,
   GALAXY_COLORWAYS,
   IPHONE_COLORWAYS,
+  PIXEL_COLORWAYS,
   IPHONE_DUO_COLORWAYS,
   FOLD_COLORWAYS,
   FLIP_COLORWAYS,
@@ -234,6 +235,7 @@ export {
 // Device specs (physical dimensions, cameras, displays - pure data).
 export * from './devices/galaxy/dimensions'
 export * from './devices/iphone/dimensions'
+export * from './devices/pixel/dimensions'
 export * from './devices/laptop/dimensions'
 export * from './devices/tablet/dimensions'
 export * from './devices/watch/dimensions'

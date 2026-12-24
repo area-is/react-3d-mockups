@@ -34,6 +34,7 @@ import type { MockupPropsMap } from './metrics'
 export type DeviceKind =
   | 'galaxy'
   | 'iphone'
+  | 'pixel'
   | 'laptop'
   | 'ipad'
   | 'galaxyTab'
@@ -86,15 +87,24 @@ export interface DeviceRelease {
 export const DEVICE_LINEUP: { readonly [K in DeviceKind]: Readonly<Record<DeviceVariant<K>, DeviceRelease>> } = {
   galaxy: {
     s26: { name: 'Galaxy S26', line: 'Galaxy S', announced: '2026-02' },
+    // A line of its own, like the Ultra: Samsung refreshes all three together,
+    // but a bigger S26 does not replace the smaller one.
+    s26plus: { name: 'Galaxy S26+', line: 'Galaxy S+', announced: '2026-02' },
     s26ultra: { name: 'Galaxy S26 Ultra', line: 'Galaxy S Ultra', announced: '2026-02' },
   },
   iphone: {
     '17': { name: 'iPhone 17', line: 'iPhone', announced: '2025-09' },
+    '17e': { name: 'iPhone 17e', line: 'iPhone e', announced: '2026-03' },
     air: { name: 'iPhone 17 Air', line: 'iPhone Air', announced: '2025-09' },
     pro: { name: 'iPhone 17 Pro', line: 'iPhone Pro', announced: '2025-09' },
     promax: { name: 'iPhone 17 Pro Max', line: 'iPhone Pro Max', announced: '2025-09' },
     '18pro': { name: 'iPhone 18 Pro', line: 'iPhone Pro', announced: '2026-09' },
     '18promax': { name: 'iPhone 18 Pro Max', line: 'iPhone Pro Max', announced: '2026-09' },
+  },
+  pixel: {
+    '11': { name: 'Pixel 11', line: 'Pixel', announced: '2026-08' },
+    '11pro': { name: 'Pixel 11 Pro', line: 'Pixel Pro', announced: '2026-08' },
+    '11proxl': { name: 'Pixel 11 Pro XL', line: 'Pixel Pro XL', announced: '2026-08' },
   },
   laptop: {
     air13: { name: 'MacBook Air 13″', line: 'MacBook Air 13″', announced: '2026-03' },
@@ -326,7 +336,7 @@ export function checkDeviceVariant<K extends DeviceKind>(kind: K, variant: Devic
  * of ANOTHER variant of the family. `findColorway` misses it in this
  * variant's catalog, the id is then read as a CSS color, three.js logs
  * "Unknown color" at best, and the device renders grey -
- * `<GalaxyMockup variant="s26ultra" color="icyblue">` (an S26-only finish).
+ * `<IPhoneMockup variant="18pro" color="mistblue">` (a 17-only finish).
  * In development this names the variants that do have it, once per id.
  */
 export function checkColorway(

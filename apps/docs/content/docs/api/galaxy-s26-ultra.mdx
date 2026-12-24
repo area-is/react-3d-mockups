@@ -9,10 +9,10 @@ exactly what is being passed. The explorer and every example below are pinned to
 <MockupExplorer component="GalaxyMockup" variant="s26ultra" />
 
 `<Galaxy>` renders a Galaxy device; `<GalaxyMockup>` is the all-in-one version.
-Both variants keep true relative sizes and per-model camera architecture - the
-6.3″ Galaxy S26 and the 6.9″ Galaxy S26 Ultra, with detail geometry (button
-pills, camera island, port cutouts, antenna seams) built from published
-specifications and product photography.
+All three variants keep true relative sizes and per-model camera architecture -
+the 6.3″ Galaxy S26, the 6.7″ Galaxy S26+ and the 6.9″ Galaxy S26 Ultra, with
+detail geometry (button pills, camera island, port cutouts, antenna seams)
+built from published specifications and product photography.
 
 ## `<Galaxy>` vs `<GalaxyMockup>`
 
@@ -45,7 +45,7 @@ Beyond the [shared screen props](/docs/screen-content) and, on the mockup, the
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `variant` | `'s26' \| 's26ultra'` | `'s26'` | Which Galaxy device: true relative sizes, per-model cameras (S26 triple-lens pill island, Ultra large proud rings + tele column and S Pen silo), and logical resolutions. |
+| `variant` | `'s26' \| 's26plus' \| 's26ultra'` | `'s26'` | Which Galaxy device: true relative sizes, per-model cameras (S26 and S26+ triple-lens pill island, Ultra large proud rings + tele column and S Pen silo), and logical resolutions. |
 | `orientation` | `'portrait' \| 'landscape'` | `'portrait'` | Landscape lays the device on its side and swaps the virtual display (for example 780×360 on the S26) with upright content. |
 | `statusBar` | `boolean \| StatusBarOption` | `false` | Draw the system status bar across the top of the screen. `true` gives the platform's defaults - One UI's, with the clock flush left and the meters at the right inset, clearing the punch hole; an object sets the clock, the meters and the ink (`{{ time: '14:05', battery: 0.42, batteryPercent: true, color: '#1c1c1e' }}`). It is placed from this device's own camera cutout and logical grid, so it lines up with the hardware on every variant. See [Status bar](/docs/screen-content#status-bar). |
 | `color` | `string` | `'#101216'` | Back panel. Takes a colorway id from `GALAXY_COLORWAYS[variant]` (see [Colorways](#colorways)), which brings that model's matching metal frame with it, or any CSS color - the frame is then derived from it. |
@@ -68,8 +68,7 @@ of the same name - pass hex if you mean the CSS one.
 
 | Model | Colorway ids (body color) |
 | --- | --- |
-| Galaxy S26 (`s26`) | `navy` (`#2a3245`), `cobaltviolet` (`#6f6791`), `icyblue` (`#b8cfe0`), `mint` (`#bcd8c6`), `silvershadow` (`#d3d6dd`) |
-| Galaxy S26 Ultra (`s26ultra`) | `titaniumsilverblue` (`#a9bdce`), `titaniumblack` (`#15171d`), `titaniumgray` (`#7c8188`), `titaniumwhitesilver` (`#dcdee1`) |
+| Galaxy S26, Galaxy S26+, Galaxy S26 Ultra (`s26`, `s26plus`, `s26ultra`) | `black` (`#2e3136`), `white` (`#f4f5f7`), `skyblue` (`#cbdbe7`), `cobaltviolet` (`#4f4f6a`), `silvershadow` (`#adaeb1`), `pinkgold` (`#ebdace`) |
 
 ## This model
 
@@ -82,7 +81,7 @@ rings on the pill island with the tele column beside it, the S Pen silo, and a
 <MockupExplorer
   component="GalaxyMockup"
   variant="s26ultra"
-  props={{ color: 'titaniumsilverblue', rotation: [0, -0.3, 0] }}
+  props={{ color: 'skyblue', rotation: [0, -0.3, 0] }}
 />
 
 ## Mockup-able areas

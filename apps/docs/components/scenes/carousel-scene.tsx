@@ -22,6 +22,7 @@ import {
   Fold,
   Flip,
   Laptop,
+  Pixel,
   IPad,
   GalaxyTab,
   AppleWatch,
@@ -42,6 +43,7 @@ import {
   FOLD_COLORWAYS,
   FLIP_COLORWAYS,
   LAPTOP_COLORWAYS,
+  PIXEL_COLORWAYS,
   IPAD_COLORWAYS,
   GALAXY_TAB_COLORWAYS,
   APPLE_WATCH_COLORWAYS,
@@ -77,6 +79,7 @@ import {
   SampleHalftoneGraphics,
   SampleRhythmGraphics,
   SampleRotationGraphics,
+  SampleTurnsGraphics,
 } from '../screens/swiss-art'
 import { JacketBack, JacketCover, JacketSpine } from '../screens/book-jacket'
 import { SleeveBack, SleeveCover, SleeveLabelA, SleeveLabelB } from '../screens/record-sleeve'
@@ -396,6 +399,19 @@ const DEVICES: Entry[] = [
       <IPhone variant="pro" color={color} surfaceBackground={surface} surfaceStyle={surfaceStyle} resolution={resolution} statusBar={statusBar}>
         {screen}
       </IPhone>
+    ),
+  },
+  {
+    id: 'pixel-11-pro',
+    // Dark ink: the Quarter turn poster is on cream.
+    statusBarInk: '#1f2a5a',
+    res: pxRes('pixel', { variant: '11pro' }),
+    colorways: PIXEL_COLORWAYS['11pro'],
+    content: () => <SampleTurnsGraphics />,
+    render: ({ color, screen, surface, surfaceStyle, statusBar, resolution }) => (
+      <Pixel variant="11pro" color={color} surfaceBackground={surface} surfaceStyle={surfaceStyle} resolution={resolution} statusBar={statusBar}>
+        {screen}
+      </Pixel>
     ),
   },
   {
@@ -854,6 +870,7 @@ const ORDER = [
   'galaxy-z-fold7',
   'galaxy-z-flip7',
   'billboard',
+  'pixel-11-pro',
   'macbook-air-13',
   'ipad-pro-13',
   'galaxy-tab-s11',

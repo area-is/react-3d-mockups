@@ -44,8 +44,8 @@ export interface StatusBarProps extends StatusBarContent {
 }
 
 /**
- * The face each platform sets its bar in. Apple ships San Francisco and
- * Samsung ships One UI Sans; neither is ours to bundle, so each stack asks for
+ * The face each platform sets its bar in. Apple ships San Francisco, Samsung
+ * One UI Sans and Google its own Sans; none of them is ours to bundle, so each stack asks for
  * the platform's own face first - on a Mac and on a Galaxy the first name
  * resolves and the bar is set in the real thing - and then for the closest
  * faces a host is likely to have: Inter (SF's nearest open cousin, and often
@@ -61,6 +61,8 @@ export interface StatusBarProps extends StatusBarContent {
  */
 const FONT_STACKS: Record<StatusBarPlatform, string> = {
   ios: '-apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", Inter, "Inter Variable", "Segoe UI", Roboto, "Helvetica Neue", Helvetica, Arial, sans-serif',
+  android:
+    '"Google Sans Flex", "Google Sans", Roboto, "Roboto Flex", Inter, "Inter Variable", "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif',
   oneui:
     '"One UI Sans", "SamsungOne", "Samsung Sans", Roboto, "Roboto Flex", Inter, "Inter Variable", "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif',
 }
@@ -515,7 +517,8 @@ function OneUiBattery({
  * side of the Dynamic Island, and the gap between them is hardware.
  *
  * The trailing cluster runs in each system's own order. iOS reads signal,
- * Wi-Fi, battery; One UI reads Wi-Fi, signal, battery. And the percentage,
+ * Wi-Fi, battery; One UI reads Wi-Fi, signal, battery, and so does Android,
+ * whose glyphs are close enough to share One UI's drawings. And the percentage,
  * when shown, goes where each puts it: inside the iPhone's capsule, written
  * out as `100%` before the iPad's, and inside One UI's pill.
  */

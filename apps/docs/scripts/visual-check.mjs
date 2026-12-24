@@ -98,6 +98,17 @@ const CASES = [
   // --- devices: one screen each, but they exercise orientation + poses ---
   ['galaxy', 'device=phone&pvariant=s26&ry=24'],
   ['galaxy-landscape', 'device=phone&pvariant=s26&orientation=landscape&ry=24'],
+  // the 17e: a notch hanging from the panel's edge instead of an island in it,
+  // and one lens standing on the bare back glass
+  ['iphone-17e', 'device=iphone&pvariant=17e&statusBar=1&ry=24'],
+  ['iphone-17e-landscape', 'device=iphone&pvariant=17e&orientation=landscape&ry=24'],
+  ['iphone-17e-back', 'device=iphone&pvariant=17e&color=softpink&ry=205'],
+  // the Pixels: the camera bar's cover glass over its well, low on the 11 and
+  // 4 mm proud on the Pros, which is where a cover, a floor and four lenses a
+  // fraction of a unit apart would z-fight
+  ['pixel', 'device=pixel&pvariant=11&statusBar=1&ry=24'],
+  ['pixel-back', 'device=pixel&pvariant=11&color=hibiscus&ry=205'],
+  ['pixel-11proxl-back', 'device=pixel&pvariant=11proxl&color=olive&ry=160&rx=12'],
   ['iphone-promax', 'device=iphone&pvariant=promax&ry=24'],
   // the 18 Pro Max: the 17 Pro Max's chassis under the narrower island
   ['iphone-18promax', 'device=iphone&pvariant=18promax&ry=24'],

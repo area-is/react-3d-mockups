@@ -87,8 +87,8 @@ describe('iPhone 18 Pro and Pro Max', () => {
     const b = IPHONE_VARIANTS[prev].rearCamera
     const mm = (units: number) => units * IPHONE_MM_PER_UNIT
     // Plateau 2.78 mm off the back (2.55); collars Ø16.58 x 2.11 mm (Ø16.20 x 1.88).
-    expect(mm(a.frame.raise!)).toBeCloseTo(2.78, 1)
-    expect(mm(b.frame.raise!)).toBeCloseTo(2.55, 1)
+    expect(mm(a.frame!.raise!)).toBeCloseTo(2.78, 1)
+    expect(mm(b.frame!.raise!)).toBeCloseTo(2.55, 1)
     for (const lens of a.lenses) {
       expect(mm(2 * lens.r)).toBeCloseTo(16.58, 1)
       expect(mm(lens.h!)).toBeCloseTo(2.11, 1)
@@ -102,7 +102,7 @@ describe('iPhone 18 Pro and Pro Max', () => {
       expect(lens.y).toBe(b.lenses[i]!.y)
       expect(mm(b.lenses[i]!.x - lens.x)).toBeCloseTo(i === 2 ? 0.13 : 0, 2)
     })
-    expect(a.frame).toEqual({ ...b.frame, raise: a.frame.raise })
+    expect(a.frame).toEqual({ ...b.frame, raise: a.frame!.raise })
     // Flash and LiDAR Ø6.90, the mic Ø1.15, in the same places.
     expect(mm(2 * a.flash.r)).toBeCloseTo(6.9, 1)
     for (const dot of a.dots!) expect(mm(2 * dot.r)).toBeCloseTo(dot.kind === 'sensor' ? 6.9 : 1.15, 1)

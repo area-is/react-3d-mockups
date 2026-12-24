@@ -20,6 +20,8 @@ import {
   MilkCartonMockup,
   Galaxy,
   type GalaxyVariant,
+  Pixel,
+  type PixelVariant,
   PosterFrameMockup,
   ProductBoxMockup,
   RollupBannerMockup,
@@ -192,9 +194,9 @@ function regionProbe(Mockup: object, measuredAt: Record<string, unknown> = {}): 
  *
  * Params:
  *   device      tablet | monitor | homeview | flip | fold | iphoneduo | watch | laptop
- *               | phone | iphone | bus | van | shelter | tv | idcard
+ *               | phone | iphone | pixel | bus | van | shelter | tv | idcard
  *               | store | magazine | creditcard (default tablet)
- *   pvariant    device variant id                  (phone, iphone)
+ *   pvariant    device variant id                  (phone, iphone, pixel)
  *   fvariant    device variant id                  (fold, iphoneduo)
  *   flvariant   device variant id                  (flip)
  *   hvariant    tabletop | wall                    (homeview)
@@ -583,13 +585,13 @@ function HarnessScene() {
     )
   }
 
-  if (device === 'phone' || device === 'iphone') {
+  if (device === 'phone' || device === 'iphone' || device === 'pixel') {
     const dist = Number(params.get('dist') ?? 7.4)
-    const Device = device === 'phone' ? Galaxy : IPhone
+    const Device = device === 'phone' ? Galaxy : device === 'pixel' ? Pixel : IPhone
     return (
       <MockupCanvas controls={controls} camera={{ position: [0, cy, dist], fov: 40 }} shadows={shadows}>
         <Device
-          variant={(params.get('pvariant') ?? undefined) as GalaxyVariant & IPhoneVariant}
+          variant={(params.get('pvariant') ?? undefined) as GalaxyVariant & IPhoneVariant & PixelVariant}
           color={color}
           orientation={orientation}
           statusBar={statusBar}

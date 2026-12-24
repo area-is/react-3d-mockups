@@ -251,7 +251,7 @@ export function PhonesClip() {
         <IPhone variant="pro" color="cosmicorange" statusBar={LIGHT_BAR} {...poses[0]!} scale={trueSize('iphone')}>
           <SampleGraphicsStack pattern={halftone} seed="clip-raster" tone="ember" grid="6x9" index="02" kicker="Raster" title={'Half\ntone'} meta="Plate 02 · 175 lpi" />
         </IPhone>
-        <Galaxy variant="s26ultra" color="titaniumsilverblue" statusBar={DARK_BAR} {...poses[1]!} scale={trueSize('galaxy')}>
+        <Galaxy variant="s26ultra" color="skyblue" statusBar={DARK_BAR} {...poses[1]!} scale={trueSize('galaxy')}>
           <SampleGraphicsStack pattern={bauhaus} seed="clip-bauhaus" tone="cobalt" grid="6x9" index="03" kicker="Bauhaus" title={'Prime\nshapes'} meta="Dessau · 1925" />
         </Galaxy>
         <Flip variant="flip7" openAngle={180} color="mint" statusBar={LIGHT_BAR} {...poses[2]!} scale={trueSize('flip')}>

@@ -30,6 +30,7 @@ import {
   IPhoneMockup,
   IPhoneDuoMockup,
   HomeViewMockup,
+  PixelMockup,
   type HomeViewProps,
   GalaxyMockup,
   type GalaxyProps,
@@ -169,6 +170,12 @@ const _slotsUsage = (
     <HomeViewMockup variant="wall">
       <div />
     </HomeViewMockup>
+
+    <PixelMockup variant="11pro" color="canyon" orientation="landscape" statusBar>
+      <PixelMockup.Screen surfaceBackground="#000">
+        <div />
+      </PixelMockup.Screen>
+    </PixelMockup>
 
     <CustomBoxMockup size={{ width: 250, height: 90, depth: 160 }}>
       <div />

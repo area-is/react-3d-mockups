@@ -31,11 +31,12 @@
  * Which system's status bar to draw.
  *
  * `ios` covers iPhone and iPad; `oneui` covers Samsung's Galaxy phones,
- * foldables and tablets. They differ in more than styling - the clock is
- * centred in the left "ear" on iOS and flush-left on One UI - so this picks a
- * layout, not a skin.
+ * foldables and tablets; `android` is the bar as Google ships it, on the
+ * Pixels. They differ in more than styling - the clock is centred in the left
+ * "ear" on iOS and flush-left on the other two - so this picks a layout, not a
+ * skin.
  */
-export type StatusBarPlatform = 'ios' | 'oneui'
+export type StatusBarPlatform = 'ios' | 'oneui' | 'android'
 
 /** Phone-sized or tablet-sized: the platforms set their bars differently. */
 export type StatusBarFormFactor = 'phone' | 'tablet'
@@ -120,9 +121,26 @@ const ONEUI_TABLET: StatusBarMetrics = {
   letterSpacing: 0,
 }
 
+/**
+ * Android as Google ships it: One UI's arrangement with a lighter, medium-weight
+ * clock, and both ends set further in to follow the Pixels' rounder corners.
+ */
+const ANDROID_PHONE: StatusBarMetrics = {
+  fontSize: 14,
+  iconHeight: 11.5,
+  gap: 4,
+  inset: 24,
+  height: 30,
+  fontWeight: 500,
+  letterSpacing: 0,
+}
+
+const ANDROID_TABLET: StatusBarMetrics = { ...ANDROID_PHONE, iconHeight: 12, height: 32 }
+
 const METRICS: Record<StatusBarPlatform, Record<StatusBarFormFactor, StatusBarMetrics>> = {
   ios: { phone: IOS_PHONE, tablet: IOS_TABLET },
   oneui: { phone: ONEUI_PHONE, tablet: ONEUI_TABLET },
+  android: { phone: ANDROID_PHONE, tablet: ANDROID_TABLET },
 }
 
 /** The measurements for one platform and form factor. */
@@ -173,7 +191,8 @@ export interface StatusBarLayout extends StatusBarMetrics {
   trailingX: number
   /**
    * Whether the two clusters are split around a cutout. iOS centres each in
-   * its "ear"; One UI keeps them at the insets and simply clears the hole.
+   * its "ear"; One UI and Android keep them at the insets and simply clear the
+   * hole.
    */
   split: boolean
 }
@@ -280,11 +299,11 @@ export interface StatusBarContent {
    * Show the charge as a number. Each system prints it its own way: iPhone
    * sets it inside the capsule (iOS 16 and later), iPad writes `100%` beside
    * the icon, and One UI 8.5 fills its battery pill with it. Off by default on
-   * iOS, on by default on One UI, which always shows it - turning it off there
-   * draws the older outline-capsule icon instead.
+   * iOS and on Android, on by default on One UI, which always shows it -
+   * without it One UI and Android both draw an outline capsule.
    */
   batteryPercent?: boolean
-  /** Carrier name, One UI only. */
+  /** Carrier name, One UI and Android only. */
   carrier?: string
 }
 

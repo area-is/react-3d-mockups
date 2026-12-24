@@ -42,6 +42,7 @@ const TOLERANCE = 0.1
 /** `[component, label]` in the docs table's order; the label is the table's first column. */
 const ENTRIES = [
   ['GalaxyMockup', 'Galaxy family'],
+  ['PixelMockup', 'Pixel family'],
   ['IPhoneMockup', 'iPhone family'],
   ['IPhoneDuoMockup', 'iPhone Duo'],
   ['FoldMockup', 'Galaxy Z Fold family'],

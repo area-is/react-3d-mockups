@@ -11,6 +11,7 @@ import {
   type GalaxyVariant,
   roundedRectShape,
 } from '../../core'
+import { RETIRED_GALAXY_COLORWAYS } from '../../core/colorways'
 import { checkColorway, checkDeviceVariant } from '../../core/lifecycle'
 import { DeviceScreen } from '../../screen/device-screen'
 import {
@@ -44,9 +45,9 @@ export interface GalaxyProps extends Omit<GroupProps, 'children' | 'color'>, Sur
   children?: React.ReactNode
   /**
    * Which Galaxy device to render. All variants use their true relative sizes:
-   * `s26` (6.3", three lenses in a vertical pill island) and `s26ultra`
-   * (6.9", boxier corners, large proud rings on the pill + tele column and
-   * S Pen silo).
+   * `s26` (6.3", three lenses in a vertical pill island), `s26plus` (6.7", the
+   * same camera on a bigger body) and `s26ultra` (6.9", large proud rings on
+   * the pill + tele column and S Pen silo).
    */
   variant?: GalaxyVariant
   /**
@@ -65,7 +66,7 @@ export interface GalaxyProps extends Omit<GroupProps, 'children' | 'color'>, Sur
    * Back panel color, and the whole finish: the metal frame, buttons and
    * (on the Ultra) the camera rings follow from it - the S26's rings are dark
    * chrome on every finish, as on the hardware. A retail colorway id from
-   * `GALAXY_COLORWAYS` (`'icyblue'`, `'mint'`…) gets that model's measured
+   * `GALAXY_COLORWAYS` (`'skyblue'`, `'pinkgold'`…) gets that model's measured
    * rail; any other CSS color gets one derived from it (see `railColor`). A
    * colorway id wins over a CSS color of the same name - pass hex if you
    * meant the CSS one.
@@ -107,7 +108,9 @@ function GalaxyImpl({
   // `color` doubles as the colorway selector: a catalog id resolves to
   // that retail finish, anything else is passed through as a raw CSS
   // color. Ids win over same-named CSS colors - pass hex for those.
-  const retail = findColorway(GALAXY_COLORWAYS[variant], colorProp)
+  const retail =
+    findColorway(GALAXY_COLORWAYS[variant], colorProp) ??
+    findColorway(RETIRED_GALAXY_COLORWAYS[variant], colorProp)
   const color = retail?.color ?? colorProp ?? '#101216'
   const frameColor = retail?.frameColor ?? railColor(color)
   const { body, glass, display, punchHole: hole, rearCamera, buttons, buttonProfile } = spec
@@ -249,7 +252,7 @@ function GalaxyImpl({
     [color]
   )
   // The S26's rings are dark chrome whatever the colourway (see the spec);
-  // the Ultra's titanium rings follow the rail.
+  // the Ultra's rings follow the rail.
   const ringColor = rearCamera.ringFinish === 'gunmetal' ? '#3a3d43' : frameColor
 
   /*
