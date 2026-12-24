@@ -74,14 +74,15 @@ to populate. If that changes, the non-production command has to become an explic
 
 Each docs page's `lastmod` is its last commit, read from git while the MDX compiles
 (`source.config.ts`). Workers Builds clones one commit deep, which leaves nothing to
-read, so there the build fetches the rest of the history first (no file contents, a few
-seconds). To check a deploy, or a pull request's preview URL:
+read, so there `npm run build` first fetches the rest of the history
+(`scripts/fetch-git-history.mjs`; no file contents, a few seconds). To check a deploy, or a pull request's preview URL:
 
 ```bash
 curl -s https://area.is/react-3d-mockups/sitemap.xml | grep -c lastmod
 ```
 
-Zero means the fetch failed; the build log says so.
+Every docs page should have one; the home page and the example pages do not. Zero means
+the fetch failed, and the build log says so.
 
 ### Worker size
 
