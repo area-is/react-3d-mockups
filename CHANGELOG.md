@@ -9,6 +9,36 @@ breaking change can ship in a minor release, and is always listed under
 
 ### Added
 
+- **The Google Pixel 11 line (`PixelMockup`, `<Pixel>`).** The library's first
+  phones that are neither Apple's nor Samsung's, as a new kind with three
+  variants: `11` (the default), `11pro` and `11proxl`, each a line of its own.
+  - Bodies are Google's published 152.8 × 72.0 × 8.6 mm, 152.7 × 71.9 × 8.4 mm
+    and 162.7 × 76.5 × 8.5 mm, around the panels at their published pixels and
+    density. The rest is measured off the Google Store's front, back and side
+    renders.
+  - The camera bar is one glass-covered plateau with three lenses, the
+    HiLight and a microphone: 1.9 mm off the back on the 11, whose telephoto
+    sits behind a rectangular window, and 4.0 mm on the Pros.
+  - `PIXEL_COLORWAYS[variant]` holds the finishes: Obsidian, Frost, Pistachio
+    and Hibiscus on the 11, and Canyon, Fog, Obsidian and Olive on the Pros.
+  - `statusBar` draws Android's own bar. That is a third status bar platform,
+    `'android'`, beside `'ios'` and `'oneui'`: an outline battery, and no
+    percentage unless you ask for one.
+
+  Its dimensions are exported from `react-3d-mockups/core` as
+  `PIXEL_VARIANTS`, with `PIXEL_DEFAULT_VARIANT`, `PIXEL_METRICS` and
+  `PIXEL_FRAMING`.
+- **Galaxy S26+ (`<GalaxyMockup variant="s26plus">`).** The size between the
+  two the catalog had: the published 158.4 × 75.8 × 7.3 mm body around a 6.7″
+  3120 × 1440 panel, 384 × 832 logical. It is the S26 with a bigger panel
+  rather than a scaled-up S26. In Samsung's to-scale pair the cameras, keys
+  and wordmark are the same size on both, so here they are too.
+- **iPhone 17e (`<IPhoneMockup variant="17e">`).** Apple's March 2026 entry
+  model, drawn from Apple's own dimensional drawing: 146.7 × 71.5 × 7.8 mm, a
+  6.1″ 390 × 844 display, one 48MP lens standing on the back glass with no
+  plateau round it, and no Camera Control. It has a notch rather than a
+  Dynamic Island, the first here to, and the status bar sits in the taller
+  strip iOS keeps clear for one. Black, White and Soft Pink.
 - **HomeView (`HomeViewMockup`, `<HomeView>`).** Apple's smart-home display,
   on sale since 13 November 2026, as a new kind with both retail forms:
   - **`variant="tabletop"`** (the default): the display on its stainless-steel
@@ -92,6 +122,11 @@ breaking change can ship in a minor release, and is always listed under
 
 ### Changed (breaking)
 
+- **`IPhoneSpec.rearCamera.frame` is optional.** The 17e's camera has no
+  pedestal, so its spec has no `frame`, and `rearCamera.style` gains
+  `'lens'` to say so. Code that reads `IPHONE_VARIANTS[v].rearCamera.frame`
+  for any variant now has to allow for `undefined`; the rendered components
+  are unaffected. `island` gains an optional `notch` for the same phone.
 - **`FoldSpec` measures a book-fold once, unfolded.** A folded Fold or Duo is
   now the unfolded body with its cover half swung shut (see the hinge fix
   below), so everything that rides a half is given once, in the unfolded
@@ -169,6 +204,18 @@ breaking change can ship in a minor release, and is always listed under
 
 ### Fixed
 
+- **The Galaxy S26 line's finishes.** Both phones were offered in the S25
+  line's colours, which no S26 was ever sold in. All three now come in the six
+  Samsung sells: Black, White, Sky Blue, Cobalt Violet, Silver Shadow and Pink
+  Gold, sampled from its renders. An id that is gone from
+  `GALAXY_COLORWAYS` (`navy`, `icyblue`, `mint` and the Ultra's four
+  `titanium…` ones) still works and still gives the colour it gave; the S26's
+  `cobaltviolet` and `silvershadow` are real finishes, and are now Samsung's
+  shades of them. A phone with no `color` is unchanged. The Ultra's frame is
+  also described as what it is, aluminum rather than titanium.
+- **The Dynamic Island's camera was at the wrong end in landscape.** The
+  island turned with the panel but the lens inside it did not, so on its side
+  an iPhone showed the camera where the other end of the pill should be.
 - **The PROLED MacBook Pros' panel and lid corners.** The panel carried the
   mini-LED Pro's corners, 3.8 mm at the top and square at the bottom. Apple's
   product bezel drawing for the PROLED Pros has 6.0 mm on all four, and on

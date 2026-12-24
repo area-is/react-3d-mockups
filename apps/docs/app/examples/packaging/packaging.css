@@ -596,6 +596,7 @@
 
   .pk-styles {
     grid-template-columns: 1fr;
+    gap: 8px;
   }
 
   .pk-row {
@@ -604,6 +605,7 @@
 
   .pk-seg-tall {
     flex-direction: column;
+    gap: 8px;
   }
 
   .pk-estimate {

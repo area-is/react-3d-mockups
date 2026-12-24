@@ -1,5 +1,6 @@
 import { fraunces, inter, jetbrainsMono } from '@/lib/fonts'
 import '../../globals.css'
+import '../_shared/example.css'
 import './campaign.css'
 
 // Root layout for the standalone /examples/campaign route. Like the other

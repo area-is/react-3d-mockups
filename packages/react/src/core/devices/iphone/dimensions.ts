@@ -1,5 +1,6 @@
 /**
- * iPhone device dimensions - the full iPhone 17 family and the iPhone 18 Pros.
+ * iPhone device dimensions - the full iPhone 17 family, the 17e included, and
+ * the iPhone 18 Pros.
  *
  * All variants share one world scale (~37.15 mm per unit, set so the base
  * iPhone 17's display is exactly 1.8 units wide), so the variants keep their
@@ -19,9 +20,11 @@
  * future 2D (CSS/SVG) renderer can consume the same numbers.
  */
 
-/** World units per millimeter for the iPhone family. */
 import type { Orientation } from '../../orientation'
 import type { MockupFraming, MockupMetrics } from '../../regions'
+
+/** Millimetres per world unit - the shared iPhone-family scale. */
+export const IPHONE_MM_PER_UNIT = 37.15
 
 /** A side key. `flush: true` renders it seated in the rail (Camera Control). */
 export interface IPhoneButton {
@@ -31,6 +34,20 @@ export interface IPhoneButton {
   flush?: boolean
 }
 
+/** What a notch has that an island has not. */
+export interface IPhoneNotch {
+  /** Radius of its two bottom corners. */
+  radius: number
+  /** Radius of the concave shoulders where it meets the display's top edge. */
+  shoulder: number
+  /**
+   * The strip iOS keeps clear along the top. An island is centred in it; a
+   * notch only fills the upper part, so the strip has to be given: 47 pt on
+   * every 390 pt wide iPhone with one.
+   */
+  safeArea: number
+}
+
 export interface IPhoneSpec {
   /** Flat frame + chassis. `radius` is the corner radius, `bevel` the edge rounding. */
   body: { width: number; height: number; depth: number; radius: number; bevel: number }
@@ -38,8 +55,13 @@ export interface IPhoneSpec {
   glass: { width: number; height: number; radius: number }
   /** Active display area. Content you pass as children is mapped onto this rect. */
   display: { width: number; height: number; radius: number }
-  /** Dynamic Island pill: size + distance from the top display edge to its center. */
-  island: { width: number; height: number; offsetY: number }
+  /**
+   * The front camera's cutout: size + distance from the top display edge to its
+   * center. A Dynamic Island pill, unless `notch` makes it the older housing
+   * that hangs from the display's top edge (the 17e): then `width` x `height`
+   * is the notch, so `offsetY` is half its height.
+   */
+  island: { width: number; height: number; offsetY: number; notch?: IPhoneNotch }
   /** Default CSS px width of the portrait virtual display (the device's logical point grid). */
   resolution: number
   /** Side keys (Action, volume, side button, Camera Control), spec-accurate. */
@@ -51,15 +73,17 @@ export interface IPhoneSpec {
     /**
      * `pill`: vertical pill hugging the lenses (iPhone 17).
      * `bar`: full-width plateau across the top of the back (17 Air, 17 Pro/Pro Max).
+     * `lens`: no pedestal, the one lens stands straight on the back glass (17e).
      */
-    style: 'pill' | 'bar'
+    style: 'pill' | 'bar' | 'lens'
     /**
-     * The raised pedestal. `radius` is its corner radius, `raise` its height
-     * off the back, `wall` how far its top face sits inside the footprint -
-     * the width of the sloped wall around it (Apple's drawings put the 17's
-     * pill face 2.6 mm inside its base, the Air's 4.7 mm).
+     * The raised pedestal, absent where the `style` is `lens`. `radius` is its
+     * corner radius, `raise` its height off the back, `wall` how far its top
+     * face sits inside the footprint - the width of the sloped wall around it
+     * (Apple's drawings put the 17's pill face 2.6 mm inside its base, the
+     * Air's 4.7 mm).
      */
-    frame: {
+    frame?: {
       x: number
       y: number
       width: number
@@ -187,6 +211,70 @@ const IPHONE_17: IPhoneSpec = {
   // top edge - a hair above the body's center line.
   logo: { y: 0.044, width: 0.4239, height: 0.5206 },
 }
+
+/** Millimetres to world units, for the specs written in Apple's drawing's own numbers. */
+const mm = (value: number) => value / IPHONE_MM_PER_UNIT
+
+/**
+ * iPhone 17e - 146.7 x 71.5 x 7.8 mm, 6.1" 2532x1170 display with a notch in
+ * place of the Dynamic Island, and one 48MP camera standing on the back glass
+ * with no plateau round it. No Camera Control. Logical resolution 390x844 pt.
+ *
+ * Every figure is a dimension on Apple's drawing of the phone or scaled off it,
+ * in its own millimetres: `top` and `left` measure from the product's top edge
+ * and the rear view's left one, as the drawing does. The drawing's SIM tray is
+ * left out, as on the rest of the family: the US phones have none.
+ */
+const IPHONE_17E: IPhoneSpec = (() => {
+  const size = { width: 71.52, height: 146.71 }
+  const top = (fromTop: number) => mm(size.height / 2 - fromTop)
+  const left = (fromLeftOfBack: number) => mm(size.width / 2 - fromLeftOfBack)
+  const camera = top(13.32)
+  return {
+    // The drawing's corner profile passes 11.3 mm of circular radius at 45°,
+    // which `roundedRectShape`'s quadratic corner reaches at 13.2.
+    body: { width: mm(size.width), height: mm(size.height), depth: mm(7.8), radius: mm(13.2), bevel: 0.02 },
+    glass: { width: mm(69.42), height: mm(144.61), radius: mm(12.1) },
+    display: { width: mm(64.58), height: mm(139.77), radius: mm(7.84) },
+    island: {
+      width: mm(26.79),
+      height: mm(5.58),
+      offsetY: mm(5.58 / 2),
+      // 47 of the display's 390 pt, in the display's own 64.58 mm.
+      notch: { radius: mm(3.72), shoulder: mm(0.82), safeArea: mm((47 / 390) * 64.58) },
+    },
+    resolution: 390,
+    buttons: [
+      { edge: 'left', y: top(31.28), length: mm(7.54) },
+      { edge: 'left', y: top(45.43), length: mm(11.84) },
+      { edge: 'left', y: top(59.63), length: mm(11.84) },
+      { edge: 'right', y: top(52.53), length: mm(18.34) },
+    ],
+    buttonProfile: { protrusion: mm(0.45), thickness: mm(3.31) },
+    // The Ø14.97 ring steps up to a Ø13.4 inner collar 1.68 mm off the glass,
+    // and the metal ends at Ø12. The mic and the flash share its center line.
+    rearCamera: {
+      style: 'lens',
+      ringFinish: 'matte',
+      ringCollar: 0.8,
+      ringStep: { at: 0.895, rise: 0.27 },
+      lenses: [{ x: left(13.32), y: camera, r: mm(14.97 / 2), h: mm(1.68), pupil: 0.3, glint: '#4b4a80' }],
+      flash: { x: left(29.68), y: camera, r: mm(3.75 / 2) },
+      dots: [{ x: left(24.3), y: camera, r: mm(1.3 / 2), kind: 'mic' }],
+    },
+    bottomEdge: {
+      usb: { x: 0, width: mm(9.58), height: mm(3.14) },
+      screws: [{ x: mm(6.93), r: mm(1.5 / 2) }, { x: mm(-6.93), r: mm(1.5 / 2) }],
+      // Three holes on one side of the port and five on the other.
+      speakers: [-16.21, -13.95, -11.69, 11.69, 13.95, 16.2, 18.46, 20.71].map((x) => ({
+        x: mm(x),
+        r: mm(1.53 / 2),
+      })),
+    },
+    antennaLines: [1.554, -1.554],
+    logo: { y: 0.056, width: mm(15.9), height: mm(19.4) },
+  }
+})()
 
 /**
  * iPhone 17 Air - 156.2 x 74.7 x 5.64 mm (ultra-thin), 6.5" 2736x1260 display.
@@ -437,7 +525,7 @@ function iphone18ProCamera(camera: IPhoneSpec['rearCamera']): IPhoneSpec['rearCa
   const [ultraWide, main, tele] = camera.lenses
   return {
     ...camera,
-    frame: { ...camera.frame, raise: 0.0748 },
+    frame: { ...camera.frame!, raise: 0.0748 },
     lenses: [
       { ...ultraWide!, ...collar },
       { ...main!, ...collar, iris: 6 },
@@ -479,8 +567,12 @@ const IPHONE_18_PRO_MAX: IPhoneSpec = {
   rearCamera: iphone18ProCamera(IPHONE_17_PRO_MAX.rearCamera),
 }
 
-export const IPHONE_VARIANTS: Record<'17' | 'air' | 'pro' | 'promax' | '18pro' | '18promax', IPhoneSpec> = {
+export const IPHONE_VARIANTS: Record<
+  '17' | '17e' | 'air' | 'pro' | 'promax' | '18pro' | '18promax',
+  IPhoneSpec
+> = {
   '17': IPHONE_17,
+  '17e': IPHONE_17E,
   air: IPHONE_17_AIR,
   pro: IPHONE_17_PRO,
   promax: IPHONE_17_PRO_MAX,
@@ -492,9 +584,6 @@ export type IPhoneVariant = keyof typeof IPHONE_VARIANTS
 
 /** The variant every binding defaults to. */
 export const IPHONE_DEFAULT_VARIANT: IPhoneVariant = '17'
-
-/** Millimetres per world unit - the shared iPhone-family scale. */
-export const IPHONE_MM_PER_UNIT = 37.15
 
 /** Live geometry of the display, in the current orientation. */
 export const IPHONE_METRICS = {

@@ -32,6 +32,7 @@ interface CatalogEntry {
 const KIND_OF: Record<string, DeviceKind> = {
   GalaxyMockup: 'galaxy',
   IPhoneMockup: 'iphone',
+  PixelMockup: 'pixel',
   LaptopMockup: 'laptop',
   IPadMockup: 'ipad',
   GalaxyTabMockup: 'galaxyTab',

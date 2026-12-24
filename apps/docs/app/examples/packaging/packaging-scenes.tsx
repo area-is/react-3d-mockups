@@ -19,7 +19,7 @@ export function BoxScene({ spec }: { spec: Spec }) {
   // column beside the sliders, so the camera stands further back - and
   // further still on a phone, where the column is taller again.
   const narrow = useNarrow()
-  const camera = { position: [0, 0.9, narrow ? 11 : 9.6] as [number, number, number], fov: 40 }
+  const camera = { position: [0, 0.9, narrow ? 12.6 : 9.6] as [number, number, number], fov: 40 }
   if (spec.style === 'mailer') {
     return (
       <MailerBoxMockup float size={spec.size} color={stock} surfaceBackground={stock} tapeColor="rgba(120, 90, 50, 0.55)" rotation={[0, 0.42, 0]} camera={camera}>
@@ -56,8 +56,11 @@ export function BoxScene({ spec }: { spec: Spec }) {
 /** A 600 x 400 mm counter display board in the same stock and artwork. */
 export function PanelScene({ spec }: { spec: Spec }) {
   const stock = find(STOCKS, spec.stock).color
+  // Wider than it is tall, on a stage that is taller than it is wide on a
+  // phone: from the stock distance its corner ran off the edge there.
+  const narrow = useNarrow()
   return (
-    <CustomPanelMockup float size={{ width: 600, height: 400, thickness: 5 }} color={stock} surfaceBackground={stock} rotation={[0, -0.3, 0]}>
+    <CustomPanelMockup float size={{ width: 600, height: 400, thickness: 5 }} color={stock} surfaceBackground={stock} rotation={[0, -0.3, 0]} camera={{ position: [0, 0.5, narrow ? 8.8 : 7.4], fov: 40 }}>
       <PanelFace spec={spec} />
     </CustomPanelMockup>
   )

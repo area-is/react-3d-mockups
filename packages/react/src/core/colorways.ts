@@ -7,6 +7,7 @@ import type { LaptopVariant } from './devices/laptop/dimensions'
 import type { GalaxyTabVariant, IPadVariant } from './devices/tablet/dimensions'
 import type { AppleWatchVariant, GalaxyWatchVariant } from './devices/watch/dimensions'
 import type { HomeViewVariant } from './devices/homeview/dimensions'
+import type { PixelVariant } from './devices/pixel/dimensions'
 
 /**
  * The well-known retail colorways of every device, as pure data. A device's
@@ -30,13 +31,38 @@ export interface Colorway {
   frameColor?: string
 }
 
+/**
+ * The S26 line's six finishes, the same on all three phones: four in every
+ * shop, and Silver Shadow and Pink Gold on samsung.com. Sampled from the middle
+ * of the back and from the rail in Samsung's own render of each.
+ */
+const GALAXY_S26_COLORS: Colorway[] = [
+  { id: 'black', name: 'Black', color: '#2e3136', frameColor: '#3e4145' },
+  { id: 'white', name: 'White', color: '#f4f5f7', frameColor: '#bfc0c5' },
+  { id: 'skyblue', name: 'Sky Blue', color: '#cbdbe7', frameColor: '#b2c0cb' },
+  { id: 'cobaltviolet', name: 'Cobalt Violet', color: '#4f4f6a', frameColor: '#62667f' },
+  { id: 'silvershadow', name: 'Silver Shadow', color: '#adaeb1', frameColor: '#a7a8ac' },
+  { id: 'pinkgold', name: 'Pink Gold', color: '#ebdace', frameColor: '#d3c2b8' },
+]
+
 export const GALAXY_COLORWAYS: Record<GalaxyVariant, Colorway[]> = {
+  s26: GALAXY_S26_COLORS,
+  s26plus: GALAXY_S26_COLORS,
+  s26ultra: GALAXY_S26_COLORS,
+}
+
+/**
+ * Ids `GALAXY_COLORWAYS` listed before it had the S26 line's real finishes.
+ * No S26 was sold in them - the names are the S25 line's - so nothing lists
+ * them any more, but they still resolve to the colors they always gave:
+ * dropped outright, `color="navy"` would quietly become the CSS navy and
+ * `color="mint"` a grey phone.
+ */
+export const RETIRED_GALAXY_COLORWAYS: Partial<Record<GalaxyVariant, Colorway[]>> = {
   s26: [
     { id: 'navy', name: 'Navy', color: '#2a3245', frameColor: '#3d4557' },
-    { id: 'cobaltviolet', name: 'Cobalt Violet', color: '#6f6791', frameColor: '#5a5478' },
     { id: 'icyblue', name: 'Icy Blue', color: '#b8cfe0', frameColor: '#a3b9cc' },
     { id: 'mint', name: 'Mint', color: '#bcd8c6', frameColor: '#a5c2af' },
-    { id: 'silvershadow', name: 'Silver Shadow', color: '#d3d6dd', frameColor: '#b6bac4' },
   ],
   s26ultra: [
     { id: 'titaniumsilverblue', name: 'Titanium Silverblue', color: '#a9bdce', frameColor: '#c2ccd7' },
@@ -60,6 +86,12 @@ const IPHONE_18_PRO_COLORS: Colorway[] = [
 ]
 
 export const IPHONE_COLORWAYS: Record<IPhoneVariant, Colorway[]> = {
+  // Sampled from Apple's store renders: the back in the open, the rail at mid-height.
+  '17e': [
+    { id: 'black', name: 'Black', color: '#3b3c3d', frameColor: '#4a4b4e' },
+    { id: 'white', name: 'White', color: '#f4f4f3', frameColor: '#cfcfce' },
+    { id: 'softpink', name: 'Soft Pink', color: '#fdebea', frameColor: '#decdcf' },
+  ],
   '17': [
     { id: 'black', name: 'Black', color: '#1a1c20', frameColor: '#3f434b' },
     { id: 'white', name: 'White', color: '#f2f2f4', frameColor: '#d8d8dc' },
@@ -85,6 +117,26 @@ export const IPHONE_COLORWAYS: Record<IPhoneVariant, Colorway[]> = {
   ],
   '18pro': IPHONE_18_PRO_COLORS,
   '18promax': IPHONE_18_PRO_COLORS,
+}
+
+/** The two Pros share four finishes, each with a frame in a metal of its own. */
+const PIXEL_11_PRO_COLORS: Colorway[] = [
+  { id: 'canyon', name: 'Canyon', color: '#f69e8c', frameColor: '#f7dcc4' },
+  { id: 'fog', name: 'Fog', color: '#d7e0da', frameColor: '#e6e6e6' },
+  { id: 'obsidian', name: 'Obsidian', color: '#404443', frameColor: '#6d7270' },
+  { id: 'olive', name: 'Olive', color: '#969a81', frameColor: '#ebe3d4' },
+]
+
+/** Sampled from the back and side renders in the Google Store. */
+export const PIXEL_COLORWAYS: Record<PixelVariant, Colorway[]> = {
+  '11': [
+    { id: 'obsidian', name: 'Obsidian', color: '#3f4442', frameColor: '#6b6c71' },
+    { id: 'frost', name: 'Frost', color: '#c0c1d6', frameColor: '#d2d3ea' },
+    { id: 'pistachio', name: 'Pistachio', color: '#acaa7a', frameColor: '#c3c093' },
+    { id: 'hibiscus', name: 'Hibiscus', color: '#d41a6f', frameColor: '#fa4f9b' },
+  ],
+  '11pro': PIXEL_11_PRO_COLORS,
+  '11proxl': PIXEL_11_PRO_COLORS,
 }
 
 /**
@@ -291,8 +343,8 @@ export function findColorway(catalog: Colorway[] | undefined, id: string | undef
 /*
  * How a body color implies its metal.
  *
- * Read off the catalog above, which is 26 measured pairs of retail body and
- * retail rail: the rail keeps the body's hue, comes out about a fifth less
+ * Fitted to the 26 measured pairs of retail body and retail rail in the catalog
+ * at the time: the rail keeps the body's hue, comes out about a fifth less
  * saturated, and sits a fraction of the way from the body's lightness toward
  * mid grey. That last part is the whole rule - anodised aluminium catches more
  * light than dark glass and less than white glass, so a black phone gets a
@@ -320,7 +372,7 @@ const RAIL_DARKEN = 0.25
  * reads as the same product as the back.
  *
  * ```ts
- * railColor('#2a3245') // '#3f485c' - the retail Navy rail is #3d4557
+ * railColor('#2a3245') // '#414a60' - the retail rail measured with that navy is #3d4557
  * ```
  *
  * Takes anything three.js can parse, so a CSS name works as well as a hex.

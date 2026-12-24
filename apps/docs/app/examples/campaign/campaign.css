@@ -99,6 +99,11 @@
   line-height: 0.98;
 }
 
+.cp-hero h1 span {
+  display: block;
+  text-wrap: balance;
+}
+
 .cp-lede {
   max-width: 620px;
   margin: 0;

@@ -37,6 +37,7 @@ import {
 } from '../devices/fold/dimensions'
 import { FLIP_DEFAULT_VARIANT, FLIP_VARIANTS } from '../devices/flip/dimensions'
 import { HOMEVIEW_DEFAULT_VARIANT, HOMEVIEW_VARIANTS } from '../devices/homeview/dimensions'
+import { PIXEL_DEFAULT_VARIANT, PIXEL_VARIANTS } from '../devices/pixel/dimensions'
 
 /**
  * The device lifecycle's rules, enforced.
@@ -52,6 +53,7 @@ import { HOMEVIEW_DEFAULT_VARIANT, HOMEVIEW_VARIANTS } from '../devices/homeview
 const FAMILIES: Record<DeviceKind, { variants: object; defaultVariant: string }> = {
   galaxy: { variants: GALAXY_VARIANTS, defaultVariant: GALAXY_DEFAULT_VARIANT },
   iphone: { variants: IPHONE_VARIANTS, defaultVariant: IPHONE_DEFAULT_VARIANT },
+  pixel: { variants: PIXEL_VARIANTS, defaultVariant: PIXEL_DEFAULT_VARIANT },
   laptop: { variants: LAPTOP_VARIANTS, defaultVariant: LAPTOP_DEFAULT_VARIANT },
   ipad: { variants: IPAD_VARIANTS, defaultVariant: IPAD_DEFAULT_VARIANT },
   galaxyTab: { variants: GALAXY_TAB_VARIANTS, defaultVariant: GALAXY_TAB_DEFAULT_VARIANT },
@@ -279,7 +281,7 @@ describe('checkDeviceVariant', () => {
 
   it('names an unknown variant and the known ones, where the props were passed', () => {
     expect(() => checkDeviceVariant('iphone', 'nope' as never, 'IPhone')).toThrow(
-      /\[react-3d-mockups\] IPhone: unknown variant "nope"\. Known variants: "17", "air"/
+      /\[react-3d-mockups\] IPhone: unknown variant "nope"\. Known variants: "17", "17e", "air"/
     )
     expect(() => mockupInfo('iphone', { variant: 'nope' as never })).toThrow(/mockupInfo\("iphone"\): unknown variant "nope"/)
   })

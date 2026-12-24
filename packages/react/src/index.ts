@@ -1,6 +1,7 @@
 // All-in-one 3D mockups (canvas + device in one component).
 export { GalaxyMockup, type GalaxyMockupProps } from './galaxy-mockup'
 export { IPhoneMockup, type IPhoneMockupProps } from './iphone-mockup'
+export { PixelMockup, type PixelMockupProps } from './pixel-mockup'
 export { LaptopMockup, type LaptopMockupProps } from './laptop-mockup'
 export { IPadMockup, type IPadMockupProps } from './ipad-mockup'
 export { GalaxyTabMockup, type GalaxyTabMockupProps } from './galaxy-tab-mockup'
@@ -100,6 +101,7 @@ export { MockupCanvas, type MockupCanvasProps } from './mockup-canvas'
 export { LEDText, type LEDTextProps } from './led-text'
 export { Galaxy, type GalaxyProps } from './devices/galaxy/galaxy'
 export { IPhone, type IPhoneProps } from './devices/iphone/iphone'
+export { Pixel, type PixelProps } from './devices/pixel/pixel'
 export { Laptop, type LaptopProps } from './devices/laptop/laptop'
 export {
   IPad,
@@ -160,6 +162,7 @@ export {
   type Colorway,
   GALAXY_COLORWAYS,
   IPHONE_COLORWAYS,
+  PIXEL_COLORWAYS,
   IPHONE_DUO_COLORWAYS,
   FOLD_COLORWAYS,
   FLIP_COLORWAYS,
@@ -175,6 +178,7 @@ export {
 export type {
   GalaxyVariant,
   IPhoneVariant,
+  PixelVariant,
   LaptopVariant,
   IPadVariant,
   GalaxyTabVariant,

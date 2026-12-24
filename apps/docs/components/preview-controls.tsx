@@ -28,6 +28,7 @@ import {
   StudioDisplayMockup,
   HomeViewMockup,
   GalaxyMockup,
+  PixelMockup,
   PosterFrameMockup,
   ProductBoxMockup,
   RollupBannerMockup,
@@ -48,6 +49,7 @@ import {
   IPHONE_COLORWAYS,
   IPHONE_DUO_COLORWAYS,
   LAPTOP_COLORWAYS,
+  PIXEL_COLORWAYS,
   STUDIO_DISPLAY_COLORWAYS,
   IPAD_COLORWAYS,
   GALAXY_TAB_COLORWAYS,
@@ -198,6 +200,7 @@ const MODELS = new Map<unknown, ModelControls>([
     {
       variants: [
         { value: 's26', label: 'Galaxy S26' },
+        { value: 's26plus', label: 'Galaxy S26+' },
         { value: 's26ultra', label: 'Galaxy S26 Ultra' },
       ],
       catalogs: GALAXY_COLORWAYS as Record<string, Colorway[]>,
@@ -209,6 +212,7 @@ const MODELS = new Map<unknown, ModelControls>([
     {
       variants: [
         { value: '17', label: 'iPhone 17' },
+        { value: '17e', label: 'iPhone 17e' },
         { value: 'air', label: 'iPhone 17 Air' },
         { value: 'pro', label: 'iPhone 17 Pro' },
         { value: 'promax', label: 'iPhone 17 Pro Max' },
@@ -217,6 +221,18 @@ const MODELS = new Map<unknown, ModelControls>([
       ],
       catalogs: IPHONE_COLORWAYS as Record<string, Colorway[]>,
       controls: [ORIENTATION, toggle('dynamicIsland', 'dynamic island', true)],
+    },
+  ],
+  [
+    PixelMockup,
+    {
+      variants: [
+        { value: '11', label: 'Pixel 11' },
+        { value: '11pro', label: 'Pixel 11 Pro' },
+        { value: '11proxl', label: 'Pixel 11 Pro XL' },
+      ],
+      catalogs: PIXEL_COLORWAYS as Record<string, Colorway[]>,
+      controls: [ORIENTATION],
     },
   ],
   [

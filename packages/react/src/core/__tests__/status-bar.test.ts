@@ -7,6 +7,7 @@ import {
 } from '../screen/status-bar'
 import { IPHONE_VARIANTS } from '../devices/iphone/dimensions'
 import { GALAXY_VARIANTS } from '../devices/galaxy/dimensions'
+import { PIXEL_VARIANTS } from '../devices/pixel/dimensions'
 
 /**
  * The status bar's whole claim to accuracy is that it is placed from the
@@ -76,6 +77,24 @@ describe('statusBarLayout', () => {
     expect(layout.split).toBe(false)
     expect(layout.leadingX).toBe(inset)
     expect(layout.trailingX).toBe(width - inset)
+  })
+
+  it('lays Android out as One UI does, on the Pixels', () => {
+    const { resolution, display, punchHole } = PIXEL_VARIANTS['11']
+    const px = resolution / display.width
+    const layout = statusBarLayout({
+      platform: 'android',
+      formFactor: 'phone',
+      width: resolution,
+      corner: display.radius * px,
+      cutout: { halfWidth: punchHole.radius * px, centerY: punchHole.offsetY * px, offsetX: 0 },
+    })
+
+    expect(layout.split).toBe(false)
+    expect(layout.centerY).toBeCloseTo(punchHole.offsetY * px, 6)
+    // Symmetrical, and inside the corner's curve.
+    expect(resolution - layout.trailingX).toBeCloseTo(layout.leadingX, 6)
+    expect(layout.leadingX).toBeGreaterThanOrEqual(statusBarMetrics('android', 'phone').inset)
   })
 
   it('falls back to the fixed band when the device has no cutout', () => {

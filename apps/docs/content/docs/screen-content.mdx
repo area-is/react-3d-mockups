@@ -96,23 +96,24 @@ an object sets the clock, the meters and the ink.
 | `wifiGeneration` | `number` | - | The small `6` or `7` One UI hangs off the Wi-Fi fan on a Wi-Fi 6 or 7 network. One UI only. |
 | `battery` | `number` | `1` | Charge level, 0-1. |
 | `batteryState` | `'normal' \| 'charging' \| 'low'` | `'normal'` | Colours the fill, and adds the bolt. |
-| `batteryPercent` | `boolean` | iOS `false`, One UI `true` | Show the charge as a number, where each system puts it: inside the iPhone's capsule, as `100%` beside the iPad's, inside One UI's pill. One UI 8.5 always shows it, so it is on there by default; off draws the older outline capsule. |
-| `carrier` | `string` | - | Carrier name. One UI only - iOS has not shown one for years. |
+| `batteryPercent` | `boolean` | iOS and Android `false`, One UI `true` | Show the charge as a number, where each system puts it: inside the iPhone's capsule, as `100%` beside the iPad's, inside the pill on One UI and Android. One UI 8.5 always shows it, so it is on there by default; off draws the older outline capsule. |
+| `carrier` | `string` | - | Carrier name. One UI and Android only - iOS has not shown one for years. |
 | `color` | `string` | `'#ffffff'` | Ink. Pass a dark value for a light screen, the way an app picks its status-bar style. |
 
 Which bar you get is the device's to decide, not yours: iPhones and iPads draw
-the iOS one, Galaxy phones, foldables and tablets the One UI one, and the two
-differ in layout as well as styling - iOS centres the clock in the ear left of
-the Dynamic Island and reads signal, Wi-Fi, battery on the right; One UI sets
-the clock flush to the inset and reads Wi-Fi, signal, battery.
+the iOS one, Galaxy phones, foldables and tablets the One UI one, and Pixels
+the Android one. They differ in layout as well as styling - iOS centres the
+clock in the ear left of the Dynamic Island and reads signal, Wi-Fi, battery on
+the right; One UI and Android set the clock flush to the inset and read Wi-Fi,
+signal, battery.
 
 The bar is placed from the hardware rather than from a constant. Each device
 already carries its front-camera geometry, so the glyph row is centred on the
 Dynamic Island or the punch hole and the band is symmetrical about it, on every
 variant and at whatever `resolution` you set. That includes the Z Fold's inner
 display, whose hole is off-centre: the bar clears it rather than assuming a
-centred camera. In landscape there is no cutout in the way, so both platforms
-fall back to a plain strip along the top.
+centred camera. In landscape there is no cutout in the way, so every platform
+falls back to a plain strip along the top.
 
 It sits *over* your content, exactly as it does on a real device. The Flip's
 cover screen does not get one (One UI's cover face has its own clock and no

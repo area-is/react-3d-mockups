@@ -23,7 +23,7 @@ export function FrameScene({ settings }: { settings: Settings }) {
       color={finish.color}
       surfaceBackground={findChannel(settings.channel).palette[0]}
       rotation={[0, -0.14, 0]}
-      camera={narrow ? undefined : { position: [0, 0.2, 5.6], fov: 40 }}
+      camera={{ position: [0, 0.2, narrow ? 6.6 : 5.6], fov: 40 }}
     >
       <FrameArt settings={settings} />
     </TVSetMockup>

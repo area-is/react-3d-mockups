@@ -1,0 +1,110 @@
+---
+title: Galaxy S26+
+description: The Galaxy S26+ in WebGL, with a live prop explorer and the full GalaxyMockup reference.
+---
+
+Drive every prop from the inspector; the `demo.tsx` panel rewrites itself to
+exactly what is being passed. The explorer and every example below are pinned to `variant="s26plus"`; the props, regions and colorways apply to the whole family.
+
+<MockupExplorer component="GalaxyMockup" variant="s26plus" />
+
+`<Galaxy>` renders a Galaxy device; `<GalaxyMockup>` is the all-in-one version.
+All three variants keep true relative sizes and per-model camera architecture -
+the 6.3″ Galaxy S26, the 6.7″ Galaxy S26+ and the 6.9″ Galaxy S26 Ultra, with
+detail geometry (button pills, camera island, port cutouts, antenna seams)
+built from published specifications and product photography.
+
+## `<Galaxy>` vs `<GalaxyMockup>`
+
+<BareVsMockup object="Galaxy" kind="galaxy" slot="Screen" />
+
+To render this model, pass `variant="s26plus"`.
+
+```tsx
+import { MockupCanvas, Galaxy, GalaxyMockup } from 'react-3d-mockups'
+
+// The one-liner: its own canvas, with lighting, a ground shadow, drag-to-orbit
+// controls and a camera already framed on the object.
+<GalaxyMockup variant="s26plus" float style={{ height: 520 }}>
+  <YourApp />
+</GalaxyMockup>
+
+// The same model with no stage of its own. Inside a canvas you arrange
+// yourself it can be posed, animated, lit and joined by anything else.
+<MockupCanvas>
+  <Galaxy variant="s26plus" rotation={[0, 0.4, 0]}>
+    <YourApp />
+  </Galaxy>
+</MockupCanvas>
+```
+
+## Props
+
+Beyond the [shared screen props](/docs/screen-content) and, on the mockup, the
+[shared mockup props](/docs/api):
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `'s26' \| 's26plus' \| 's26ultra'` | `'s26'` | Which Galaxy device: true relative sizes, per-model cameras (S26 and S26+ triple-lens pill island, Ultra large proud rings + tele column and S Pen silo), and logical resolutions. |
+| `orientation` | `'portrait' \| 'landscape'` | `'portrait'` | Landscape lays the device on its side and swaps the virtual display (for example 780×360 on the S26) with upright content. |
+| `statusBar` | `boolean \| StatusBarOption` | `false` | Draw the system status bar across the top of the screen. `true` gives the platform's defaults - One UI's, with the clock flush left and the meters at the right inset, clearing the punch hole; an object sets the clock, the meters and the ink (`{{ time: '14:05', battery: 0.42, batteryPercent: true, color: '#1c1c1e' }}`). It is placed from this device's own camera cutout and logical grid, so it lines up with the hardware on every variant. See [Status bar](/docs/screen-content#status-bar). |
+| `color` | `string` | `'#101216'` | Back panel. Takes a colorway id from `GALAXY_COLORWAYS[variant]` (see [Colorways](#colorways)), which brings that model's matching metal frame with it, or any CSS color - the frame is then derived from it. |
+| `resolution` | `number` | per variant | CSS pixel width of the virtual display; height follows the panel aspect (360 gives 360×780 on the S26). |
+
+## Regions
+
+One region: the screen (bare children). Use the explicit
+`<GalaxyMockup.Screen>` slot when you want per-surface overrides -
+`surfaceBackground`, `resolution`, `surfaceStyle`. The same slot exists on
+the bare `<Galaxy>`.
+
+## Colorways
+
+Pass a colorway id from `GALAXY_COLORWAYS[variant]` for that model's retail
+finish; it brings the matching metal frame with it. Any CSS color works for a
+custom finish, and the frame is then derived from it, so `color="#2c3344"`
+reads as one anodised piece without a second prop. An id wins over a CSS color
+of the same name - pass hex if you mean the CSS one.
+
+| Model | Colorway ids (body color) |
+| --- | --- |
+| Galaxy S26, Galaxy S26+, Galaxy S26 Ultra (`s26`, `s26plus`, `s26ultra`) | `black` (`#2e3136`), `white` (`#f4f5f7`), `skyblue` (`#cbdbe7`), `cobaltviolet` (`#4f4f6a`), `silvershadow` (`#adaeb1`), `pinkgold` (`#ebdace`) |
+
+## This model
+
+### Galaxy S26+
+
+`variant="s26plus"` renders the 6.7″ model: the S26's design on a larger body,
+with the camera island the same distance from its corner, and a 384×832
+virtual screen.
+
+<MockupExplorer
+  component="GalaxyMockup"
+  variant="s26plus"
+  props={{ color: 'pinkgold', rotation: [0, -0.3, 0] }}
+/>
+
+## Mockup-able areas
+
+Every live surface filled with chroma green, labeled with the slot that
+feeds it - the fastest way to see exactly where your content lands and
+what stays 3D hardware.
+
+<MockupExplorer component="GalaxyMockup" variant="s26plus" screen="chroma" />
+
+## More examples
+
+Every example renders live: drag to spin it, and the screens are live DOM.
+
+### A custom finish, floating with auto-orbit
+
+A CSS color in place of a colorway id: the frame is derived from it.
+
+<MockupExplorer
+  component="GalaxyMockup"
+  variant="s26plus"
+  props={{ autoRotate: true, float: true, color: '#2c3344', surfaceBackground: '#000' }}
+/>
+
+
+<DeviceDisclaimer brands="Samsung" />

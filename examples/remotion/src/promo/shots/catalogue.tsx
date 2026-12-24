@@ -108,7 +108,7 @@ const CATEGORIES: Category[] = [
         name: 'Galaxy S26 Ultra',
         yaw: 0,
         render: (rotation) => (
-          <Galaxy variant="s26ultra" color="titaniumsilverblue" statusBar={DARK_BAR} rotation={rotation} scale={size('galaxy')}>
+          <Galaxy variant="s26ultra" color="skyblue" statusBar={DARK_BAR} rotation={rotation} scale={size('galaxy')}>
             <SampleGraphicsStack pattern={bauhaus} seed="promo-bauhaus" tone="cobalt" grid="6x9" index="03" kicker="Bauhaus" title={'Prime\nshapes'} meta="Dessau · 1925" />
           </Galaxy>
         ),

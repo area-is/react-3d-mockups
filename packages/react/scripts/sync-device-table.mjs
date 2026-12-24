@@ -35,13 +35,18 @@ const DOC = join(here, '..', '..', '..', 'apps', 'docs', 'content', 'docs', 'dev
 /** Maps a `variant` cell in devices.mdx onto a registry kind + props. */
 const ROWS = {
   s26: ['galaxy', { variant: 's26' }],
+  s26plus: ['galaxy', { variant: 's26plus' }],
   s26ultra: ['galaxy', { variant: 's26ultra' }],
   '17': ['iphone', { variant: '17' }],
+  '17e': ['iphone', { variant: '17e' }],
   air: ['iphone', { variant: 'air' }],
   pro: ['iphone', { variant: 'pro' }],
   promax: ['iphone', { variant: 'promax' }],
   '18pro': ['iphone', { variant: '18pro' }],
   '18promax': ['iphone', { variant: '18promax' }],
+  '11': ['pixel', { variant: '11' }],
+  '11pro': ['pixel', { variant: '11pro' }],
+  '11proxl': ['pixel', { variant: '11proxl' }],
   'duo-open': ['iphoneDuo', { variant: 'duo', openAngle: true }],
   'duo-closed': ['iphoneDuo', { variant: 'duo', openAngle: false }],
   air13: ['laptop', { variant: 'air13' }],

@@ -10,6 +10,7 @@ import {
   SampleHalftoneGraphics,
   SampleRhythmGraphics,
   SampleRotationGraphics,
+  SampleTurnsGraphics,
 } from '../screens/swiss-art'
 import { JacketBack, JacketCover, JacketSpine } from '../screens/book-jacket'
 import { SleeveBack, SleeveCover, SleeveLabelA, SleeveLabelB } from '../screens/record-sleeve'
@@ -126,6 +127,7 @@ export const CAROUSEL_ART: Readonly<Record<string, CarouselFaces>> = {
   // Devices carry one region, `screen`.
   galaxy: { screen: 'SampleRotationGraphics' },
   iphone: { screen: 'SampleHalftoneGraphics' },
+  pixel: { screen: 'SampleTurnsGraphics' },
   fold: { screen: 'Newspaper' },
   flip: { screen: 'SampleLineFieldGraphics' },
   laptop: { screen: 'SampleWebsite' },
@@ -234,6 +236,7 @@ export interface ArtPlacement {
  */
 const ART: Readonly<Record<string, (finish: string, at: ArtPlacement) => ReactNode>> = {
   SampleRotationGraphics: () => <SampleRotationGraphics />,
+  SampleTurnsGraphics: () => <SampleTurnsGraphics />,
   SampleHalftoneGraphics: () => <SampleHalftoneGraphics />,
   SampleLineFieldGraphics: () => <SampleLineFieldGraphics />,
   SampleEpicentreGraphics: () => <SampleEpicentreGraphics />,

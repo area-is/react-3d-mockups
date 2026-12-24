@@ -14,7 +14,7 @@ import type { Level } from './arcade-data'
 export function TVScene({ level, lit, onLit }: { level: Level; lit?: number; onLit?: (lit: number, total: number) => void }) {
   const narrow = useNarrow()
   return (
-    <TVSetMockup float variant="legs" size={65} color="#15171b" surfaceBackground={level.sky} rotation={[0, -0.16, 0]} camera={narrow ? undefined : { position: [0, 0.3, 6.3], fov: 40 }}>
+    <TVSetMockup float variant="legs" size={65} color="#15171b" surfaceBackground={level.sky} rotation={[0, -0.16, 0]} camera={{ position: [0, 0.3, narrow ? 7.4 : 6.3], fov: 40 }}>
       <TVGame level={level} lit={lit} litRef={onLit} />
     </TVSetMockup>
   )

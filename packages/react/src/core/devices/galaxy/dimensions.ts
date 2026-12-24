@@ -1,17 +1,18 @@
 /**
  * Galaxy-style phone device dimensions - the current Galaxy S26 line
- * (Galaxy S26 and Galaxy S26 Ultra).
+ * (Galaxy S26, Galaxy S26+ and Galaxy S26 Ultra).
  *
  * All variants share one world scale (~36.66 mm per unit - the library's
  * long-standing Galaxy scale, kept so devices stay in true relative size
  * beside the Fold, Watch and every other object in the catalog).
  *
- * Body sizes are the published ones: S26 149.6 x 71.7 x 7.2 mm, S26 Ultra
- * 163.6 x 78.1 x 7.9 mm. Every detail on top of them - corner radii, punch
- * hole, bezel width, camera islands, ring pitch, button pills, wordmark - is
- * measured off the official four-view product renders, whose panels scale
- * exactly to those published widths (0.243 mm/px for the S26, 0.265 for the
- * Ultra), so the numbers come from the hardware rather than from taste.
+ * Body sizes are the published ones: S26 149.6 x 71.7 x 7.2 mm, S26+
+ * 158.4 x 75.8 x 7.3 mm, S26 Ultra 163.6 x 78.1 x 7.9 mm. Every detail on top
+ * of them - corner radii, punch hole, bezel width, camera islands, ring pitch,
+ * button pills, wordmark - is measured off the official four-view product
+ * renders, whose panels scale exactly to those published widths (0.243 mm/px
+ * for the S26, 0.265 for the Ultra), so the numbers come from the hardware
+ * rather than from taste.
  *
  * This is pure, renderer-agnostic data: the 3D model consumes it today and a
  * future 2D (CSS/SVG) renderer can consume the same numbers.
@@ -21,7 +22,7 @@ import type { Orientation } from '../../orientation'
 import type { MockupFraming, MockupMetrics } from '../../regions'
 
 export interface GalaxyPhoneSpec {
-  /** Aluminum/titanium frame + chassis. `radius` is the corner radius, `bevel` the edge rounding. */
+  /** Aluminum frame + chassis. `radius` is the corner radius, `bevel` the edge rounding. */
   body: { width: number; height: number; depth: number; radius: number; bevel: number }
   /** Front cover glass (slightly larger than the active display - forms the bezel ring). */
   glass: { width: number; height: number; radius: number }
@@ -47,10 +48,10 @@ export interface GalaxyPhoneSpec {
      */
     rings: { x?: number; y: number; r: number; h?: number; pupil?: number; collar?: number }[]
     /**
-     * The lens rings' metal: `frame` follows the rail (the Ultra's titanium
+     * The lens rings' metal: `frame` follows the rail (the Ultra's
      * rings match its frame in every finish), `gunmetal` is the dark
-     * chrome the S26 wears on every colourway - graphite rings on the white
-     * and mint phones alike. Defaults to `frame`.
+     * chrome the S26 wears on every colourway - graphite rings on the black
+     * and white phones alike. Defaults to `frame`.
      */
     ringFinish?: 'frame' | 'gunmetal'
     /**
@@ -148,8 +149,51 @@ const S26: GalaxyPhoneSpec = {
   logo: { y: -1.186, width: 0.634, height: 0.095 },
 }
 
+/** How far the S26+'s side and top edges sit outside the S26's: half of the 4.1 mm of width and 8.8 mm of height it adds. */
+const PLUS = { side: 0.056, top: 0.12 }
+
 /**
- * Galaxy S26 Ultra - 163.6 x 78.1 x 7.9 mm, 6.9" 3120x1440 display, titanium
+ * Galaxy S26+ - 158.4 x 75.8 x 7.3 mm, 6.7" 3120x1440 flat display.
+ *
+ * The S26 with a bigger panel, not a scaled-up S26: laid over each other in
+ * Samsung's own to-scale pair of the two, the camera capsule, the flash and the
+ * side keys are the same size and the same distance from the top and side
+ * edges, and the wordmark is the same size and the same distance from the
+ * bottom. So each of those is the S26's figure moved out by the difference
+ * between the bodies. The panel is 3120x1440 at 513 ppi - 71.3 x 154.5 mm -
+ * inside the S26's bezel, and One UI lays it out as 384x832 (FHD+ at 450 dpi).
+ */
+const S26_PLUS: GalaxyPhoneSpec = {
+  body: { width: 2.068, height: 4.321, depth: 0.199, radius: 0.19, bevel: 0.02 },
+  glass: { width: 2.002, height: 4.268, radius: 0.138 },
+  display: { width: 1.945, height: 4.214, radius: 0.129 },
+  punchHole: S26.punchHole,
+  resolution: 384,
+  buttons: S26.buttons.map((button) => ({ ...button, y: button.y + PLUS.top })),
+  buttonProfile: S26.buttonProfile,
+  rearCamera: {
+    ...S26.rearCamera,
+    ringsX: S26.rearCamera.ringsX + PLUS.side,
+    rings: S26.rearCamera.rings.map((ring) => ({ ...ring, y: ring.y + PLUS.top })),
+    flash: {
+      ...S26.rearCamera.flash,
+      x: S26.rearCamera.flash.x + PLUS.side,
+      y: S26.rearCamera.flash.y + PLUS.top,
+    },
+    island: {
+      ...S26.rearCamera.island!,
+      x: S26.rearCamera.island!.x + PLUS.side,
+      y: S26.rearCamera.island!.y + PLUS.top,
+    },
+  },
+  // Drilled off the port, which is centred on both.
+  bottomEdge: S26.bottomEdge,
+  antennaLines: [1.71 + PLUS.top, -1.47 - PLUS.top],
+  logo: { ...S26.logo!, y: S26.logo!.y - PLUS.top },
+}
+
+/**
+ * Galaxy S26 Ultra - 163.6 x 78.1 x 7.9 mm, 6.9" 3120x1440 display, aluminum
  * frame with newly rounded corners and the S Pen silo on the bottom-left. The
  * rear array moves to the S26 pill language, scaled up: three large rings
  * stacked in a raised stadium island top-left (each ring standing proud of the
@@ -211,8 +255,9 @@ const S26_ULTRA: GalaxyPhoneSpec = {
   logo: { y: -1.389, width: 0.641, height: 0.098 },
 }
 
-export const GALAXY_VARIANTS: Record<'s26' | 's26ultra', GalaxyPhoneSpec> = {
+export const GALAXY_VARIANTS: Record<'s26' | 's26plus' | 's26ultra', GalaxyPhoneSpec> = {
   s26: S26,
+  s26plus: S26_PLUS,
   s26ultra: S26_ULTRA,
 }
 

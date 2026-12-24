@@ -32,6 +32,7 @@ import {
   IPHONE_COLORWAYS,
   IPHONE_DUO_COLORWAYS,
   LAPTOP_COLORWAYS,
+  PIXEL_COLORWAYS,
   STUDIO_DISPLAY_COLORWAYS,
 } from 'react-3d-mockups/core'
 import { DEVICES } from '../lib/mockup-catalog.mjs'
@@ -44,6 +45,7 @@ const SHARED = join(here, '..', 'content', 'family-reference')
 const FAMILY_OF = {
   GalaxyMockup: 'galaxy',
   IPhoneMockup: 'iphone',
+  PixelMockup: 'pixel',
   IPhoneDuoMockup: 'iphone-duo',
   FoldMockup: 'fold',
   FlipMockup: 'flip',
@@ -65,6 +67,7 @@ const BRANDS = {
   GalaxyTabMockup: 'Samsung',
   GalaxyWatchMockup: 'Samsung',
   IPhoneMockup: 'Apple',
+  PixelMockup: 'Google',
   IPhoneDuoMockup: 'Apple',
   IPadMockup: 'Apple',
   LaptopMockup: 'Apple',
@@ -77,6 +80,7 @@ const BRANDS = {
 const COLORWAYS = {
   GalaxyMockup: GALAXY_COLORWAYS,
   IPhoneMockup: IPHONE_COLORWAYS,
+  PixelMockup: PIXEL_COLORWAYS,
   IPhoneDuoMockup: IPHONE_DUO_COLORWAYS,
   FoldMockup: FOLD_COLORWAYS,
   FlipMockup: FLIP_COLORWAYS,

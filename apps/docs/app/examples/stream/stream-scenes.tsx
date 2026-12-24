@@ -14,7 +14,8 @@ import { FlipPlayer, FoldHome, INK, IPadTitle, TVHome } from './stream-art'
 /**
  * The hero. The set's stock framing keeps it well inside the canvas, which
  * on a wide stage is a small television in a lot of room; the camera comes
- * in on wide screens so the screen is the hero. Phones keep the stock pose.
+ * in so the screen is the hero. On a phone the stage is nearly square, so it
+ * is the width that runs out first and the camera stands a little further off.
  */
 export function TVScene({ featured }: { featured: string }) {
   const narrow = useNarrow()
@@ -26,7 +27,7 @@ export function TVScene({ featured }: { featured: string }) {
       color="#15171b"
       surfaceBackground={INK}
       rotation={[0, -0.2, 0]}
-      camera={narrow ? undefined : { position: [0, 0.3, 6.3], fov: 40 }}
+      camera={{ position: [0, 0.3, narrow ? 7.4 : 6.3], fov: 40 }}
     >
       <TVHome featured={featured} />
     </TVSetMockup>

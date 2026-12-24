@@ -4,7 +4,7 @@
   <img src="https://raw.githubusercontent.com/area-is/react-3d-mockups/main/assets/hero.png" alt="A laptop, a phone and a watch mockup, each screen showing the same budgeting app" width="720" />
 </p>
 
-[Docs, live demos and a gallery of all 65 models →](https://area.is/react-3d-mockups/docs/gallery)
+[Docs, live demos and a gallery of all 70 models →](https://area.is/react-3d-mockups/docs/gallery)
 
 **3D device mockups for React**, generated from code, with no 3D files to host. What you
 put on a device's screen is regular DOM, positioned on the glass with CSS 3D
@@ -19,9 +19,10 @@ prop, `experimentalScreenInput`, lets the screens take clicks, scrolling and typ
 > pin an exact version (`npm install --save-exact react-3d-mockups`) if you need it to
 > stay put.
 
-- **Forty devices** - the Galaxy S26 line (S26, S26 Ultra), two foldable
+- **Forty-five devices** - the Galaxy S26 line (S26, S26+, S26 Ultra), the Google
+  Pixel 11, 11 Pro and 11 Pro XL, two foldable
   generations (Z Fold 7, the wide Z Fold 8, Z Fold 8 Ultra, Z Flip 7, Z Flip 8) and
-  Apple's foldable iPhone Duo, the full iPhone 17 family (17, 17 Air, 17 Pro, 17 Pro
+  Apple's foldable iPhone Duo, the full iPhone 17 family (17, 17e, 17 Air, 17 Pro, 17 Pro
   Max) and the iPhone 18 Pro / Pro Max, MacBook Air 13"/15", MacBook Pro 14"/16" (M5),
   the MacBook Pro 14"/16" with PROLED XDR display and the MacBook Neo 13", iPad Pro
   13"/11" (M5), iPad Air 13"/11" (M4), iPad (A16), iPad mini (A20 Pro),
@@ -201,9 +202,9 @@ Render inside any r3f `<Canvas>`. Accepts all group props (`position`, `rotation
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `children` | `ReactNode` | - | Screen content |
-| `color` | `string` | `'#101216'` | Back panel, and the whole finish - the frame, buttons and (on the Ultra) the camera rings follow from it; the S26's rings are dark chrome on every finish, as on the hardware. A retail colorway id from `GALAXY_COLORWAYS` (`'icyblue'`…) brings that model's measured metal; any other CSS color gets metal derived from it |
+| `color` | `string` | `'#101216'` | Back panel, and the whole finish - the frame, buttons and (on the Ultra) the camera rings follow from it; the S26's rings are dark chrome on every finish, as on the hardware. A retail colorway id from `GALAXY_COLORWAYS` (`'skyblue'`…) brings that model's measured metal; any other CSS color gets metal derived from it |
 | `surfaceBackground` | `string` | `'#000000'` | CSS background behind your content |
-| `variant` | `'s26' \| 's26ultra'` | `'s26'` | Which Galaxy S26-family device (true relative sizes + per-model cameras) |
+| `variant` | `'s26' \| 's26plus' \| 's26ultra'` | `'s26'` | Which Galaxy S26-family device (true relative sizes + per-model cameras) |
 | `orientation` | `'portrait' \| 'landscape'` | `'portrait'` | Landscape lays the device sideways and swaps the virtual display |
 | `resolution` | `number` | per variant | Virtual display width in CSS px (see resolution table) |
 | `surfaceStyle` | `CSSProperties` | - | Extra styles for the screen wrapper |
@@ -211,12 +212,19 @@ Render inside any r3f `<Canvas>`. Accepts all group props (`position`, `rotation
 
 ### `<IPhone>` - iPhone 17 family and iPhone 18 Pro
 
-Same API as `<Galaxy>`, except: `variant` is `'17' | 'air' | 'pro' | 'promax' | '18pro' |
+Same API as `<Galaxy>`, except: `variant` is `'17' | '17e' | 'air' | 'pro' | 'promax' | '18pro' |
 '18promax'`, and `resolution` defaults to the variant's logical point grid (see resolution
-table). Camera architecture follows the real devices: two-lens pill (17), ultra-thin
-single-lens bar (Air), full-width triple-lens plateau with flash + LiDAR (the Pros). The
+table). Camera architecture follows the real devices: two-lens pill (17), one lens
+on the bare back glass (17e), ultra-thin single-lens bar (Air), full-width triple-lens plateau with flash + LiDAR (the Pros). The
 18 Pros are the 17 Pros' chassis under the generation's narrower Dynamic Island and
-colour-matched back.
+colour-matched back. The 17e has a notch where the others have a Dynamic Island.
+
+### `<Pixel>` - Google Pixel 11, 11 Pro and 11 Pro XL
+
+Same API as `<Galaxy>`, except: `variant` is `'11' | '11pro' | '11proxl'`, `color` takes a
+`PIXEL_COLORWAYS` id (`'frost'`, `'hibiscus'`, the Pros' `'canyon'`…), and `statusBar`
+draws Android's bar. The camera bar is metal with one sheet of glass over the lenses: low
+and satin on the 11, polished and 4 mm proud on the Pros.
 
 ### `<IPhoneDuo>` - iPhone Duo
 
@@ -333,6 +341,7 @@ Every variant's screen defaults to the real device's logical resolution (CSS px)
 | Device | `variant` | Portrait | Landscape | Basis |
 | --- | --- | --- | --- | --- |
 | Galaxy S26 | `s26` | 360×780 | 780×360 | 2340×1080 panel at ⅓ (3x) |
+| Galaxy S26+ | `s26plus` | 384×832 | 832×384 | One UI default FHD+ render @ 450 dpi |
 | Galaxy S26 Ultra | `s26ultra` | 384×833 | 833×384 | One UI default FHD+ render @ 450 dpi |
 | Galaxy Z Fold 7 (open / folded) | `fold7` | 820×910 / 360×835 | swapped | inner 2184×1968, cover 2520×1080 |
 | Galaxy Z Fold 8 (open / folded) | `fold8` | 1020×770 / 480×758 | swapped | inner 2448×1848 (natively landscape), cover 1248×1972 |
@@ -340,11 +349,15 @@ Every variant's screen defaults to the real device's logical resolution (CSS px)
 | Galaxy Z Flip 7 (open / folded) | `flip7` | 360×838 / 316×349 | swapped | main 2520×1080, cover 948×1048 |
 | Galaxy Z Flip 8 (open / folded) | `flip8` | 360×840 / 316×349 | swapped | main 2520×1080 at 6.9", cover 948×1048 |
 | iPhone 17 | `17` | 402×874 | 874×402 | 2622×1206 @ 3x point grid |
+| iPhone 17e | `17e` | 390×844 | 844×390 | 2532×1170 @ 3x point grid |
 | iPhone 17 Air | `air` | 420×912 | 912×420 | 2736×1260 @ 3x point grid |
 | iPhone 17 Pro | `pro` | 402×874 | 874×402 | 2622×1206 @ 3x point grid |
 | iPhone 17 Pro Max | `promax` | 440×956 | 956×440 | 2868×1320 @ 3x point grid |
 | iPhone 18 Pro | `18pro` | 402×874 | 874×402 | 2622×1206 @ 3x point grid |
 | iPhone 18 Pro Max | `18promax` | 440×956 | 956×440 | 2868×1320 @ 3x point grid |
+| Pixel 11 | `11` | 411×923 | 923×411 | 2424×1080 @ 420 dpi |
+| Pixel 11 Pro | `11pro` | 427×953 | 953×427 | 2856×1280 @ 480 dpi |
+| Pixel 11 Pro XL | `11proxl` | 448×997 | 997×448 | 2992×1344 @ 480 dpi |
 | iPhone Duo (open / folded) | `duo` | 890×626 / 466×678 | swapped | inner 2670×1878 (natively landscape) and cover 1398×2034 @ 3x point grid |
 | MacBook Air 13" (M5) | `air13` | - | 1280×832 | 2560×1664 @ 2x default scaled |
 | MacBook Air 15" (M5) | `air15` | - | 1440×932 | 2880×1864 @ 2x default scaled |
@@ -375,7 +388,7 @@ Every variant's screen defaults to the real device's logical resolution (CSS px)
 ## Specs and measurements
 
 The numbers behind every model are plain data in the `react-3d-mockups/core` subpath:
-the device specs (`GALAXY_VARIANTS`, `IPHONE_VARIANTS`, `IPHONE_DUO_VARIANTS`,
+the device specs (`GALAXY_VARIANTS`, `IPHONE_VARIANTS`, `PIXEL_VARIANTS`, `IPHONE_DUO_VARIANTS`,
 `FOLD_VARIANTS`, `FLIP_VARIANTS`, `LAPTOP_VARIANTS`, `IPAD_VARIANTS`,
 `GALAXY_TAB_VARIANTS`, `APPLE_WATCH_VARIANTS`, `GALAXY_WATCH_VARIANTS`,
 `STUDIO_DISPLAY`, `HOMEVIEW_DISPLAY`), the object specs (`BOOK`, `VAN`, `POSTER_FRAME`…), each model's

@@ -4,7 +4,7 @@ import { useSyncExternalStore } from 'react'
 import type { CSSProperties, ReactNode } from 'react'
 import { usePrefersReducedMotion } from 'react-3d-mockups'
 import { TabbiedPattern } from 'tabbied/react'
-import { chase, damier, dipole, epicentre, gyre, halftone, ortho } from 'tabbied/patterns'
+import { chase, damier, dipole, epicentre, gyre, halftone, quarterfall } from 'tabbied/patterns'
 import type { PatternDefinition } from 'tabbied'
 
 /**
@@ -554,6 +554,19 @@ export const SampleHalftoneGraphics = () => (
     kicker="Raster"
     title={'Half\ntone'}
     meta="Plate 02 · 175 lpi"
+  />
+)
+
+export const SampleTurnsGraphics = () => (
+  <SampleGraphicsStack
+    pattern={quarterfall}
+    live
+    tone="cobalt"
+    grid="6x9"
+    index="03"
+    kicker="Viertel"
+    title={'Quarter\nturn'}
+    meta="Grundkurs · Blatt 3"
   />
 )
 

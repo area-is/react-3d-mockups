@@ -38,6 +38,7 @@ import { assertDeviceVariant } from './lifecycle'
 
 import { GALAXY_METRICS, type GalaxyVariant } from './devices/galaxy/dimensions'
 import { IPHONE_METRICS, type IPhoneVariant } from './devices/iphone/dimensions'
+import { PIXEL_METRICS, type PixelVariant } from './devices/pixel/dimensions'
 import { LAPTOP_METRICS, type LaptopVariant } from './devices/laptop/dimensions'
 import {
   IPAD_METRICS,
@@ -107,6 +108,7 @@ export type { MockupInfo, RegionInfo, RegionInfoMap, Size } from './measure'
 export interface MockupPropsMap {
   galaxy: { variant?: GalaxyVariant; orientation?: Orientation }
   iphone: { variant?: IPhoneVariant; orientation?: Orientation }
+  pixel: { variant?: PixelVariant; orientation?: Orientation }
   laptop: { variant?: LaptopVariant }
   ipad: { variant?: IPadVariant; orientation?: Orientation }
   galaxyTab: { variant?: GalaxyTabVariant; orientation?: Orientation }
@@ -172,6 +174,7 @@ interface Entry {
 const REGISTRY = {
   galaxy: { regions: SCREEN_REGIONS, metrics: GALAXY_METRICS },
   iphone: { regions: SCREEN_REGIONS, metrics: IPHONE_METRICS },
+  pixel: { regions: SCREEN_REGIONS, metrics: PIXEL_METRICS },
   laptop: { regions: SCREEN_REGIONS, metrics: LAPTOP_METRICS },
   ipad: { regions: SCREEN_REGIONS, metrics: IPAD_METRICS },
   galaxyTab: { regions: SCREEN_REGIONS, metrics: GALAXY_TAB_METRICS },

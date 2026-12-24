@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { ArrowRight, LayoutGrid } from 'lucide-react'
 import { highlight } from 'fumadocs-core/highlight'
 import { siNpm, siPnpm, siReact, siYarn } from 'simple-icons'
+import { ExampleGallery } from '@/components/example-gallery'
 import { HeroCarousel } from '@/components/hero-carousel'
 import { ModelGallery } from '@/components/model-gallery'
 import { ModelLifecycleProvider } from '@/components/model-lifecycle'
@@ -139,6 +140,23 @@ function Gallery() {
   )
 }
 
+/**
+ * What the models are for, under the models: the example pages, each as a
+ * screenshot of the whole page that links to it. Stills, like the thumbnails
+ * above them, so this section adds no WebGL either.
+ */
+function Examples() {
+  return (
+    <section className="home-examples" id="examples" aria-labelledby="examples-title">
+      <h2 id="examples-title">Examples</h2>
+      <p className="home-examples-lede">
+        Complete pages built with these models. Everything on them is live, so open one and drag it around.
+      </p>
+      <ExampleGallery />
+    </section>
+  )
+}
+
 export default function HomePage() {
   return (
     <>
@@ -168,6 +186,8 @@ export default function HomePage() {
       <QuickStart />
 
       <Gallery />
+
+      <Examples />
     </>
   )
 }

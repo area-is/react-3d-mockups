@@ -1,0 +1,109 @@
+---
+title: Pixel 11
+description: The Pixel 11 in WebGL, with a live prop explorer and the full PixelMockup reference.
+---
+
+Drive every prop from the inspector; the `demo.tsx` panel rewrites itself to
+exactly what is being passed. The explorer and every example below are pinned to `variant="11"`; the props, regions and colorways apply to the whole family.
+
+<MockupExplorer component="PixelMockup" variant="11" />
+
+`<Pixel>` and `<PixelMockup>` render a Google Pixel 11, 11 Pro or 11 Pro XL.
+All three have a flat metal frame, a centred punch hole and the camera bar: a
+stadium of metal across the back with one sheet of black glass over the
+cameras and the round HiLight. The 11's bar is low and satin; the Pros' is
+polished and stands 4 mm off the back. Every body is Google's published size,
+and the bar, the keys and the ports are measured off its product renders.
+
+## `<Pixel>` vs `<PixelMockup>`
+
+<BareVsMockup object="Pixel" kind="pixel" slot="Screen" />
+
+To render this model, pass `variant="11"`.
+
+```tsx
+import { MockupCanvas, Pixel, PixelMockup } from 'react-3d-mockups'
+
+// The one-liner: its own canvas, with lighting, a ground shadow, drag-to-orbit
+// controls and a camera already framed on the object.
+<PixelMockup variant="11" float style={{ height: 520 }}>
+  <YourApp />
+</PixelMockup>
+
+// The same model with no stage of its own. Inside a canvas you arrange
+// yourself it can be posed, animated, lit and joined by anything else.
+<MockupCanvas>
+  <Pixel variant="11" rotation={[0, 0.4, 0]}>
+    <YourApp />
+  </Pixel>
+</MockupCanvas>
+```
+
+## Props
+
+Beyond the [shared screen props](/docs/screen-content) and, on the mockup, the
+[shared mockup props](/docs/api):
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `'11' \| '11pro' \| '11proxl'` | `'11'` | Which Pixel: 11 (6.3″, satin frame, low camera bar), 11pro (6.3″, polished, raised bar) and 11proxl (6.8″). |
+| `orientation` | `'portrait' \| 'landscape'` | `'portrait'` | Landscape lays the device on its side and swaps the virtual display (for example 923×411 on the 11) with upright content. |
+| `statusBar` | `boolean \| StatusBarOption` | `false` | Draw the system status bar across the top of the screen. `true` gives the platform's defaults - Android's, with the clock flush left and the meters at the right inset, clearing the punch hole; an object sets the clock, the meters and the ink (`{{ time: '14:05', battery: 0.42, batteryPercent: true, color: '#1c1c1e' }}`). It is placed from this device's own camera cutout and logical grid, so it lines up with the hardware on every variant. See [Status bar](/docs/screen-content#status-bar). |
+| `color` | `string` | `'#101216'` | Back glass. Takes a colorway id from `PIXEL_COLORWAYS[variant]` (see [Colorways](#colorways)), which brings that model's matching frame, keys and camera-bar rim with it, or any CSS color - the metal is then derived from it. |
+| `resolution` | `number` | per variant | CSS pixel width of the virtual display; height follows the panel aspect (411×923 on the 11, 427×953 on the Pro, 448×997 on the XL). |
+
+## Regions
+
+One region: the screen (bare children). Use the explicit
+`<PixelMockup.Screen>` slot when you want per-surface overrides -
+`surfaceBackground`, `resolution`, `surfaceStyle`. The same slot exists on
+the bare `<Pixel>`.
+
+## Colorways
+
+Pass a colorway id from `PIXEL_COLORWAYS[variant]` for that model's retail
+finish; it brings the matching metal with it. Any CSS color works for a custom
+finish, and the metal is then derived from it. An id wins over a CSS color of
+the same name - pass hex if you mean the CSS one.
+
+| Model | Colorway ids (body color) |
+| --- | --- |
+| Pixel 11 (`11`) | `obsidian` (`#3f4442`), `frost` (`#c0c1d6`), `pistachio` (`#acaa7a`), `hibiscus` (`#d41a6f`) |
+| Pixel 11 Pro, Pixel 11 Pro XL (`11pro`, `11proxl`) | `canyon` (`#f69e8c`), `fog` (`#d7e0da`), `obsidian` (`#404443`), `olive` (`#969a81`) |
+
+## This model
+
+### Pixel 11
+
+The 6.3″ model in Hibiscus: a satin aluminium frame, and the camera bar 1.9 mm
+off the back.
+
+<MockupExplorer
+  component="PixelMockup"
+  variant="11"
+  props={{ color: 'hibiscus', rotation: [0, 2.75, 0] }}
+/>
+
+## Mockup-able areas
+
+Every live surface filled with chroma green, labeled with the slot that
+feeds it - the fastest way to see exactly where your content lands and
+what stays 3D hardware.
+
+<MockupExplorer component="PixelMockup" variant="11" screen="chroma" />
+
+## More examples
+
+### Landscape
+
+`orientation="landscape"` turns the device with its camera to the left and
+swaps the virtual display, so a landscape layout is laid out as it would be on
+the phone.
+
+<MockupExplorer
+  component="PixelMockup"
+  variant="11"
+  props={{ orientation: 'landscape', color: '#2c3344' }}
+/>
+
+<DeviceDisclaimer brands="Google" />

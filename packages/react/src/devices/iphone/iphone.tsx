@@ -46,7 +46,8 @@ export interface IPhoneProps extends Omit<GroupProps, 'children' | 'color'>, Sur
   children?: React.ReactNode
   /**
    * Which iPhone to render. All variants use their true relative sizes:
-   * `'17'` (6.3", two-lens pill), `air` (6.5", ultra-thin, single-lens bar),
+   * `'17'` (6.3", two-lens pill), `'17e'` (6.1", a notch in place of the
+   * Dynamic Island, one lens on the bare back), `air` (6.5", ultra-thin, single-lens bar),
    * `pro` (6.3") and `promax` (6.9") with the full-width triple-lens plateau,
    * and `'18pro'` / `'18promax'` - the same two Pro bodies with the
    * generation's narrower Dynamic Island and colour-matched back.
@@ -68,7 +69,7 @@ export interface IPhoneProps extends Omit<GroupProps, 'children' | 'color'>, Sur
    * Back glass color, and the whole finish: the chassis rail, buttons and
    * camera rings follow from it. A retail colorway id from
    * `IPHONE_COLORWAYS[variant]` (`'black'`, `'mistblue'`, `'cosmicorange'`,
-   * the 18 Pros' `'glacier'` and `'burgundy'`…) gets that model's measured
+   * the 17e's `'softpink'`, the 18 Pros' `'glacier'` and `'burgundy'`…) gets that model's measured
    * rail; any other CSS color gets one derived from it (see `railColor`). A
    * colorway id wins over a CSS color of the same name - pass hex if you meant
    * the CSS one.
@@ -84,10 +85,65 @@ export interface IPhoneProps extends Omit<GroupProps, 'children' | 'color'>, Sur
 }
 
 /**
+ * The notch: the housing hanging from the panel's top edge, its two concave
+ * shoulders and its two rounded bottom corners, with the front camera at its
+ * left-hand end. Drawn upright and, in landscape, turned with the panel onto
+ * the left edge. Sizes are in the display's CSS px.
+ */
+function Notch({
+  width,
+  height,
+  radius: r,
+  shoulder: s,
+  lens,
+  landscape,
+}: {
+  width: number
+  height: number
+  radius: number
+  shoulder: number
+  /** Diameter of the camera behind the glass. */
+  lens: number
+  landscape: boolean
+}) {
+  const w = width + s * 2
+  return (
+    <svg
+      aria-hidden
+      data-mockup-cutout=""
+      width={w}
+      height={height}
+      viewBox={`0 0 ${w} ${height}`}
+      style={{
+        position: 'absolute',
+        width: w,
+        height,
+        ...(landscape
+          ? { left: 0, top: '50%', transformOrigin: '0 0', transform: 'rotate(-90deg) translateX(-50%)' }
+          : { top: 0, left: '50%', transform: 'translateX(-50%)' }),
+        pointerEvents: 'none',
+        zIndex: 2147483647,
+      }}
+    >
+      <path
+        d={
+          `M0 0H${w}A${s} ${s} 0 0 0 ${w - s} ${s}V${height - r}A${r} ${r} 0 0 1 ${w - s - r} ${height}` +
+          `H${s + r}A${r} ${r} 0 0 1 ${s} ${height - r}V${s}A${s} ${s} 0 0 0 0 0Z`
+        }
+        fill="#020308"
+      />
+      <circle cx={s + width * 0.14} cy={height * 0.38} r={lens / 2} fill="#0a0f1a" />
+      <circle cx={s + width * 0.14} cy={height * 0.38} r={lens * 0.2} fill="#1b2436" />
+    </svg>
+  )
+}
+
+/**
  * A procedurally built Apple iPhone - the 17 family and the 18 Pros: flat
- * frame, Dynamic Island (the 18 Pros' narrower one), and the per-model rear
- * camera architecture (vertical pill on the 17, single-lens bar on the Air,
- * full-width triple-lens plateau on the Pros). No 3D asset files are loaded -
+ * frame, Dynamic Island (the 18 Pros' narrower one, the 17e's notch), and the
+ * per-model rear camera architecture (vertical pill on the 17, a lone lens on
+ * the 17e's bare glass, single-lens bar on the Air, full-width triple-lens
+ * plateau on the Pros). No 3D asset files are loaded -
  * the whole device is generated from geometry at runtime.
  *
  * Must be rendered inside a react-three-fiber `<Canvas>` (or `<MockupCanvas>`).
@@ -192,8 +248,10 @@ function IPhoneImpl({
 
   // The camera pedestal: a vertical pill (17) or a full-width plateau bar
   // (Air / Pro / Pro Max) - extruded so face corners are truly semicircular.
+  // The 17e has none: its lens stands on the back glass.
   const pedestalGeometry = React.useMemo(() => {
     const { frame } = rearCamera
+    if (!frame) return null
     // `wall` is the rolled edge between the footprint and the top face - wide
     // on the retail pedestals (2.6 mm on the 17's pill, 4.7 mm on the Air's
     // bar, 1.85 mm on the Pro's forged shelf), so it is authored per variant
@@ -236,13 +294,14 @@ function IPhoneImpl({
   // of these two planes and builds outward from it, so getting this wrong
   // sinks the lens stacks into the plateau they stand on.
   const shellZ = body.depth / 2 + 0.002
-  const pedestalTop = shellZ + (rearCamera.frame.raise ?? 0.048)
+  const pedestalTop = shellZ + (rearCamera.frame ? (rearCamera.frame.raise ?? 0.048) : 0)
   // A flash or sensor mounts on the pedestal face when it falls inside the
   // pedestal's footprint and on the flat back when it doesn't - on the 17 the
   // mic sits on the pill while the flash is out on the glass beside it.
   const onPedestal = (x: number, y: number) => {
     const { frame } = rearCamera
     return (
+      !!frame &&
       Math.abs(x - frame.x) <= frame.width / 2 && Math.abs(y - frame.y) <= frame.height / 2
     )
   }
@@ -292,7 +351,7 @@ function IPhoneImpl({
       bodyGeometry.dispose()
       glassGeometry.dispose()
       backGeometry.dispose()
-      pedestalGeometry.dispose()
+      pedestalGeometry?.dispose()
     }
   }, [bodyGeometry, glassGeometry, backGeometry, pedestalGeometry])
 
@@ -314,7 +373,12 @@ function IPhoneImpl({
     corner: px(display.radius),
     cutout: landscape
       ? undefined
-      : { halfWidth: px(island.width) / 2, centerY: px(island.offsetY), offsetX: 0 },
+      : {
+          halfWidth: px(island.width) / 2,
+          // Centred on the island; a notch fills only the top of its strip.
+          centerY: px(island.notch ? island.notch.safeArea / 2 : island.offsetY),
+          offsetX: 0,
+        },
   } satisfies StatusBarPlacement
 
   return (
@@ -357,13 +421,15 @@ function IPhoneImpl({
 
         {/* rear camera pedestal (pill or full-width plateau) - same material as
             the shell it is part of */}
-        <mesh
-          geometry={pedestalGeometry}
-          rotation-y={Math.PI}
-          position={[rearCamera.frame.x, rearCamera.frame.y, -shellZ]}
-        >
-          <meshPhysicalMaterial color={pedestalColor} {...pedestalFinish} />
-        </mesh>
+        {rearCamera.frame && pedestalGeometry && (
+          <mesh
+            geometry={pedestalGeometry}
+            rotation-y={Math.PI}
+            position={[rearCamera.frame.x, rearCamera.frame.y, -shellZ]}
+          >
+            <meshPhysicalMaterial color={pedestalColor} {...pedestalFinish} />
+          </mesh>
+        )}
 
         {/* lens stacks: the collar standing proud of the pedestal (colour-
             matched aluminium on the 17, mirror titanium on the Air, the
@@ -532,50 +598,63 @@ function IPhoneImpl({
           overlay={
             <>
             {renderStatusBar(statusBar, statusBarPlacement)}
-            <div
-              aria-hidden
-              data-mockup-cutout=""
-              style={{
-                position: 'absolute',
-                // the island hugs the panel's physical top - the left edge in landscape
-                ...(landscape
-                  ? {
-                      left: px(island.offsetY - island.height / 2),
-                      top: '50%',
-                      transform: 'translateY(-50%)',
-                      width: px(island.height),
-                      height: px(island.width),
-                      flexDirection: 'column' as const,
-                    }
-                  : {
-                      top: px(island.offsetY - island.height / 2),
-                      left: '50%',
-                      transform: 'translateX(-50%)',
-                      width: px(island.width),
-                      height: px(island.height),
-                      flexDirection: 'row' as const,
-                    }),
-                borderRadius: px(island.height / 2),
-                background: '#020308',
-                boxShadow: '0 0 0 1px rgba(255, 255, 255, 0.04)',
-                pointerEvents: 'none',
-                zIndex: 2147483647,
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'flex-end',
-                padding: landscape ? `0 0 ${px(0.05)}px 0` : `0 ${px(0.05)}px 0 0`,
-              }}
-            >
-              <div
-                style={{
-                  width: px(0.09),
-                  height: px(0.09),
-                  borderRadius: '50%',
-                  background:
-                    'radial-gradient(circle at 38% 38%, #1b2436 0%, #05060a 55%, #000 100%)',
-                }}
+            {island.notch ? (
+              <Notch
+                width={px(island.width)}
+                height={px(island.height)}
+                radius={px(island.notch.radius)}
+                shoulder={px(island.notch.shoulder)}
+                lens={px(0.06)}
+                landscape={landscape}
               />
-            </div>
+            ) : (
+              <div
+                aria-hidden
+                data-mockup-cutout=""
+                style={{
+                  position: 'absolute',
+                  // the island hugs the panel's physical top - the left edge in landscape
+                  ...(landscape
+                    ? {
+                        left: px(island.offsetY - island.height / 2),
+                        top: '50%',
+                        transform: 'translateY(-50%)',
+                        width: px(island.height),
+                        height: px(island.width),
+                        flexDirection: 'column' as const,
+                      }
+                    : {
+                        top: px(island.offsetY - island.height / 2),
+                        left: '50%',
+                        transform: 'translateX(-50%)',
+                        width: px(island.width),
+                        height: px(island.height),
+                        flexDirection: 'row' as const,
+                      }),
+                  borderRadius: px(island.height / 2),
+                  background: '#020308',
+                  boxShadow: '0 0 0 1px rgba(255, 255, 255, 0.04)',
+                  pointerEvents: 'none',
+                  zIndex: 2147483647,
+                  display: 'flex',
+                  alignItems: 'center',
+                  // The camera is at the island's right-hand end, which laying the
+                  // phone on its left side turns to the top.
+                  justifyContent: landscape ? 'flex-start' : 'flex-end',
+                  padding: landscape ? `${px(0.05)}px 0 0 0` : `0 ${px(0.05)}px 0 0`,
+                }}
+              >
+                <div
+                  style={{
+                    width: px(0.09),
+                    height: px(0.09),
+                    borderRadius: '50%',
+                    background:
+                      'radial-gradient(circle at 38% 38%, #1b2436 0%, #05060a 55%, #000 100%)',
+                  }}
+                />
+              </div>
+            )}
             </>
           }
         >

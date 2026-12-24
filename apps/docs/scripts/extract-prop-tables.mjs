@@ -21,6 +21,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const FAMILY_OF = {
   GalaxyMockup: 'galaxy',
   IPhoneMockup: 'iphone',
+  PixelMockup: 'pixel',
   IPhoneDuoMockup: 'iphone-duo',
   FoldMockup: 'fold',
   FlipMockup: 'flip',

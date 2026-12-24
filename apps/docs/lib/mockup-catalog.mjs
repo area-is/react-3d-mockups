@@ -49,14 +49,20 @@ const device = (id, label, component, variant, shot, category, keywords) => ({
 })
 
 export const DEVICES = [
-  device('galaxy-s26', 'Galaxy S26', 'GalaxyMockup', 's26', 'device=phone&pvariant=s26&color=icyblue&ry=-24', 'Phones', [
+  device('galaxy-s26', 'Galaxy S26', 'GalaxyMockup', 's26', 'device=phone&pvariant=s26&color=skyblue&ry=-24', 'Phones', [
     'galaxy', 'samsung galaxy', 'samsung', 'samsung phone', 'android', 'android phone', 'phone', 'smartphone', 's26',
   ]),
-  device('galaxy-s26-ultra', 'Galaxy S26 Ultra', 'GalaxyMockup', 's26ultra', 'device=phone&pvariant=s26ultra&color=titaniumsilverblue&ry=-24', 'Phones', [
+  device('galaxy-s26-plus', 'Galaxy S26+', 'GalaxyMockup', 's26plus', 'device=phone&pvariant=s26plus&color=pinkgold&ry=-24', 'Phones', [
+    's26+', 's26 plus', 'galaxy plus', 'samsung phone', 'android phone', 'phone', 'smartphone', 's26plus',
+  ]),
+  device('galaxy-s26-ultra', 'Galaxy S26 Ultra', 'GalaxyMockup', 's26ultra', 'device=phone&pvariant=s26ultra&color=cobaltviolet&ry=-24', 'Phones', [
     's26 ultra', 'galaxy ultra', 'samsung phone', 'android phone', 'phone', 'smartphone', 's pen', 's26ultra',
   ]),
   device('iphone-17', 'iPhone 17', 'IPhoneMockup', '17', 'device=iphone&pvariant=17&color=mistblue&ry=-24', 'Phones', [
     'iphone', 'apple iphone', 'apple', 'ios', 'phone', 'smartphone',
+  ]),
+  device('iphone-17e', 'iPhone 17e', 'IPhoneMockup', '17e', 'device=iphone&pvariant=17e&color=softpink&ry=-24', 'Phones', [
+    'iphone e', 'iphone se', 'budget iphone', 'notch', 'ios', 'phone', 'smartphone', '17e',
   ]),
   device('iphone-17-air', 'iPhone 17 Air', 'IPhoneMockup', 'air', 'device=iphone&pvariant=air&color=skyblue&ry=-24', 'Phones', [
     'iphone air', 'ios', 'phone', 'smartphone',
@@ -72,6 +78,15 @@ export const DEVICES = [
   ]),
   device('iphone-18-pro-max', 'iPhone 18 Pro Max', 'IPhoneMockup', '18promax', 'device=iphone&pvariant=18promax&color=glacier&ry=-24', 'Phones', [
     'iphone 18 pro max', '18promax', 'ios', 'phone', 'smartphone',
+  ]),
+  device('pixel-11', 'Pixel 11', 'PixelMockup', '11', 'device=pixel&pvariant=11&color=hibiscus&ry=-24', 'Phones', [
+    'pixel', 'google pixel', 'google', 'google phone', 'android', 'android phone', 'phone', 'smartphone',
+  ]),
+  device('pixel-11-pro', 'Pixel 11 Pro', 'PixelMockup', '11pro', 'device=pixel&pvariant=11pro&color=canyon&ry=-24', 'Phones', [
+    'pixel pro', 'google phone', 'android phone', 'phone', 'smartphone', '11pro',
+  ]),
+  device('pixel-11-pro-xl', 'Pixel 11 Pro XL', 'PixelMockup', '11proxl', 'device=pixel&pvariant=11proxl&color=olive&ry=-24', 'Phones', [
+    'pixel xl', 'pixel pro xl', 'google phone', 'android phone', 'phone', 'smartphone', '11proxl',
   ]),
   device('iphone-duo', 'iPhone Duo', 'IPhoneDuoMockup', 'duo', 'device=iphoneduo&openAngle=150&color=nightsky&ry=-20', 'Foldables', [
     'iphone duo', 'iphone fold', 'foldable iphone', 'folding iphone', 'apple foldable', 'foldable', 'foldable phone', 'folding phone', 'duo', 'ios',

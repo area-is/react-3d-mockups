@@ -16,6 +16,7 @@
 import { mockupInfo, MOCKUP_KINDS, type MockupKind, type MockupPropsMap } from './metrics'
 import { GALAXY_VARIANTS } from './devices/galaxy/dimensions'
 import { IPHONE_VARIANTS } from './devices/iphone/dimensions'
+import { PIXEL_VARIANTS } from './devices/pixel/dimensions'
 import { LAPTOP_VARIANTS } from './devices/laptop/dimensions'
 import { IPAD_VARIANTS, GALAXY_TAB_VARIANTS } from './devices/tablet/dimensions'
 import { APPLE_WATCH_VARIANTS, GALAXY_WATCH_VARIANTS } from './devices/watch/dimensions'
@@ -43,6 +44,7 @@ void everyTvVariant
 export const CATALOG_AXES: { [K in MockupKind]?: Axes<K> } = {
   galaxy: { variant: keys(GALAXY_VARIANTS), orientation: ORIENTATIONS },
   iphone: { variant: keys(IPHONE_VARIANTS), orientation: ORIENTATIONS },
+  pixel: { variant: keys(PIXEL_VARIANTS), orientation: ORIENTATIONS },
   laptop: { variant: keys(LAPTOP_VARIANTS) },
   ipad: { variant: keys(IPAD_VARIANTS), orientation: ORIENTATIONS },
   galaxyTab: { variant: keys(GALAXY_TAB_VARIANTS), orientation: ORIENTATIONS },

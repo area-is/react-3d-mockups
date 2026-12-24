@@ -473,8 +473,10 @@
     font-size: 16px;
   }
 
+  /* As tall as a 16:9 picture hung across the width needs; the camera
+     distance in ambient-scenes.tsx is matched to it. */
   .ab-wall-stage {
-    height: 50vh;
+    height: 68vw;
   }
 
   .ab-card-stage {

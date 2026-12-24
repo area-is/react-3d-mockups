@@ -48,7 +48,7 @@ const DIMS: { key: keyof Size; label: string }[] = [
 
 /**
  * Carton & Co's configurator. A box is a `Spec` - style, millimetres,
- * stock, print, quantity - and the model on the left is that spec: the
+ * stock, print, quantity - and the model beside the form is that spec: the
  * sliders change real dimensions and the mockup rebuilds its geometry to
  * them, which is what "made to your millimetre" means when the mockup
  * takes millimetres.
@@ -99,8 +99,8 @@ export function Packaging() {
           <p className="pk-eyebrow">Boxes made to your millimetre</p>
           <h1>Size it. See it</h1>
           <p className="pk-lede">
-            Three box styles, three boards, any dimensions between a ring box and a wine case. The proof on the left is
-            built from your numbers, so what you see is the box that arrives.
+            Three box styles, three boards, any dimensions between a ring box and a wine case. The proof is built from
+            your numbers, so what you see is the box that arrives.
           </p>
 
           <Field label="Style">
