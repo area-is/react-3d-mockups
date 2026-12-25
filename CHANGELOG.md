@@ -7,6 +7,8 @@ breaking change can ship in a minor release, and is always listed under
 
 ## Unreleased
 
+## 0.3.0 - 2026-12-25
+
 ### Added
 
 - **The Google Pixel 11 line (`PixelMockup`, `<Pixel>`).** The library's first
