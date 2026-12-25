@@ -4,7 +4,7 @@ import type { CSSProperties, ReactNode } from 'react'
 import { useSurfaceOptional } from 'react-3d-mockups'
 import { damier, gyre, halftone, ortho } from 'tabbied/patterns'
 import { FONT, Pattern } from './swiss-art'
-import { Photo, SERIF } from './label-art'
+import { Photo } from './label-art'
 import { asset } from '@/lib/base-path.mjs'
 
 /**
@@ -238,265 +238,300 @@ export function SampleWebsite() {
 }
 
 /* ------------------------------------------------------------------ */
-/*  Galaxy Z Fold                                                      */
+/*  The Meridian, on the foldables                                     */
 /* ------------------------------------------------------------------ */
 
-const NEWS_INK = '#161616'
-const NEWS_PAPER = '#f7f5f0'
-const NEWS_MUTED = '#5e5b55'
-const NEWS_RED = '#b3261e'
+/**
+ * Two inks. Each half of the paper is printed in one on a ground of the
+ * other, so the spread inverts at the crease.
+ */
+const DAY = '#ffcb2e'
+const NIGHT = '#12163a'
+
+type Half = 'day' | 'night'
+
+const HALVES: Record<Half, { ground: string; ink: string; text: string; quiet: string; rule: string; sky: string }> = {
+  day: { ground: DAY, ink: NIGHT, text: NIGHT, quiet: '#4a4433', rule: 'rgba(18, 22, 58, 0.28)', sky: '#f3b50c' },
+  night: { ground: NIGHT, ink: DAY, text: '#f3f2fb', quiet: '#b4b8dc', rule: 'rgba(180, 184, 220, 0.3)', sky: '#252c66' },
+}
+
+/**
+ * The longitude the sun is setting on as this edition goes out, 13:41 UTC in
+ * mid-September. It is where the crease falls: the half of the world west of it is in daylight.
+ */
+const SUNSET = 63.5
 
 interface Story {
-  kicker: string
+  /** Degrees east; west is negative. Its place in the paper follows from this. */
+  longitude: number
+  time: string
   title: string
-  standfirst: string
-  byline: string
-  photo: string
+  standfirst?: string
+  photo?: string
   position?: string
 }
 
-const SECOND: Story[] = [
-  {
-    kicker: 'Environment',
-    title: 'Volunteers return four hundred rescued turtles to the surf',
-    standfirst: 'After a cold snap stranded them along the cape, the last of the rehabilitated ridleys went back into the Atlantic at first light.',
-    byline: 'Priya Desai',
-    photo: asset('/art/news-turtle.webp'),
-    position: '50% 60%',
-  },
-  {
-    kicker: 'Culture',
-    title: 'After thirty years, the Aldous Quartet plays its last residency',
-    standfirst: 'The ensemble that turned a shipyard hall into a concert venue bows out with the complete Beethoven cycle.',
-    byline: 'Tomas Brandt',
-    photo: asset('/art/news-quartet.webp'),
-  },
-  {
-    kicker: 'Sport',
-    title: 'Breakaway holds on the final climb as Marchetti takes the stage',
-    standfirst: 'The 24-year-old survived a late chase to win alone on the Col de Vars and move into third overall.',
-    byline: 'Leila Haddad',
-    photo: asset('/art/news-cycling.webp'),
-  },
-]
-
-const MOST_READ = [
-  'Why the city’s rents fell for the first time in nine years',
-  'The quiet return of the neighbourhood bakery',
-  'Opinion: A tram is a promise kept, and that is rarer than it should be',
-  'Weekend weather: the last warm days of the year',
-]
-
-/** A hairline in the paper's ink, at the weights a broadsheet uses. */
-const rule = (weight = 1): CSSProperties => ({ borderTop: `${weight}px solid ${NEWS_INK}` })
-
-function Kicker({ children }: { children: ReactNode }) {
-  return (
-    <div style={{ fontSize: 10.5, fontWeight: 700, color: NEWS_RED, letterSpacing: '-0.01em' }}>{children}</div>
-  )
+const TRAM: Story = {
+  longitude: -75,
+  time: '9:41 am',
+  title: 'Twelve years on, the tram is here',
+  standfirst: 'The Green Line carried 41,000 people on its first morning, twice what the city had planned for. Rides are free until October.',
+  photo: asset('/art/news-lead.webp'),
+  position: '50% 62%',
 }
 
-const SECTIONS = ['World', 'Politics', 'Business', 'Science', 'Culture', 'Sport', 'Opinion', 'Puzzles']
+const CYCLING: Story = {
+  longitude: 7,
+  time: '3:41 pm',
+  title: 'Five riders break clear on the Col de Vars',
+  standfirst: 'Marchetti leads them over the top with 18\u00a0km left.',
+  photo: asset('/art/news-cycling.webp'),
+  position: '78% 50%',
+}
+
+const TURTLES: Story = {
+  longitude: 73,
+  time: '7:11 pm',
+  title: 'The last rescued turtles make the evening tide',
+  standfirst: 'Volunteers on the Konkan coast walked them down at sunset.',
+  photo: asset('/art/news-turtle.webp'),
+  position: '50% 100%',
+}
+
+const QUARTET: Story = {
+  longitude: 140,
+  time: '10:41 pm',
+  title: 'A third encore for the Aldous Quartet',
+  standfirst: 'It was meant to be the last concert after thirty years. Nobody has left.',
+  photo: asset('/art/news-quartet.webp'),
+  // Below the windows: it is late in Tokyo, and the photograph has sun in them.
+  position: '50% 54%',
+}
+
+const LATE: Story[] = [
+  { longitude: 175, time: '1:41 am', title: 'Auckland’s bakers are already in Wednesday' },
+  { longitude: -155, time: '3:41 am', title: 'Mauna Kea counts a comet’s second tail' },
+]
+
+const meridian = (longitude: number) => `${Math.abs(longitude)}° ${longitude < 0 ? 'W' : 'E'}`
+
+/**
+ * Degrees past sunset, -180 to 180. Half the world is always in daylight, so
+ * each half of the paper is exactly half of it, and this places a story on one.
+ */
+const pastSunset = (longitude: number) => ((((longitude - SUNSET + 180) % 360) + 360) % 360) - 180
 
 /** Below this width (CSS px) the paper is a phone's: one column, not two pages. */
 const TWO_PAGES = 560
+/** Below this height an open display drops the small photographs and the late stories. */
+const TALL = 850
 
 /**
- * The morning paper on the Fold. Open, it is two pages: masthead and section
- * bar across both, the lead story with its photograph on the left page, three
- * shorter pieces with thumbnails, the most-read list and the markets on the
- * right, with a gutter down the middle so the crease falls between the pages
- * the way it does in a folded newspaper. Shut, the same paper is on the cover
- * display, a phone's width, so it is laid out the way the paper's app lays it
- * out on a phone: one column, the section bar running off the edge to scroll.
+ * The Meridian, a newspaper that goes to press once, everywhere at once.
+ *
+ * Open, the crease is the line the sun is setting on. The left page is the
+ * half of the world in daylight and the right page the half in the dark, in
+ * the same two inks swapped over, and the masthead breaks across it four
+ * letters a side. Below that is the sun's height at every longitude, crossing
+ * the horizon at the crease, and the stories run from west to east.
+ * Shut, it is one column on the cover display, and night falls part way down.
  */
 export function Newspaper() {
   // Off a device (the docs render it flat too) there is no surface: two pages.
-  const pages = (useSurfaceOptional()?.width ?? Infinity) >= TWO_PAGES
+  const surface = useSurfaceOptional()
+  const pages = (surface?.width ?? Infinity) >= TWO_PAGES
+  const tall = (surface?.height ?? Infinity) >= TALL
+  const night = [TURTLES, QUARTET, ...(tall ? LATE : [])]
   return (
     <div
       style={{
+        // Sizes are in cqw and cqh, against this box.
+        containerType: 'size',
         width: '100%',
         height: '100%',
-        boxSizing: 'border-box',
-        background: NEWS_PAPER,
-        color: NEWS_INK,
+        // Behind the status bar, which has one ink for its whole width.
+        background: DAY,
         fontFamily: FONT,
-        display: 'flex',
-        flexDirection: 'column',
-        padding: pages ? '54px 28px 22px' : '0 18px 16px',
-        // The Fold draws One UI's bar over the top of each display; this
-        // clears the band it actually occupies rather than a number tuned to
-        // one variant. `0px` off a device, where this also renders.
-        paddingTop: `calc(var(--mockup-safe-area-top, 0px) + ${pages ? 18 : 10}px)`,
+        fontVariantNumeric: 'tabular-nums',
         overflow: 'hidden',
         userSelect: 'none',
       }}
     >
-      <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, fontSize: 10.5, letterSpacing: 0, color: NEWS_MUTED, whiteSpace: 'nowrap' }}>
-        <span>{pages ? 'Tuesday, September 15, 2026 · Morning edition' : 'Tuesday, September 15'}</span>
-        <span>{pages ? 'Partly sunny · 68° / 54° · Sign in' : '68° / 54°'}</span>
-      </div>
-      <div style={{ ...rule(2), borderBottom: `1px solid ${NEWS_INK}`, marginTop: 8, padding: pages ? '10px 0 9px' : '8px 0 7px', textAlign: 'center' }}>
-        <div style={{ fontFamily: SERIF, fontSize: pages ? 58 : 40, lineHeight: 1, letterSpacing: '-0.01em', whiteSpace: 'nowrap' }}>
-          The Meridian
-        </div>
-      </div>
       <div
         style={{
-          display: 'flex',
-          justifyContent: pages ? 'space-between' : 'flex-start',
-          gap: pages ? 0 : 16,
-          padding: '8px 2px',
-          borderBottom: `1px solid ${NEWS_INK}`,
-          fontSize: 11.5,
-          fontWeight: 600,
-          letterSpacing: '-0.01em',
-          whiteSpace: 'nowrap',
-          overflow: 'hidden',
-          // On a phone the bar is wider than the screen and scrolls; the fade
-          // says there is more of it.
-          ...(pages ? {} : { maskImage: 'linear-gradient(90deg, #000 82%, transparent)' }),
+          boxSizing: 'border-box',
+          width: '100%',
+          height: '100%',
+          // The band the system's bar occupies. `0px` off a device.
+          paddingTop: 'var(--mockup-safe-area-top, 0px)',
+          display: 'grid',
+          gridTemplateColumns: pages ? 'minmax(0, 1fr) minmax(0, 1fr)' : 'minmax(0, 1fr)',
+          gridTemplateRows: pages ? 'minmax(0, 1fr)' : 'minmax(0, 1fr) auto',
         }}
       >
-        {SECTIONS.map((section) => (
-          <span key={section} style={{ flex: 'none', ...(section === 'World' ? { color: NEWS_RED } : {}) }}>
-            {section}
-          </span>
-        ))}
+        {pages ? (
+          <>
+            <Page half="day">
+              <Masthead half="day" />
+              <Sun half="day" stories={[TRAM, CYCLING]} />
+              <Lead story={TRAM} half="day" />
+              <Brief story={CYCLING} half="day" thumb={tall} />
+            </Page>
+            <Page half="night">
+              <Masthead half="night" />
+              <Sun half="night" stories={night} />
+              <Brief story={TURTLES} half="night" thumb={tall} first />
+              <Lead story={QUARTET} half="night" />
+              {tall && (
+                <div style={{ flex: 'none', display: 'grid', gridTemplateColumns: '1fr 1fr', columnGap: 18, margin: `0 ${MARGIN}px` }}>
+                  {LATE.map((story) => (
+                    <Brief key={story.title} story={story} half="night" margin={0} />
+                  ))}
+                </div>
+              )}
+            </Page>
+          </>
+        ) : (
+          <>
+            <Page half="day">
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr' }}>
+                <Masthead half="day" pages={false} />
+                <Masthead half="night" pages={false} />
+              </div>
+              <Lead story={TRAM} half="day" />
+            </Page>
+            <Page half="night">
+              <Brief story={TURTLES} half="night" thumb first />
+              <Brief story={QUARTET} half="night" />
+            </Page>
+          </>
+        )}
       </div>
+    </div>
+  )
+}
 
-      {pages ? (
-        /* One row, pinned to the page: the lead's body runs off the foot of
-           the page the way a jump story does, rather than pushing the row
-           taller than the screen and the markets strip off it. */
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gridTemplateRows: 'minmax(0, 1fr)', columnGap: 46, flex: 1, minHeight: 0, paddingTop: 16 }}>
-          {/* the left page: the lead */}
-          <div style={{ minWidth: 0, minHeight: 0, overflow: 'hidden' }}>
-            <Lead columns={2} />
-          </div>
-          {/* the right page: the shorts, the list, the markets */}
-          <div style={{ minWidth: 0, minHeight: 0, display: 'flex', flexDirection: 'column' }}>
-            <Shorts thumb={120} />
-            <MostRead />
-            <Markets />
-          </div>
+/** Clear space either side of a page's text. */
+const MARGIN = 20
+
+function Page({ half, children }: { half: Half; children: ReactNode }) {
+  const { ground, text } = HALVES[half]
+  return (
+    <div style={{ background: ground, color: text, minWidth: 0, minHeight: 0, overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
+      {children}
+    </div>
+  )
+}
+
+/**
+ * Half of the name, set hard against the crease: "Meri" and "dian" are the
+ * same width to within a few units, so the word straddles it evenly. The
+ * article and the date sit in the space over the short letters.
+ */
+function Masthead({ half, pages = true }: { half: Half; pages?: boolean }) {
+  const day = half === 'day'
+  // On one page the whole name is on the day's ground, so in one ink.
+  const ink = pages ? HALVES[half].ink : NIGHT
+  return (
+    <div style={{ flex: 'none', display: 'flex', justifyContent: day ? 'flex-end' : 'flex-start', color: ink, whiteSpace: 'nowrap' }}>
+      <div style={{ position: 'relative', fontSize: `min(${pages ? 25.1 : 24}cqw, 25cqh)`, fontWeight: 800, lineHeight: 0.92, letterSpacing: '-0.055em', padding: day ? '0 0.015em 0 0' : '0 0 0 0.015em' }}>
+        {day ? 'Meri' : 'dian'}
+        <div style={{ position: 'absolute', top: '0.5em', left: day ? '5.95em' : '5.7em', fontSize: '0.15em', fontWeight: 650, lineHeight: 1, letterSpacing: '-0.035em' }}>
+          {day ? 'The' : 'Tue Sep 15'}
         </div>
-      ) : (
-        /* One column, running off the foot of the screen the way a feed does. */
-        <div style={{ flex: 1, minHeight: 0, overflow: 'hidden', paddingTop: 14 }}>
-          <Lead columns={1} />
-          <div style={{ ...rule(1), marginTop: 14, paddingTop: 12 }}>
-            <Shorts thumb={92} />
+      </div>
+    </div>
+  )
+}
+
+/**
+ * The sun's height above the horizon at each of a page's 180 degrees, with
+ * the page's stories on it: a hump by day, standing on whatever comes
+ * next, and by night a trough hung from the same line across the crease.
+ */
+function Sun({ half, stories }: { half: Half; stories: Story[] }) {
+  const { ink, quiet, sky } = HALVES[half]
+  const day = half === 'day'
+  const height = 'min(8cqh, 64px)'
+  // Percent of the way from the horizon to the box's far edge.
+  const lift = (along: number) => 94 * Math.sin(Math.PI * along)
+  const y = (along: number) => (day ? 100 - lift(along) : lift(along))
+  const curve = Array.from({ length: 61 }, (_, i) => `${i * 3} ${y(i / 60).toFixed(2)}`).join('L')
+  return (
+    <div style={{ flex: 'none', position: 'relative', height, ...(day ? {} : { marginTop: height }) }}>
+      <svg viewBox="0 0 180 100" preserveAspectRatio="none" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', overflow: 'visible' }}>
+        <path d={`M${curve}`} fill={sky} stroke={ink} strokeWidth={1.5} vectorEffect="non-scaling-stroke" />
+      </svg>
+      {stories.map(({ longitude }) => {
+        const along = ((pastSunset(longitude) + 180) % 180) / 180
+        return (
+          <div key={longitude} style={{ position: 'absolute', left: `${along * 100}%`, top: `${y(along)}%`, width: 0, height: 0 }}>
+            <div style={{ position: 'absolute', width: 10, height: 10, left: -5, top: -5, borderRadius: '50%', background: ink }} />
+            <div style={{ position: 'absolute', left: 0, [day ? 'top' : 'bottom']: 10, transform: 'translateX(-50%)', fontSize: 12, fontWeight: 600, lineHeight: 1, letterSpacing: '-0.01em', color: quiet, whiteSpace: 'nowrap' }}>
+              {meridian(longitude)}
+            </div>
           </div>
+        )
+      })}
+    </div>
+  )
+}
+
+/** Where a story is, and what time it is there. */
+function Dateline({ story, half }: { story: Story; half: Half }) {
+  const { ink, quiet } = HALVES[half]
+  return (
+    <div style={{ display: 'flex', gap: 8, fontSize: 13, lineHeight: 1, letterSpacing: '-0.01em', whiteSpace: 'nowrap' }}>
+      <span style={{ fontWeight: 700, color: ink }}>{meridian(story.longitude)}</span>
+      <span style={{ color: quiet }}>{story.time}</span>
+    </div>
+  )
+}
+
+/** The page's main story. Its photograph takes whatever height is left over. */
+function Lead({ story, half }: { story: Story; half: Half }) {
+  return (
+    <div style={{ flex: '1 1 0', minHeight: 0, display: 'flex', flexDirection: 'column' }}>
+      <div style={{ flex: '1 1 0', minHeight: 0 }}>
+        <Photo src={story.photo!} position={story.position} />
+      </div>
+      <div style={{ flex: 'none', padding: `14px ${MARGIN}px 16px` }}>
+        <Dateline story={story} half={half} />
+        <div style={{ fontWeight: 700, fontSize: half === 'day' ? 34 : 26, lineHeight: 1.04, letterSpacing: '-0.035em', margin: '9px 0 0', textWrap: 'balance' }}>{story.title}</div>
+        <div style={{ fontSize: 14, lineHeight: 1.4, letterSpacing: '-0.01em', margin: '8px 0 0', color: HALVES[half].quiet, textWrap: 'pretty' }}>{story.standfirst}</div>
+      </div>
+    </div>
+  )
+}
+
+/** A shorter story: a line or two, with a photograph if there is room for one. */
+function Brief({
+  story,
+  half,
+  thumb = false,
+  first = false,
+  margin = MARGIN,
+}: {
+  story: Story
+  half: Half
+  thumb?: boolean
+  /** Straight under the masthead or a change of ground, which already divides it. */
+  first?: boolean
+  margin?: number
+}) {
+  const { rule, quiet } = HALVES[half]
+  return (
+    <div style={{ flex: 'none', display: 'flex', gap: 14, margin: `0 ${margin}px`, padding: '13px 0 16px', borderTop: first ? undefined : `1px solid ${rule}` }}>
+      <div style={{ flex: 1, minWidth: 0 }}>
+        <Dateline story={story} half={half} />
+        <div style={{ fontWeight: 650, fontSize: 19, lineHeight: 1.14, letterSpacing: '-0.025em', marginTop: 7, textWrap: 'balance' }}>{story.title}</div>
+        {thumb && story.standfirst && <div style={{ fontSize: 13, lineHeight: 1.4, letterSpacing: '-0.01em', marginTop: 6, color: quiet }}>{story.standfirst}</div>}
+      </div>
+      {thumb && story.photo && (
+        <div style={{ flex: 'none', width: 104, height: 104 }}>
+          <Photo src={story.photo} position={story.position} />
         </div>
       )}
-    </div>
-  )
-}
-
-/** The lead: photograph, headline, standfirst, and the body in `columns` columns. */
-function Lead({ columns }: { columns: 1 | 2 }) {
-  const wide = columns === 2
-  return (
-    <>
-      <div style={{ height: wide ? 222 : 196, overflow: 'hidden' }}>
-        <Photo src={asset('/art/news-lead.webp')} position="50% 45%" />
-      </div>
-      <div style={{ fontSize: 10.5, lineHeight: 1.35, color: NEWS_MUTED, marginTop: 6 }}>
-        The first eastbound tram crosses Founders Bridge at 6:12 a.m. Photograph: Ana Ferreira for The Meridian
-      </div>
-      <div style={{ marginTop: 14 }}>
-        <Kicker>Transit</Kicker>
-      </div>
-      <div style={{ fontFamily: SERIF, fontWeight: 400, fontSize: wide ? 33 : 27, lineHeight: 1.08, letterSpacing: '-0.012em', margin: '6px 0 10px', color: NEWS_INK }}>
-        City&rsquo;s first light-rail line opens to dawn crowds and a decade of promises
-      </div>
-      <p style={{ fontFamily: SERIF, fontSize: wide ? 14.5 : 15, lineHeight: 1.4, color: '#33312c', margin: '0 0 9px' }}>
-        Twelve years after the referendum, the Green Line carried 41,000 riders on its first morning. The
-        second phase breaks ground in spring.
-      </p>
-      <div style={{ fontSize: 11, color: NEWS_MUTED, marginBottom: 10 }}>
-        By <strong style={{ color: NEWS_INK, fontWeight: 600 }}>Marcus Ellery</strong> · 7 min read
-      </div>
-      <div style={{ columnCount: columns, columnGap: 16, fontSize: wide ? 11.5 : 13, lineHeight: 1.5, textAlign: 'justify', hyphens: 'auto' }}>
-        <p style={{ margin: 0 }}>
-          <span style={{ fontFamily: SERIF, fontSize: wide ? 34 : 38, float: 'left', lineHeight: 0.8, paddingRight: 6, paddingTop: 4 }}>T</span>
-          he first eastbound tram left Founders Bridge at 6:12 a.m. with every seat taken and a small crowd
-          applauding from the platform, and by the time the morning rush had thinned the transit authority
-          was reporting ridership at roughly double its opening-day forecast.
-        </p>
-        <p style={{ margin: '8px 0 0' }}>
-          The 14-kilometre line, approved by voters in 2014 and delayed twice by funding disputes, links the
-          university district with the riverfront and the regional rail hub. Trains run every six minutes at
-          peak and every twelve off-peak, and the first month of fares has been waived.
-        </p>
-        <p style={{ margin: '8px 0 0' }}>
-          &ldquo;It is not a monument, it is a timetable,&rdquo; said transit director Hana Okafor, who rode
-          the first service. &ldquo;Judge it in a year, when it is just how people get to work.&rdquo; A second
-          phase north to the hospital campus is due to start construction in April.
-        </p>
-      </div>
-    </>
-  )
-}
-
-/** The three shorter pieces, each with a `thumb`-px-wide photograph. */
-function Shorts({ thumb }: { thumb: number }) {
-  return (
-    <>
-      {SECOND.map((story) => (
-        <div
-          key={story.title}
-          style={{ display: 'grid', gridTemplateColumns: `1fr ${thumb}px`, gap: 14, paddingBottom: 10, marginBottom: 10, borderBottom: '1px solid #d6d1c6' }}
-        >
-          <div style={{ minWidth: 0 }}>
-            <Kicker>{story.kicker}</Kicker>
-            <div style={{ fontFamily: SERIF, fontWeight: 400, fontSize: 18, lineHeight: 1.15, letterSpacing: '-0.01em', margin: '4px 0 5px', color: NEWS_INK }}>
-              {story.title}
-            </div>
-            <p style={{ margin: 0, fontSize: 11, lineHeight: 1.38, color: '#33312c' }}>{story.standfirst}</p>
-            <div style={{ fontSize: 10.5, color: NEWS_MUTED, marginTop: 5 }}>By {story.byline}</div>
-          </div>
-          <div style={{ height: Math.round(thumb * 0.78), overflow: 'hidden' }}>
-            <Photo src={story.photo} position={story.position} />
-          </div>
-        </div>
-      ))}
-    </>
-  )
-}
-
-function MostRead() {
-  return (
-    <div>
-      <div style={{ ...rule(2), paddingTop: 8, fontSize: 11, fontWeight: 700, letterSpacing: '-0.01em' }}>Most read</div>
-      <ol style={{ margin: '6px 0 0', padding: 0, listStyle: 'none', display: 'grid', gap: 5 }}>
-        {MOST_READ.map((item, i) => (
-          <li key={item} style={{ display: 'flex', gap: 10, fontSize: 12, lineHeight: 1.3 }}>
-            <span style={{ fontFamily: SERIF, fontSize: 18, lineHeight: 1, color: NEWS_RED, flex: 'none', width: 14 }}>{i + 1}</span>
-            <span style={{ fontFamily: SERIF }}>{item}</span>
-          </li>
-        ))}
-      </ol>
-    </div>
-  )
-}
-
-function Markets() {
-  return (
-    <div style={{ marginTop: 'auto', ...rule(1), paddingTop: 7, display: 'flex', justifyContent: 'space-between', fontSize: 10.5, letterSpacing: '0.02em' }}>
-      <span>
-        S&amp;P 500 <strong style={{ color: '#1a7f4b' }}>+0.4%</strong>
-      </span>
-      <span>
-        Nasdaq <strong style={{ color: '#1a7f4b' }}>+0.7%</strong>
-      </span>
-      <span>10-yr 4.02%</span>
-      <span>EUR/USD 1.09</span>
-      <span>
-        Brent <strong style={{ color: NEWS_RED }}>−1.1%</strong>
-      </span>
     </div>
   )
 }
