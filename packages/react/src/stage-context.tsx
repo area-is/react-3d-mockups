@@ -1,5 +1,5 @@
 import * as React from 'react'
-import type { DelayCapture } from './core'
+import type { DelayCapture, SurfaceFinish } from './core'
 
 /**
  * Whether the live screens are part of the page's accessibility tree.
@@ -27,6 +27,8 @@ export interface StageSettings {
   orbitControls?: boolean
   /** EXPERIMENTAL: whether a drag that starts on a screen taking input turns the model (`screenDrag`). */
   screenDrag?: boolean
+  /** Overrides how every surface takes the light (`surfaceFinish`); each model's own finish otherwise. */
+  surfaceFinish?: SurfaceFinish
 }
 
 /**

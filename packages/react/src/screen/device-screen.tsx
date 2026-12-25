@@ -14,6 +14,7 @@ import {
   screenRasterScale,
   screenSurfaceStyle,
   type ScreenRadius,
+  type SurfaceFinish,
 } from '../core'
 import { SurfaceProvider } from './use-surface'
 import { ScreenPortal } from './screen-portal'
@@ -233,6 +234,14 @@ export interface DeviceScreenProps {
    * bar and only a layout knows which it is.
    */
   safeAreaTop?: number
+  /**
+   * How this surface takes the studio's light: what the model is made of.
+   * `'none'` for a surface the model already lights itself, behind a pane of
+   * its own.
+   */
+  finish?: SurfaceFinish
+  /** The slot's own `surfaceFinish`, from `resolveSurface`; wins over `finish` and the stage's. */
+  surfaceFinish?: SurfaceFinish
   /** EXPERIMENTAL: the slot's own `screenDrag`, from `resolveSurface`. */
   screenDrag?: boolean
   children?: React.ReactNode
@@ -285,6 +294,8 @@ function BridgedScreen({
   overlay,
   safeAreaTop = 0,
   surface: reported,
+  finish = 'none',
+  surfaceFinish,
   screenDrag,
   children,
 }: DeviceScreenProps) {
@@ -583,6 +594,7 @@ function BridgedScreen({
           pointerEvents={screenInput ? 'auto' : 'none'}
           input={screenInput}
           dragToRotate={dragToRotate}
+          finish={surfaceFinish ?? stage.surfaceFinish ?? finish}
         >
         <style href={SCREEN_LAYER_STYLE_HREF} precedence="default">
           {SCREEN_LAYER_CSS}

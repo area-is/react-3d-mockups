@@ -10,6 +10,7 @@ import {
 } from '../../core'
 import { DeviceScreen } from '../../screen/device-screen'
 import { collectSlots, createSlots, resolveSurface, type SlotProps, type SurfaceProps } from '../../slots'
+import { StudioMaterial } from '../../studio-material'
 
 type GroupProps = ThreeElements['group']
 
@@ -82,7 +83,7 @@ function StorefrontImpl({
   // Shop glass reflects the street: a lighter blue-gray with strong env
   // reflections, instead of a pitch-black hole in the façade.
   const glassMaterial = (
-    <meshPhysicalMaterial
+    <StudioMaterial
       color={windowColor}
       metalness={0.48}
       roughness={0.05}
@@ -254,6 +255,7 @@ function StorefrontImpl({
         ))}
         {signSlot != null && (
           <DeviceScreen
+            finish="satin"
             {...resolveSurface(signSlot, surfaceDefaults)}
             width={signWidth}
             height={sign.height}
@@ -266,6 +268,7 @@ function StorefrontImpl({
         {/* live center pane between the two mullions */}
         {windowSlot != null && (
           <DeviceScreen
+            finish="satin"
             {...resolveSurface(windowSlot, { ...surfaceDefaults, resolution: paneResolution.side })}
             width={elevationPaneWidth(faceLen)}
             height={paneH}
@@ -474,6 +477,7 @@ function StorefrontImpl({
 
       {/* front fascia sign */}
       <DeviceScreen
+        finish="glass"
         {...resolveSurface(regions.fascia, surfaceDefaults)}
         width={sign.width}
         height={sign.height}
@@ -486,6 +490,7 @@ function StorefrontImpl({
       {/* the two front display bays, live either side of the mullion */}
       {regions.frontLeft != null && (
         <DeviceScreen
+          finish="glass"
           {...resolveSurface(regions.frontLeft, { ...surfaceDefaults, resolution: paneResolution.frontLeft })}
           width={bayL.x1 - bayL.x0}
           height={paneH}
@@ -497,6 +502,7 @@ function StorefrontImpl({
       )}
       {regions.frontRight != null && (
         <DeviceScreen
+          finish="glass"
           {...resolveSurface(regions.frontRight, { ...surfaceDefaults, resolution: paneResolution.frontRight })}
           width={bayR.x1 - bayR.x0}
           height={paneH}
@@ -509,6 +515,7 @@ function StorefrontImpl({
       {/* the glazed door leaf, live above its kick rail */}
       {regions.door != null && (
         <DeviceScreen
+          finish="glass"
           {...resolveSurface(regions.door, { ...surfaceDefaults, resolution: paneResolution.door })}
           width={door.width}
           height={door.height}

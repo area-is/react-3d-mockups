@@ -91,6 +91,15 @@ They overlap less than they look:
   file and line. A block that must not compile opts out with `nocheck` in its
   fence.
 
+## Materials
+
+- Set `envMapIntensity` on `<StudioMaterial>`, never on `<meshPhysicalMaterial>`.
+  three ignores a plain material's value when the light comes from
+  `scene.environment`, which is how the studio lights everything. A test
+  enforces it.
+- Give every `<DeviceScreen>` a `finish`: how the real surface takes light. It
+  lights the content, which three cannot reach. See `core/screen/finish.ts`.
+
 ## Deprecating and removing a device
 
 Every device variant has a row in `DEVICE_LINEUP`

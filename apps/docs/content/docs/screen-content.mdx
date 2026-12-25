@@ -408,6 +408,42 @@ color.
 </IPadMockup>
 ```
 
+## Surface finish
+
+Your content is DOM behind the canvas, so three.js cannot light it. The mockup
+does it instead: the light the studio puts on each surface is drawn over your
+content, with the reflection of the softboxes and, on a print, the shading
+that makes the side of a box a little darker than its front.
+
+Each model picks the finish its real surface has, so there is nothing to set:
+
+| `surfaceFinish` | Looks like | Used by |
+| --- | --- | --- |
+| `'glass'` | A lit display behind coated glass. Clear reflections, never shaded. | Phones, tablets, laptops, watches, monitors, TVs, lit posters, shop windows |
+| `'antiglare'` | A lit display behind etched glass. The same reflection as a soft haze. | `<TVMockup variant="frame">`, the shelter's arrivals board |
+| `'gloss'` | Laminate or vinyl. Shaded, with clear highlights. | Bus and van wraps, ID cards, glossy magazines, gloss credit cards |
+| `'satin'` | Coated board. Shaded, with a soft sheen. | Boxes, cartons, books, record sleeves, billboards |
+| `'matte'` | Uncoated paper and kraft. Shaded, with almost no sheen. | Business and greeting cards, brochures, bags, mailers, magazines, roll-ups |
+| `'none'` | No light at all. Your colours, exactly. | `experimentalScreenInput` screens |
+
+Set it on a mockup or a [`MockupCanvas`](/docs/api/mockup-canvas) to override
+every surface, or on a slot to override one. This is a matte box with a
+glossy label on the front:
+
+```tsx
+<ProductBoxMockup surfaceFinish="matte">
+  <ProductBoxMockup.Front surfaceFinish="gloss">
+    <Label />
+  </ProductBoxMockup.Front>
+</ProductBoxMockup>
+```
+
+Use `surfaceFinish="none"` when a colour has to match to the hex value, for
+example in a screenshot that sits next to the same colour on the page.
+
+A display never gets darker than your content, and a print never by more than
+half. A print facing the default camera shows at 97% of its CSS colour.
+
 ## Touch behavior
 
 On touch devices the mockup never traps page scrolling: vertical swipes over

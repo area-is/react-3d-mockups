@@ -228,6 +228,7 @@ function MailerBoxImpl({
       {/* live top panel - the seam and tape ride over the print */}
       {regions.top != null && (
         <DeviceScreen
+          finish="matte"
           {...shared}
           {...resolveSurface(regions.top, panelDefaults)}
           width={face.width}
@@ -243,6 +244,7 @@ function MailerBoxImpl({
       {/* live front (long) panel */}
       {regions.front != null && (
         <DeviceScreen
+          finish="matte"
           {...shared}
           {...resolveSurface(regions.front, panelDefaults)}
           width={face.width}
@@ -256,6 +258,7 @@ function MailerBoxImpl({
       {/* live back (long) panel */}
       {regions.back != null && (
         <DeviceScreen
+          finish="matte"
           {...shared}
           {...resolveSurface(regions.back, panelDefaults)}
           width={face.width}
@@ -270,6 +273,7 @@ function MailerBoxImpl({
       {/* live bottom panel */}
       {regions.bottom != null && (
         <DeviceScreen
+          finish="matte"
           {...shared}
           {...resolveSurface(regions.bottom, panelDefaults)}
           width={face.width}
@@ -284,6 +288,7 @@ function MailerBoxImpl({
       {/* live end panels - the wrapped tape rides over them */}
       {regions.right != null && (
         <DeviceScreen
+          finish="matte"
           {...shared}
           {...resolveSurface(regions.right, endDefaults)}
           width={face.depth}
@@ -297,6 +302,7 @@ function MailerBoxImpl({
       )}
       {regions.left != null && (
         <DeviceScreen
+          finish="matte"
           {...shared}
           {...resolveSurface(regions.left, endDefaults)}
           width={face.depth}

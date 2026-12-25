@@ -14,6 +14,7 @@ import {
 import { DeviceScreen, SCREEN_MASK_INSET } from '../../screen/device-screen'
 import { collectSlots, createSlots, resolveSurface, type SurfaceProps } from '../../slots'
 import { RoadWheel, WheelArchFlare } from '../road-wheel'
+import { StudioMaterial } from '../../studio-material'
 
 type GroupProps = ThreeElements['group']
 
@@ -854,7 +855,7 @@ function VanImpl({
   // Automotive laminate: a near-black dielectric with a mirror-smooth
   // surface, so the studio panels read as reflections instead of grey plastic.
   const glassMaterial = (
-    <meshPhysicalMaterial
+    <StudioMaterial
       color="#080c13"
       metalness={0}
       roughness={0.05}
@@ -889,12 +890,12 @@ function VanImpl({
     <group {...groupProps}>
       {/* painted shell */}
       <mesh geometry={shellGeometry}>
-        <meshPhysicalMaterial {...paint} />
+        <StudioMaterial {...paint} />
       </mesh>
 
       {/* crowned box roof, fading into the flat cab roof (see `roofCrown`) */}
       <mesh geometry={roofGeometry}>
-        <meshPhysicalMaterial {...paint} roughness={0.5} />
+        <StudioMaterial {...paint} roughness={0.5} />
       </mesh>
       {/* roof vent over the cargo bay, and the stub antenna on the cab roof */}
       <RoundedBox args={[0.36, 0.05, 0.36]} radius={0.015} smoothness={2} bevelSegments={2} position={[-1.9, roofTop(-1.9, 0) + 0.02, 0]}>
@@ -1006,13 +1007,13 @@ function VanImpl({
           <group key={s}>
             <mesh position={[(profile.tailX + 0.07 + 1.28) / 2, profile.roofY - 0.03, railZ]}>
               <boxGeometry args={[1.28 - (profile.tailX + 0.07), 0.06, railDepth]} />
-              <meshPhysicalMaterial {...alu} />
+              <StudioMaterial {...alu} />
             </mesh>
             {railSpans.map(([x0, x1]) => (
               <React.Fragment key={x0}>
                 <mesh position={[(x0 + x1) / 2, rockerY + 0.03, railZ]}>
                   <boxGeometry args={[x1 - x0, 0.06, railDepth]} />
-                  <meshPhysicalMaterial {...alu} />
+                  <StudioMaterial {...alu} />
                 </mesh>
                 <mesh position={[(x0 + x1) / 2, -0.5, z + s * ((WRAP_LIFT + 0.02) / 2)]}>
                   <boxGeometry args={[x1 - x0, 0.05, WRAP_LIFT + 0.02]} />
@@ -1023,7 +1024,7 @@ function VanImpl({
             {/* rear corner cap, the side leg (the rear leg is with the tail) */}
             <mesh position={[profile.tailX + 0.035, flankMidY, railZ]}>
               <boxGeometry args={[0.07, flankH, railDepth]} />
-              <meshPhysicalMaterial {...alu} />
+              <StudioMaterial {...alu} />
             </mesh>
             {/* amber marker at the front of the box, red at the rear, on the top rail */}
             {(
@@ -1128,7 +1129,7 @@ function VanImpl({
             <meshPhysicalMaterial color="#111317" metalness={0.2} roughness={0.8} />
           </mesh>
           <RoundedBox args={[0.15, 0.028, 0.018]} radius={0.008} smoothness={2} bevelSegments={2} position={[1.31, 0.125, s * (SIDE_PLANE_Z + 0.021)]}>
-            <meshPhysicalMaterial {...chrome} roughness={0.3} />
+            <StudioMaterial {...chrome} roughness={0.3} />
           </RoundedBox>
         </group>
       ))}
@@ -1206,7 +1207,7 @@ function VanImpl({
       {/* chromed grille surround between the headlamps under the hood line,
           a dark mesh panel behind it and five bright slats across */}
       <RoundedBox args={[0.05, 0.3, 0.92]} radius={0.03} smoothness={2} bevelSegments={2} position={[profile.noseX + 0.012, -0.1, 0]}>
-        <meshPhysicalMaterial {...chrome} />
+        <StudioMaterial {...chrome} />
       </RoundedBox>
       <mesh position={[profile.noseX + 0.02, -0.1, 0]}>
         <boxGeometry args={[0.03, 0.26, 0.86]} />
@@ -1251,6 +1252,7 @@ function VanImpl({
       </RoundedBox>
       {plateSlot != null && (
         <DeviceScreen
+          finish="satin"
           width={VAN.plate.width}
           height={VAN.plate.height}
           radius={VAN.plate.radius}
@@ -1298,16 +1300,16 @@ function VanImpl({
       {SIDES.map((s) => (
         <mesh key={s} position={[(REAR_FACE_X + profile.tailX) / 2, flankMidY, s * ((rollup.halfWidth + ROLLUP_EDGE_GAP + body.width / 2) / 2)]}>
           <boxGeometry args={[profile.tailX - REAR_FACE_X, flankH, body.width / 2 - rollup.halfWidth - ROLLUP_EDGE_GAP]} />
-          <meshPhysicalMaterial {...paint} />
+          <StudioMaterial {...paint} />
         </mesh>
       ))}
       <mesh position={[(REAR_FACE_X + profile.tailX) / 2, (rollup.topY + ROLLUP_EDGE_GAP + profile.roofY) / 2, 0]}>
         <boxGeometry args={[profile.tailX - REAR_FACE_X, profile.roofY - rollup.topY - ROLLUP_EDGE_GAP, rollup.halfWidth * 2]} />
-        <meshPhysicalMaterial {...paint} />
+        <StudioMaterial {...paint} />
       </mesh>
       <mesh position={[(REAR_FACE_X + profile.tailX) / 2, (rockerY + rollup.bottomY - ROLLUP_EDGE_GAP) / 2, 0]}>
         <boxGeometry args={[profile.tailX - REAR_FACE_X, rollup.bottomY - ROLLUP_EDGE_GAP - rockerY, rollup.halfWidth * 2]} />
-        <meshPhysicalMaterial {...paint} />
+        <StudioMaterial {...paint} />
       </mesh>
       {/* the roll-up door leaf, with dark strips sunk in its slat joints
           and shut gap - every rear wrap carves a slit over each joint and
@@ -1316,7 +1318,7 @@ function VanImpl({
           margin): outside it the door's own grooves and gap are the detail,
           and a bare door shows them as pressed metal, not painted stripes */}
       <mesh geometry={doorGeometry} position-x={ROLLUP_GROOVE_X}>
-        <meshPhysicalMaterial {...paint} />
+        <StudioMaterial {...paint} />
       </mesh>
       {regions.rear != null &&
         ROLLUP_GROOVES.map((y) => (
@@ -1353,7 +1355,7 @@ function VanImpl({
           rooted in the frame face and clearing the wrap plane */}
       <mesh position={[(REAR_SCREEN_X - 0.025 + REAR_FACE_X) / 2, -0.72, 0]}>
         <boxGeometry args={[REAR_FACE_X - REAR_SCREEN_X + 0.025, 0.045, rollup.halfWidth * 2 + 0.02]} />
-        <meshPhysicalMaterial {...alu} />
+        <StudioMaterial {...alu} />
       </mesh>
       <RoundedBox args={[0.03, 0.03, 0.12]} radius={0.008} smoothness={2} bevelSegments={2} position={[REAR_SCREEN_X - 0.04, -0.72, 0]}>
         {trimMaterial}
@@ -1380,7 +1382,7 @@ function VanImpl({
       </RoundedBox>
       <mesh position={[(REAR_SCREEN_X - 0.03 + REAR_FACE_X) / 2, profile.roofY - 0.005, 0]}>
         <boxGeometry args={[REAR_FACE_X - REAR_SCREEN_X + 0.03, 0.07, body.width + 0.06]} />
-        <meshPhysicalMaterial {...alu} />
+        <StudioMaterial {...alu} />
       </mesh>
       {[-0.14, 0, 0.14].map((z) => (
         <RoundedBox key={z} args={[0.014, 0.028, 0.07]} radius={0.006} smoothness={2} bevelSegments={2} position={[REAR_SCREEN_X - 0.037, profile.roofY - 0.005, z]}>
@@ -1393,7 +1395,7 @@ function VanImpl({
       {SIDES.map((s) => (
         <mesh key={s} position={[(REAR_SCREEN_X - 0.032 + profile.tailX) / 2, flankMidY, s * (body.width / 2 - 0.0125)]}>
           <boxGeometry args={[profile.tailX - REAR_SCREEN_X + 0.032, flankH, 0.025]} />
-          <meshPhysicalMaterial {...alu} />
+          <StudioMaterial {...alu} />
         </mesh>
       ))}
       {/* license recess and plate on the sill, left of centre, under every
@@ -1407,6 +1409,7 @@ function VanImpl({
       </RoundedBox>
       {plateSlot != null && (
         <DeviceScreen
+          finish="satin"
           width={VAN.plate.width}
           height={VAN.plate.height}
           radius={VAN.plate.radius}
@@ -1453,13 +1456,14 @@ function VanImpl({
           </mesh>
           <mesh position-y={rockerY - 0.005}>
             <boxGeometry args={[0.03, 0.025, 0.56]} />
-            <meshPhysicalMaterial {...alu} />
+            <StudioMaterial {...alu} />
           </mesh>
         </group>
       ))}
 
       {/* the live wraps: real DOM on the curb side, street side and rear door */}
       <DeviceScreen
+        finish="gloss"
         width={side.width}
         height={side.height}
         radius={side.radius}
@@ -1472,6 +1476,7 @@ function VanImpl({
       </DeviceScreen>
       {regions.streetSide != null && (
         <DeviceScreen
+          finish="gloss"
           width={side.width}
           height={side.height}
           radius={side.radius}
@@ -1486,6 +1491,7 @@ function VanImpl({
       )}
       {regions.rear != null && (
         <DeviceScreen
+          finish="gloss"
           width={rearSpec.width}
           height={rearSpec.height}
           radius={rearSpec.radius}

@@ -224,6 +224,7 @@ function DOOHTotemImpl({
 
       {/* the live portrait display, just behind the front cover glass */}
       <DeviceScreen
+        finish="none"
         {...screenProps}
         {...resolveSurface(regions.front, surfaceDefaults)}
         position={[0, 0, body.depth / 2 + 0.002]}
@@ -234,6 +235,7 @@ function DOOHTotemImpl({
       {/* the back display - real totems are double-sided */}
       {regions.back != null && (
         <DeviceScreen
+          finish="none"
           {...screenProps}
           {...resolveSurface(regions.back, surfaceDefaults)}
           position={[0, 0, -(body.depth / 2 + 0.002)]}

@@ -8,7 +8,6 @@ import {
   WEAVE,
   clipRoundedRect,
   clipRoundedRectOutline,
-  createSurfaceSheenMaterial,
   grainNormal,
   roundedRectShape,
   roundedRectShapeCorners,
@@ -169,8 +168,8 @@ function IDCardImpl({
 
   // Depth occluder matching the clipped face: the card outline with the
   // slot punched out, so blending mode never depth-hides the hook where it
-  // should show through the real opening. Also reused for the PVC gloss sheen
-  // so reflections never paint across the punched hole.
+  // should show through the real opening. The mask carries the laminate's
+  // reflection too, so none paints across the punched hole.
   const faceOccluderGeometry = React.useMemo(() => {
     const inset = Math.min(face.width, face.height) * SCREEN_MASK_INSET
     const r = Math.max(0, face.radius - inset)
@@ -191,20 +190,14 @@ function IDCardImpl({
     return new THREE.ShapeGeometry(shape, 24)
   }, [face, slot])
 
-  const pvcSheen = React.useMemo(
-    () => createSurfaceSheenMaterial({ roughness: 0.14, envMapIntensity: 0.92 }),
-    []
-  )
-
   React.useEffect(() => {
     return () => {
       cardGeometry.dispose()
       hookGeometry.dispose()
       strapGeometries.forEach((g) => g.dispose())
       faceOccluderGeometry.dispose()
-      pvcSheen.dispose()
     }
-  }, [cardGeometry, hookGeometry, strapGeometries, faceOccluderGeometry, pvcSheen])
+  }, [cardGeometry, hookGeometry, strapGeometries, faceOccluderGeometry])
 
   const metal = <meshPhysicalMaterial color="#c3c7cd" metalness={0.9} roughness={0.26} />
   const crimpGroove = <meshPhysicalMaterial color="#6d727a" metalness={0.82} roughness={0.44} />
@@ -347,23 +340,9 @@ function IDCardImpl({
         </mesh>
       ))}
 
-      {/* subtle PVC gloss laminate reflection over the printed faces (punched at the slot) */}
-      <mesh
-        geometry={faceOccluderGeometry}
-        material={pvcSheen}
-        position={[0, face.offsetY, body.thickness / 2 + 0.0045]}
-      />
-      {regions.back != null && (
-        <mesh
-          geometry={faceOccluderGeometry}
-          material={pvcSheen}
-          position={[0, face.offsetY, -body.thickness / 2 - 0.0045]}
-          rotation={[0, Math.PI, 0]}
-        />
-      )}
-
       {/* live front face - full bleed over the whole card, slot carved out */}
       <DeviceScreen
+        finish="gloss"
         {...faceProps}
         {...front}
         screenStyle={{ ...front.screenStyle, clipPath: slotClip(front.resolution) }}
@@ -375,6 +354,7 @@ function IDCardImpl({
       {/* live back face - only mounted when there's a design for it */}
       {regions.back != null && (
         <DeviceScreen
+          finish="gloss"
           {...faceProps}
           {...back}
           screenStyle={{ ...back.screenStyle, clipPath: slotClip(back.resolution) }}

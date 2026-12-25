@@ -2,6 +2,7 @@ import * as React from 'react'
 import * as THREE from 'three'
 import type { ThreeElements } from '@react-three/fiber'
 import {
+  DISPLAY_GLASS,
   LAPTOP_COLORWAYS,
   findColorway,
   LAPTOP_VARIANTS,
@@ -18,6 +19,7 @@ import { createWordmarkTexture } from '../wordmark'
 import { createLogoGeometry } from '../logos'
 import { UsbC, EdgeSocket, cutGeometry, stadiumCutter, holeCutter } from '../details'
 import { collectSlots, createSlots, resolveSurface, type SurfaceProps } from '../../slots'
+import { StudioMaterial } from '../../studio-material'
 
 type GroupProps = ThreeElements['group']
 
@@ -519,7 +521,7 @@ function HomeRowNubs({ keys, color }: { keys: KeyDef[]; color: string }) {
  * diffuse light off the environment that it reads mid-grey.
  */
 function KeycapMaterial({ color }: { color: string }) {
-  return <meshPhysicalMaterial color={color} metalness={0} roughness={0.55} specularIntensity={0.3} envMapIntensity={0.45} />
+  return <StudioMaterial color={color} metalness={0} roughness={0.55} specularIntensity={0.3} envMapIntensity={0.45} />
 }
 
 /** Every cap of one footprint, in one draw call. */
@@ -988,14 +990,14 @@ function LaptopImpl({
   // Anodized aluminum needs a strong diffuse term - at high metalness any face
   // angled away from the key light crushes to black (the lid's outer face in
   // every rear view), where the real finish still reads as body-color metal.
+  // Nothing coats it: under a clearcoat, and at full strength, the deck facing
+  // the overhead light went to white plastic.
   const aluminum = (
-    <meshPhysicalMaterial
+    <StudioMaterial
       color={color}
       metalness={0.5}
-      roughness={0.42}
-      clearcoat={0.4}
-      clearcoatRoughness={0.3}
-      envMapIntensity={0.9}
+      roughness={0.45}
+      envMapIntensity={0.85}
     />
   )
 
@@ -1017,7 +1019,7 @@ function LaptopImpl({
             rotation-x={-Math.PI / 2}
             position={[0, deckY - WELL_DEPTH + 0.0003, keyboard.offsetZ]}
           >
-            <meshPhysicalMaterial
+            <StudioMaterial
               color={wellFloorColor}
               metalness={0.2}
               roughness={0.6}
@@ -1042,12 +1044,13 @@ function LaptopImpl({
             <meshPhysicalMaterial color="#5c5f66" metalness={0.4} roughness={0.5} />
           </mesh>
           <mesh geometry={trackpadGeometry} rotation-x={-Math.PI / 2} position={[0, deckY + 0.003, trackpad.offsetZ]}>
-            <meshPhysicalMaterial color={color} metalness={0.85} roughness={0.36} clearcoat={0.4} clearcoatRoughness={0.3} />
+            {/* etched glass tinted to the deck: the same metal, a touch smoother */}
+            <StudioMaterial color={color} metalness={0.5} roughness={0.43} envMapIntensity={0.85} />
           </mesh>
 
           {/* inset bottom plate (the seam line visible along the lower edge) */}
           <mesh geometry={bottomPlateGeometry} rotation-x={Math.PI / 2} position={[0, -base.thickness / 2 - 0.004, 0]}>
-            <meshPhysicalMaterial color={color} metalness={0.8} roughness={0.5} envMapIntensity={0.6} />
+            <StudioMaterial color={color} metalness={0.8} roughness={0.5} envMapIntensity={0.6} />
           </mesh>
 
           {/* perforated speaker strips flanking the keyboard (Pro): drilled-hole
@@ -1150,7 +1153,7 @@ function LaptopImpl({
           {/* hinge: the black band spanning the center of the back (aluminum shows at the ends) */}
           <mesh rotation-z={Math.PI / 2} position={[0, 0, 0]}>
             <cylinderGeometry args={[variant.startsWith('pro') ? 0.069 : 0.052, variant.startsWith('pro') ? 0.069 : 0.052, footprint.width * 0.76, 24]} />
-            <meshPhysicalMaterial color="#0d0e12" metalness={0.5} roughness={0.55} envMapIntensity={0.5} />
+            <StudioMaterial color="#0d0e12" metalness={0.5} roughness={0.55} envMapIntensity={0.5} />
           </mesh>
 
           {/* lid slab - local +y is "up the screen", inner face toward +z */}
@@ -1170,7 +1173,7 @@ function LaptopImpl({
               // well short of full, so it reads as a soft light on Space Black
               // without blowing out, and still stands brighter than the
               // aluminium on Silver - where a tone-on-tone badge would sink.
-              <meshPhysicalMaterial
+              <StudioMaterial
                 color="#eef1f6"
                 emissive="#ffffff"
                 emissiveIntensity={0.62}
@@ -1182,7 +1185,7 @@ function LaptopImpl({
                 polygonOffsetFactor={-1}
               />
             ) : (
-              <meshPhysicalMaterial
+              <StudioMaterial
                 color={logoColor}
                 metalness={0.55}
                 roughness={0.06}
@@ -1196,7 +1199,7 @@ function LaptopImpl({
 
           {/* edge-to-edge cover glass on the inner face */}
           <mesh geometry={glassGeometry} position={[0, footprint.depth / 2, lid.thickness / 2 + 0.002]}>
-            <meshPhysicalMaterial color="#050608" metalness={0.1} roughness={0.09} clearcoat={1} />
+            <meshPhysicalMaterial color="#050608" {...DISPLAY_GLASS} />
           </mesh>
 
           {/* the notchless Neo's camera, set in the bezel above the panel: a
@@ -1228,6 +1231,7 @@ function LaptopImpl({
 
           {/* the live screen */}
           <DeviceScreen
+            finish="glass"
             width={display.width}
             height={display.height}
             radius={[display.radius[0], display.radius[1], display.radius[2], display.radius[3]]}

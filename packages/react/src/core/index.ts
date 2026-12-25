@@ -88,6 +88,16 @@ export {
   grainTint,
   sheetBlockGeometry,
 } from './geometry/grain'
+export { StudioPhysicalMaterial } from './geometry/studio-material'
+export {
+  DISPLAY_GLASS,
+  FACE_ON_RADIANCE,
+  FACE_ON_SHADE,
+  SHADE_FLOOR,
+  createSurfaceMaterial,
+  surfaceShade,
+  type SurfaceFinish,
+} from './screen/finish'
 export { smoothShaded, createSurfaceSheenMaterial, type SurfaceSheenOptions } from './geometry/mesh'
 export {
   type WristLoop,
@@ -186,6 +196,8 @@ export {
   STUDIO_ENV_RESOLUTION,
   type StudioLightformer,
   STUDIO_LIGHTFORMERS,
+  type DrawnLightformer,
+  drawLightformer,
 } from './stage/lights'
 export { TumbleOrbit, tumbleAutoRotateStep, autoRotateSpeed, turntablePosition } from './stage/tumble'
 export {

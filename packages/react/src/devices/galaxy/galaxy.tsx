@@ -2,6 +2,7 @@ import * as React from 'react'
 import * as THREE from 'three'
 import type { ThreeElements } from '@react-three/fiber'
 import {
+  DISPLAY_GLASS,
   GALAXY_COLORWAYS,
   GALAXY_VARIANTS,
   GALAXY_DEFAULT_VARIANT,
@@ -36,6 +37,7 @@ import {
 
 type GroupProps = ThreeElements['group']
 import { collectSlots, createSlots, resolveSurface, type SurfaceProps } from '../../slots'
+import { StudioMaterial } from '../../studio-material'
 
 export interface GalaxyProps extends Omit<GroupProps, 'children' | 'color'>, SurfaceProps {
   /**
@@ -295,7 +297,7 @@ function GalaxyImpl({
 
         {/* cover glass (the black ring visible around the display) */}
         <mesh geometry={glassGeometry} position-z={body.depth / 2 + 0.002}>
-          <meshPhysicalMaterial color="#020205" metalness={0.1} roughness={0.08} clearcoat={1} />
+          <meshPhysicalMaterial color="#020205" {...DISPLAY_GLASS} />
         </mesh>
 
         {/* rear camera: raised pill island, lens rings, flash, sensors */}
@@ -348,7 +350,7 @@ function GalaxyImpl({
         {/* SAMSUNG wordmark imprint on the lower back */}
         {spec.logo && logoGeometry && (
           <mesh geometry={logoGeometry} rotation-y={Math.PI} position={[0, spec.logo.y, -body.depth / 2 - 0.0035]}>
-            <meshPhysicalMaterial
+            <StudioMaterial
               color={logoColor}
               metalness={0.45}
               roughness={0.32}
@@ -439,6 +441,7 @@ function GalaxyImpl({
 
         {/* the live screen: real DOM, CSS3D-transformed onto the display */}
         <DeviceScreen
+          finish="glass"
           width={landscape ? display.height : display.width}
           height={landscape ? display.width : display.height}
           radius={display.radius}

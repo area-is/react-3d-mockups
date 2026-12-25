@@ -15,6 +15,7 @@ import { DeviceScreen } from '../../screen/device-screen'
 import { LEDText, isLedText } from '../../led-text'
 import { collectSlots, createSlots, resolveSurface, type SurfaceProps } from '../../slots'
 import { RoadWheel } from '../road-wheel'
+import { StudioMaterial } from '../../studio-material'
 
 type GroupProps = ThreeElements['group']
 
@@ -533,7 +534,7 @@ function BusImpl({
   // Automotive laminate: a near-black dielectric with a mirror-smooth
   // surface, so the studio panels read as reflections instead of grey plastic.
   const glassMaterial = (
-    <meshPhysicalMaterial
+    <StudioMaterial
       color="#080c13"
       metalness={0}
       roughness={0.05}
@@ -547,7 +548,7 @@ function BusImpl({
   const trimMaterial = <meshPhysicalMaterial color="#1e2126" metalness={0.1} roughness={0.72} />
   const frameMaterial = <meshPhysicalMaterial color="#0f1114" metalness={0.05} roughness={0.85} />
   const rubberMaterial = <meshPhysicalMaterial color="#0a0b0d" metalness={0} roughness={0.95} />
-  const bezelMaterial = <meshPhysicalMaterial color="#c9ced6" metalness={0.9} roughness={0.25} envMapIntensity={1.2} />
+  const bezelMaterial = <StudioMaterial color="#c9ced6" metalness={0.9} roughness={0.25} envMapIntensity={1.2} />
   const amberLamp = (
     <meshPhysicalMaterial color="#f2a33c" emissive="#ffb340" emissiveIntensity={0.4} roughness={0.25} clearcoat={1} />
   )
@@ -640,7 +641,7 @@ function BusImpl({
           lacquer - half-metal desaturates the body into dull sheet and kills
           the wet highlight the clearcoat is there to provide. */}
       <mesh geometry={shellGeometry}>
-        <meshPhysicalMaterial
+        <StudioMaterial
           color={color}
           metalness={0.08}
           roughness={0.42}
@@ -713,6 +714,7 @@ function BusImpl({
         {/* live LED destination sign inside the fascia */}
         {signSlot != null && (
           <DeviceScreen
+            finish="glass"
             width={destination.width}
             height={destination.height}
             radius={destination.radius}
@@ -1128,6 +1130,7 @@ function BusImpl({
       {/* the live ads: a queen curb-side and a king street-side (or full
           transit wraps on both), tail ad (or full tail wrap) on the rear */}
       <DeviceScreen
+        finish="gloss"
         width={curb.width}
         height={curb.height}
         radius={curb.radius}
@@ -1140,6 +1143,7 @@ function BusImpl({
       </DeviceScreen>
       {regions.streetSide != null && (
         <DeviceScreen
+          finish="gloss"
           width={side.width}
           height={side.height}
           radius={side.radius}
@@ -1154,6 +1158,7 @@ function BusImpl({
       )}
       {regions.rear != null && (
         <DeviceScreen
+          finish="gloss"
           width={rearSpec.width}
           height={rearSpec.height}
           radius={rearSpec.radius}

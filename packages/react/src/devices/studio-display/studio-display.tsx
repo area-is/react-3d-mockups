@@ -3,6 +3,7 @@ import * as THREE from 'three'
 import { RoundedBox } from '@react-three/drei'
 import type { ThreeElements } from '@react-three/fiber'
 import {
+  DISPLAY_GLASS,
   STUDIO_DISPLAY,
   STUDIO_DISPLAY_COLORWAYS,
   STUDIO_DISPLAY_STAGE_OFFSET_Y,
@@ -14,6 +15,7 @@ import {
 import { DeviceScreen } from '../../screen/device-screen'
 import { createLogoGeometry } from '../logos'
 import { collectSlots, createSlots, resolveSurface, type SurfaceProps } from '../../slots'
+import { StudioMaterial } from '../../studio-material'
 
 type GroupProps = ThreeElements['group']
 
@@ -304,7 +306,7 @@ function StudioDisplayImpl({
 
       {/* cover glass (uniform black bezel) */}
       <mesh geometry={glassGeometry} position-z={body.depth / 2 + 0.002}>
-        <meshPhysicalMaterial color="#020205" metalness={0.1} roughness={0.07} clearcoat={1} />
+        <meshPhysicalMaterial color="#020205" {...DISPLAY_GLASS} />
       </mesh>
 
       {/* centered camera dot in the top bezel - tiny and nearly flush, the
@@ -320,7 +322,7 @@ function StudioDisplayImpl({
         rotation-y={Math.PI}
         position={[0, STUDIO_DISPLAY.logo.y, -body.depth / 2 - 0.003]}
       >
-        <meshPhysicalMaterial
+        <StudioMaterial
           color="#08090b"
           metalness={0.3}
           roughness={0.12}
@@ -439,7 +441,7 @@ function StudioDisplayImpl({
         >
           {/* the polished caps read a touch larger than the barrel itself */}
           <cylinderGeometry args={[stand.hingeRadius * 1.05, stand.hingeRadius * 1.05, 0.014, 24]} />
-          <meshPhysicalMaterial color="#dfe2e6" metalness={0.55} roughness={0.3} envMapIntensity={0.9} />
+          <StudioMaterial color="#dfe2e6" metalness={0.55} roughness={0.3} envMapIntensity={0.9} />
         </mesh>
       ))}
 
@@ -459,6 +461,7 @@ function StudioDisplayImpl({
 
       {/* the live screen: real DOM, CSS3D-transformed onto the panel */}
       <DeviceScreen
+        finish="glass"
         width={display.width}
         height={display.height}
         radius={display.radius}

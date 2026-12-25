@@ -1,6 +1,7 @@
 import * as React from 'react'
 import * as THREE from 'three'
 import { roundedRectShape, type WatchBack } from '../../core'
+import { StudioMaterial } from '../../studio-material'
 
 /**
  * The watch's case back, built from its spec (see `WatchBack` in core): the
@@ -299,7 +300,7 @@ export function CaseBack({ back, depth, color }: { back: WatchBack; depth: numbe
 
   const dark = luminance(color) < 0.25
   const bossColor = React.useMemo(() => '#' + new THREE.Color(color).multiplyScalar(0.55).getHexString(), [color])
-  const metal = <meshPhysicalMaterial color={color} metalness={0.85} roughness={0.32} envMapIntensity={1.1} />
+  const metal = <StudioMaterial color={color} metalness={0.85} roughness={0.32} envMapIntensity={1.1} />
   const decal = { polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 } as const
 
   return (
@@ -309,7 +310,7 @@ export function CaseBack({ back, depth, color }: { back: WatchBack; depth: numbe
         <mesh rotation-x={Math.PI / 2} position-z={at(boss.raise / 2)}>
           <cylinderGeometry args={[boss.radius, boss.radius + boss.raise, boss.raise, 96]} />
           {/* a darker bead-blast than the plate round it */}
-          <meshPhysicalMaterial color={bossColor} metalness={0.7} roughness={0.55} envMapIntensity={0.8} />
+          <StudioMaterial color={bossColor} metalness={0.7} roughness={0.55} envMapIntensity={0.8} />
         </mesh>
       )}
 
@@ -323,7 +324,7 @@ export function CaseBack({ back, depth, color }: { back: WatchBack; depth: numbe
           ) : allGlass ? (
             <meshPhysicalMaterial color={GLASS} metalness={0.1} roughness={0.1} clearcoat={1} clearcoatRoughness={0.08} />
           ) : (
-            <meshPhysicalMaterial color={PUCK_METAL} metalness={0.95} roughness={0.3} envMapIntensity={1.3} />
+            <StudioMaterial color={PUCK_METAL} metalness={0.95} roughness={0.3} envMapIntensity={1.3} />
           )}
         </mesh>
       )}
@@ -332,7 +333,7 @@ export function CaseBack({ back, depth, color }: { back: WatchBack; depth: numbe
       {allGlass && !housing && (
         <mesh position-z={at(base + 0.001)} rotation-y={Math.PI}>
           <ringGeometry args={[radius - 0.004, radius + 0.03, 96]} />
-          <meshPhysicalMaterial color={color} metalness={0.95} roughness={0.12} envMapIntensity={1.6} {...decal} />
+          <StudioMaterial color={color} metalness={0.95} roughness={0.12} envMapIntensity={1.6} {...decal} />
         </mesh>
       )}
 
@@ -344,11 +345,11 @@ export function CaseBack({ back, depth, color }: { back: WatchBack; depth: numbe
             <ringGeometry args={[glassRadius, radius - 0.018, 96]} />
             {/* satin rather than mirror: face-on, a mirror shows the dark room
                 behind the camera, where the real puck reads bright silver */}
-            <meshPhysicalMaterial color={PUCK_METAL} metalness={0.9} roughness={0.34} envMapIntensity={1.4} {...decal} />
+            <StudioMaterial color={PUCK_METAL} metalness={0.9} roughness={0.34} envMapIntensity={1.4} {...decal} />
           </mesh>
           <mesh position-z={at(base + lift + 0.0005)} rotation-y={Math.PI}>
             <ringGeometry args={[radius - 0.018, radius, 96]} />
-            <meshPhysicalMaterial color="#e3e6ea" metalness={1} roughness={0.08} envMapIntensity={1.8} {...decal} />
+            <StudioMaterial color="#e3e6ea" metalness={1} roughness={0.08} envMapIntensity={1.8} {...decal} />
           </mesh>
           {back.split &&
             ([1, -1] as const).map((side) => (
@@ -366,7 +367,7 @@ export function CaseBack({ back, depth, color }: { back: WatchBack; depth: numbe
 
       {/* the sensor glass, its rings, LEDs and photodiodes drawn in */}
       <mesh geometry={parts.glass} position-z={at(base + lift + 0.001)} rotation-y={Math.PI}>
-        <meshPhysicalMaterial
+        <StudioMaterial
           map={parts.sensor}
           metalness={0.15}
           roughness={0.12}
@@ -410,7 +411,7 @@ export function CaseBack({ back, depth, color }: { back: WatchBack; depth: numbe
             </mesh>
             <mesh geometry={parts.releaseKey!} position-z={0.0006}>
               {release.color ? (
-                <meshPhysicalMaterial color={release.color} metalness={0.8} roughness={0.35} envMapIntensity={1.1} />
+                <StudioMaterial color={release.color} metalness={0.8} roughness={0.35} envMapIntensity={1.1} />
               ) : (
                 metal
               )}
@@ -446,7 +447,7 @@ export function CaseBack({ back, depth, color }: { back: WatchBack; depth: numbe
           </mesh>
           <mesh>
             <ringGeometry args={[vent.radius, vent.radius + 0.008, 32]} />
-            <meshPhysicalMaterial color={color} metalness={0.95} roughness={0.15} envMapIntensity={1.6} {...decal} />
+            <StudioMaterial color={color} metalness={0.95} roughness={0.15} envMapIntensity={1.6} {...decal} />
           </mesh>
         </group>
       )}

@@ -1,5 +1,6 @@
 import * as React from 'react'
 import * as THREE from 'three'
+import { StudioMaterial } from '../studio-material'
 
 /**
  * The road wheel shared by every vehicle mockup (van, bus, semi-trailer).
@@ -106,22 +107,22 @@ export function RoadWheel({
   return (
     <group position={position}>
       <mesh geometry={tireGeometry}>
-        <meshPhysicalMaterial color={tireColor} metalness={0} roughness={0.92} envMapIntensity={0.35} />
+        <StudioMaterial color={tireColor} metalness={0} roughness={0.92} envMapIntensity={0.35} />
       </mesh>
 
       {/* rim barrel closing the bead seats, then the dished face */}
       <mesh rotation-x={Math.PI / 2}>
         <cylinderGeometry args={[rim * 0.99, rim * 0.99, width * 0.94, 28]} />
-        <meshPhysicalMaterial color="#26292e" metalness={0.6} roughness={0.55} envMapIntensity={0.5} />
+        <StudioMaterial color="#26292e" metalness={0.6} roughness={0.55} envMapIntensity={0.5} />
       </mesh>
       <mesh rotation-x={Math.PI / 2} position-z={dishZ}>
         <cylinderGeometry args={[rim, rim * 0.96, width * 0.1, 28]} />
-        <meshPhysicalMaterial color={rimColor} metalness={0.82} roughness={0.34} envMapIntensity={1.1} />
+        <StudioMaterial color={rimColor} metalness={0.82} roughness={0.34} envMapIntensity={1.1} />
       </mesh>
       {/* the flange lip standing just proud of the bead */}
       <mesh position-z={dishZ + face * width * 0.06}>
         <torusGeometry args={[rim * 0.99, width * 0.035, 8, 36]} />
-        <meshPhysicalMaterial color={rimColor} metalness={0.86} roughness={0.28} envMapIntensity={1.2} />
+        <StudioMaterial color={rimColor} metalness={0.86} roughness={0.28} envMapIntensity={1.2} />
       </mesh>
 
       {/* hand holes punched through the rim face */}
@@ -134,7 +135,7 @@ export function RoadWheel({
             position={[Math.cos(angle) * holeR, Math.sin(angle) * holeR, dishZ]}
           >
             <cylinderGeometry args={[rim * 0.17, rim * 0.17, width * 0.16, 14]} />
-            <meshPhysicalMaterial color="#101216" metalness={0.3} roughness={0.8} envMapIntensity={0.2} />
+            <StudioMaterial color="#101216" metalness={0.3} roughness={0.8} envMapIntensity={0.2} />
           </mesh>
         )
       })}
@@ -142,7 +143,7 @@ export function RoadWheel({
       {/* hub cap over the axle nut, with the lug ring around it */}
       <mesh rotation-x={Math.PI / 2} position-z={dishZ + face * width * 0.05}>
         <cylinderGeometry args={[rim * 0.3, rim * 0.34, width * 0.14, 20]} />
-        <meshPhysicalMaterial color={rimColor} metalness={0.85} roughness={0.3} envMapIntensity={1.1} />
+        <StudioMaterial color={rimColor} metalness={0.85} roughness={0.3} envMapIntensity={1.1} />
       </mesh>
       {Array.from({ length: lugs }, (_, i) => {
         const angle = (i / lugs) * Math.PI * 2
@@ -191,7 +192,7 @@ export function WheelArchFlare({
     <group position={[position[0], position[1], z + side * tube * 0.55]}>
       <mesh>
         <torusGeometry args={[radius, tube, 10, 44, Math.PI]} />
-        <meshPhysicalMaterial color={color} metalness={0.15} roughness={0.72} envMapIntensity={0.5} />
+        <StudioMaterial color={color} metalness={0.15} roughness={0.72} envMapIntensity={0.5} />
       </mesh>
     </group>
   )

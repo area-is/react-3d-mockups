@@ -1,5 +1,5 @@
 import * as React from 'react'
-import type { RegionSpec } from './core'
+import type { RegionSpec, SurfaceFinish } from './core'
 
 /**
  * Compound-slot machinery: how a mockup's regions become child elements.
@@ -78,6 +78,13 @@ export interface SlotProps extends SurfaceProps {
    * (`screenDrag` on `MockupCanvas` or a one-liner mockup).
    */
   screenDrag?: boolean
+  /**
+   * How this region takes the studio's light, in place of what the model is
+   * made of: `'glass'`, `'antiglare'`, `'gloss'`, `'satin'`, `'matte'`, or
+   * `'none'` for your content's own colours with no light on them. Overrides
+   * the mockup's `surfaceFinish` for this region alone.
+   */
+  surfaceFinish?: SurfaceFinish
   children?: React.ReactNode
 }
 
@@ -275,6 +282,8 @@ export interface ResolvedSurface {
   region?: string
   /** The slot's own `screenDrag`, if it set one; the stage's applies otherwise. */
   screenDrag?: boolean
+  /** The slot's own `surfaceFinish`, if it set one. */
+  surfaceFinish?: SurfaceFinish
 }
 
 /**
@@ -298,5 +307,6 @@ export function resolveSurface(
     // itself without any call site having to name it twice.
     region: slot?.region,
     screenDrag: slot?.screenDrag,
+    surfaceFinish: slot?.surfaceFinish,
   }
 }

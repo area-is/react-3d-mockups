@@ -3,6 +3,7 @@ import * as THREE from 'three'
 import { RoundedBox } from '@react-three/drei'
 import type { ThreeElements } from '@react-three/fiber'
 import {
+  DISPLAY_GLASS,
   FLIP_COLORWAYS,
   findColorway,
   foldOpenAngle,
@@ -540,6 +541,7 @@ function FlipImpl({
   // the cover screen while that is the lit one.
   const screenAt = (surfaceZ: number) => (
     <DeviceScreen
+      finish="glass"
       width={landscape ? display.height : display.width}
       height={landscape ? display.width : display.height}
       radius={display.radius}
@@ -707,6 +709,7 @@ function FlipImpl({
       // other panel, which only per-pixel compositing can resolve.
       return (
         <DeviceScreen
+          finish="glass"
           width={landscape ? display.height / 2 + CREASE_OVERLAP : display.width}
           height={landscape ? display.width : display.height / 2 + CREASE_OVERLAP}
           radius={radius}
@@ -782,7 +785,7 @@ function FlipImpl({
                 {frameMaterial}
               </mesh>
               <mesh geometry={coverGlassGeometry} rotation-y={Math.PI} position-z={-half.depth / 2 - 0.002}>
-                <meshPhysicalMaterial color={coverOffColor(color)} metalness={0.2} roughness={0.18} clearcoat={1} clearcoatRoughness={0.12} />
+                <meshPhysicalMaterial color={coverOffColor(color)} {...DISPLAY_GLASS} />
               </mesh>
               {backDress(-1)}
               {cameraCluster(-1, -half.depth / 2 - 0.002)}
@@ -879,7 +882,7 @@ function FlipImpl({
             the lens rings riding it */}
         <group position={[0, halfOffsetY, 0]}>
           <mesh geometry={coverGlassGeometry} rotation-y={Math.PI} position-z={-openBody.depth / 2 - 0.002}>
-            <meshPhysicalMaterial color={coverOffColor(color)} metalness={0.2} roughness={0.18} clearcoat={1} clearcoatRoughness={0.12} />
+            <meshPhysicalMaterial color={coverOffColor(color)} {...DISPLAY_GLASS} />
           </mesh>
           {cameraCluster(-1, -openBody.depth / 2 - 0.002)}
           {rails}

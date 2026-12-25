@@ -4,7 +4,7 @@ import { useSyncExternalStore } from 'react'
 import type { CSSProperties, ReactNode } from 'react'
 import { usePrefersReducedMotion } from 'react-3d-mockups'
 import { TabbiedPattern } from 'tabbied/react'
-import { chase, damier, dipole, epicentre, gyre, halftone, quarterfall } from 'tabbied/patterns'
+import { damier, dipole, epicentre, gyre, halftone, quarterfall } from 'tabbied/patterns'
 import type { PatternDefinition } from 'tabbied'
 
 /**
@@ -149,7 +149,7 @@ export function materialTone(material: string, accent: string = SIGNAL): Tone {
  * while it is on stage - and long enough that each composition is a picture
  * you looked at rather than a flicker.
  */
-const RESEED_MS = 2600
+export const RESEED_MS = 2600
 
 /*
  * The clock the live surfaces read their seed from.
@@ -214,7 +214,7 @@ const subscribeNothing = () => () => {}
  * `prefers-reduced-motion`: a reader who asked for stillness gets the first
  * composition and keeps it, with no timer running on their behalf.
  */
-function useClockTick(): number {
+export function useClockTick(): number {
   const still = usePrefersReducedMotion()
   return useSyncExternalStore(
     still ? subscribeNothing : subscribeClock,
@@ -611,19 +611,6 @@ export const SampleCheckerGraphics = () => (
 
 export const SampleWatchDialGraphics = () => (
   <SampleGraphicsDial pattern={gyre} live tone="electric" grid="4x6" kicker="Zürich" title="9:41" />
-)
-
-export const SampleRhythmGraphics = () => (
-  <SampleGraphicsSplit
-    pattern={chase}
-    live
-    tone="graphite"
-    grid="6x9"
-    index="08"
-    kicker="Rhythmus"
-    title={'Bar\nafter bar'}
-    meta="Typografische Monatsblätter"
-  />
 )
 
 export const SamplePrintedFieldGraphics = () => (

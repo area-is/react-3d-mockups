@@ -53,6 +53,7 @@ const CANVAS_KEYS: ReadonlySet<string> = new Set([
   'screenAccessibility',
   'experimentalScreenInput',
   'screenDrag',
+  'surfaceFinish',
   'className',
   'style',
 ] satisfies (keyof CanvasOnlyProps)[])
@@ -100,6 +101,7 @@ type MockupStageProps = Pick<
   | 'screenAccessibility'
   | 'experimentalScreenInput'
   | 'screenDrag'
+  | 'surfaceFinish'
   | 'className'
   | 'style'
 >

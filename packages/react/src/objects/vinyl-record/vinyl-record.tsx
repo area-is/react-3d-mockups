@@ -299,6 +299,7 @@ function VinylRecordImpl({
 
         {/* live cover art */}
         <DeviceScreen
+          finish="satin"
           {...resolveSurface(regions.cover, surfaceDefaults)}
           width={sleeve.size}
           height={sleeve.size}
@@ -311,6 +312,7 @@ function VinylRecordImpl({
         {/* live back cover */}
         {regions.back != null && (
           <DeviceScreen
+            finish="satin"
             {...resolveSurface(regions.back, surfaceDefaults)}
             width={sleeve.size}
             height={sleeve.size}
@@ -348,6 +350,7 @@ function VinylRecordImpl({
           {/* live circular label, bored through at the spindle */}
           {regions.label != null && (
             <DeviceScreen
+              finish="matte"
               {...labelSurface(regions.label)}
               width={disc.labelRadius * 2}
               height={disc.labelRadius * 2}
@@ -362,6 +365,7 @@ function VinylRecordImpl({
           {/* live side-B label */}
           {regions.backLabel != null && (
             <DeviceScreen
+              finish="matte"
               {...labelSurface(regions.backLabel)}
               width={disc.labelRadius * 2}
               height={disc.labelRadius * 2}

@@ -3,6 +3,7 @@ import * as THREE from 'three'
 import { RoundedBox } from '@react-three/drei'
 import type { ThreeElements } from '@react-three/fiber'
 import {
+  DISPLAY_GLASS,
   APPLE_WATCH_COLORWAYS,
   APPLE_WATCH_DEFAULT_VARIANT,
   GALAXY_WATCH_COLORWAYS,
@@ -30,6 +31,7 @@ import { DeviceScreen } from '../../screen/device-screen'
 import { SideKey, cutGeometry, stadiumCutter, holeCutter, EdgeSocket } from '../details'
 import { CaseBack } from './case-back'
 import { collectSlots, createSlots, resolveSurface, type SurfaceProps } from '../../slots'
+import { StudioMaterial } from '../../studio-material'
 
 type GroupProps = ThreeElements['group']
 
@@ -793,7 +795,7 @@ function WatchBody({
               review macros of the cushion case */}
           <mesh position-z={body.depth / 2 + dial.height - 0.008}>
             <torusGeometry args={[dial.radius - 0.008, 0.009, 10, 72]} />
-            <meshPhysicalMaterial color={color} metalness={0.95} roughness={0.18} envMapIntensity={1.2} />
+            <StudioMaterial color={color} metalness={0.95} roughness={0.18} envMapIntensity={1.2} />
           </mesh>
         </>
       )}
@@ -803,10 +805,7 @@ function WatchBody({
       <mesh geometry={glassGeometry} position-z={faceZ + 0.002}>
         <meshPhysicalMaterial
           color="#020205"
-          metalness={0.1}
-          roughness={0.12}
-          clearcoat={0.8}
-          clearcoatRoughness={0.25}
+          {...DISPLAY_GLASS}
         />
       </mesh>
 
@@ -907,7 +906,7 @@ function WatchBody({
           rotation-y={-Math.PI / 2}
           position={[-body.width / 2 + 0.018 + 0.05, y, z ?? 0]}
         >
-          <meshPhysicalMaterial color="#08090c" metalness={0.15} roughness={0.6} envMapIntensity={0.3} />
+          <StudioMaterial color="#08090c" metalness={0.15} roughness={0.6} envMapIntensity={0.3} />
         </mesh>
       ))}
 
@@ -923,7 +922,7 @@ function WatchBody({
               radius={0.05}
               position={[0, side * (body.height / 2 - 0.11 - 0.06), bandSlot.z]}
             >
-              <meshPhysicalMaterial color="#0a0b0d" metalness={0.12} roughness={0.65} envMapIntensity={0.3} />
+              <StudioMaterial color="#0a0b0d" metalness={0.12} roughness={0.65} envMapIntensity={0.3} />
             </RoundedBox>
           ))}
         </>
@@ -934,7 +933,7 @@ function WatchBody({
           white a clearcoat produces at grazing angles */}
       {bandGeometries.map((geometry, i) => (
         <mesh key={i} geometry={geometry} name="watch-band">
-          <meshPhysicalMaterial
+          <StudioMaterial
             color={bandColor}
             metalness={0}
             roughness={0.62}
@@ -957,12 +956,12 @@ function WatchBody({
           {/* the post, rooted in the strap below */}
           <mesh>
             <cylinderGeometry args={[pinStud.holeRadius * 0.72, pinStud.holeRadius * 0.72, band.thickness * 2.2, 20]} />
-            <meshPhysicalMaterial color="#0d0e11" metalness={0.2} roughness={0.6} envMapIntensity={0.3} />
+            <StudioMaterial color="#0d0e11" metalness={0.2} roughness={0.6} envMapIntensity={0.3} />
           </mesh>
           {/* the polished head, sitting in the hole it came up through */}
           <mesh position-y={band.thickness * 0.55}>
             <cylinderGeometry args={[pinStud.holeRadius * 0.94, pinStud.holeRadius * 0.78, band.thickness * 0.55, 24]} />
-            <meshPhysicalMaterial color="#b6bcc5" metalness={0.92} roughness={0.24} envMapIntensity={1.3} />
+            <StudioMaterial color="#b6bcc5" metalness={0.92} roughness={0.24} envMapIntensity={1.3} />
           </mesh>
         </group>
       )}
@@ -974,9 +973,9 @@ function WatchBody({
           {finish === 'metal' ? (
             // bead-blasted rather than polished: a mirror finish on bars this
             // thin flips between blown-out and black with the view
-            <meshPhysicalMaterial color={color} metalness={0.8} roughness={0.42} envMapIntensity={1.2} />
+            <StudioMaterial color={color} metalness={0.8} roughness={0.42} envMapIntensity={1.2} />
           ) : (
-            <meshPhysicalMaterial
+            <StudioMaterial
               color={bandColor}
               metalness={0}
               roughness={0.62}
@@ -993,6 +992,7 @@ function WatchBody({
 
       {/* the live screen: real DOM, CSS3D-transformed onto the crystal */}
       <DeviceScreen
+        finish="glass"
         width={display.width}
         height={display.height}
         radius={display.radius}

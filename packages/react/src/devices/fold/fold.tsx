@@ -2,6 +2,7 @@ import * as React from 'react'
 import * as THREE from 'three'
 import type { ThreeElements } from '@react-three/fiber'
 import {
+  DISPLAY_GLASS,
   FOLD_COLORWAYS,
   IPHONE_DUO_COLORWAYS,
   findColorway,
@@ -50,6 +51,7 @@ import {
   hingeCapShape,
 } from '../details'
 import { collectSlots, createSlots, resolveSurface, type SurfaceProps } from '../../slots'
+import { StudioMaterial } from '../../studio-material'
 
 type GroupProps = ThreeElements['group']
 
@@ -497,7 +499,7 @@ function FoldBody({
   const backMaterial = (
     <meshPhysicalMaterial color={color} metalness={0.3} roughness={0.34} clearcoat={0.8} clearcoatRoughness={0.3} />
   )
-  const glassMaterial = <meshPhysicalMaterial color="#040507" metalness={0.1} roughness={0.09} clearcoat={1} />
+  const glassMaterial = <meshPhysicalMaterial color="#040507" {...DISPLAY_GLASS} />
   const chassisMaterial = (
     <meshPhysicalMaterial
       color={frameColor}
@@ -590,7 +592,7 @@ function FoldBody({
   const backLogo = (backZ: number, at: { x: number; y: number }) =>
     backLogoGeometry && (
       <mesh geometry={backLogoGeometry} rotation-y={Math.PI} position={[at.x, at.y, backZ - 0.0085]}>
-        <meshPhysicalMaterial
+        <StudioMaterial
           color={backLogoColor}
           metalness={0.55}
           roughness={0.08}
@@ -736,6 +738,7 @@ function FoldBody({
   // the cover display while that is the lit one.
   const screen = (surfaceZ: number) => (
     <DeviceScreen
+      finish="glass"
       width={landscape ? display.height : display.width}
       height={landscape ? display.width : display.height}
       radius={screenRadius}
@@ -859,6 +862,7 @@ function FoldBody({
       // other panel, which only per-pixel compositing can resolve.
       return (
         <DeviceScreen
+          finish="glass"
           width={landscape ? display.height : display.width / 2 + CREASE_OVERLAP}
           height={landscape ? display.width / 2 + CREASE_OVERLAP : display.height}
           radius={radius}

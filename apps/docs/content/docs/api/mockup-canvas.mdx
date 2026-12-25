@@ -12,7 +12,7 @@ shot needs. Compose it with any device, for example
 The one-liner `*Mockup` components are built on this stage and accept its
 props, including the rendering and accessibility ones (`frameloop`,
 `pauseWhenOffscreen`, `dpr`, `time`, `delayCapture`, `gl`, `onCreated`,
-`label`, `screenAccessibility`). Two are canvas only: `freeRotation` and
+`label`, `screenAccessibility`) and `surfaceFinish`. Two are canvas only: `freeRotation` and
 `shadowY`, because a mockup already derives its shadow ground line from the
 object's own framing. Reach for `MockupCanvas` when you want those, or when
 you are staging more than one device.
@@ -54,6 +54,7 @@ the way a second object in a scene of your own would.
 | `fullscreen` | `boolean` | `false` | Adds an overlay button that expands the mockup to fill the screen via the Fullscreen API (and collapses it back). Off by default. |
 | `shadows` | `boolean` | `true` | Soft contact shadow under the device. |
 | `shadowY` | `number` | `-2.05` | Y position (world units) of the shadow plane. Grounds the device on its shadow. The mockup wrappers compute this per device. |
+| `surfaceFinish` | `'glass' \| 'antiglare' \| 'gloss' \| 'satin' \| 'matte' \| 'none'` | per surface | How the live surfaces take the studio's light. Every model already gives each of its surfaces a finish; set this to override them all, or on a slot to override that one. `'none'` shows your colours exactly, with no light on them. See [Surface finish](/docs/screen-content#surface-finish). |
 | `background` | `string` | - | CSS background of the canvas (color, gradient, or image). Transparent when unset - that is what the checkerboard behind each page's first example is showing through. |
 | `camera` | r3f camera | per model | The camera pose. Each `*Mockup` starts from its own framing of its model, and `camera` replaces that framing; `MockupCanvas` on its own starts at `[0, 0.5, 7.4]`, fov 40. Live: change `position` or `fov` later and the camera moves there, looking at the stage center - a dolly or a zoom driven from props. |
 | `dpr` | `number \| [min, max]` | `[1.5, 2]` (`2` with `delayCapture`) | Device pixel ratio clamp. The 1.5 floor supersamples 1x screens so thin highlights on bevels stay smooth; the 2 ceiling keeps hi-dpi GPU load predictable. |

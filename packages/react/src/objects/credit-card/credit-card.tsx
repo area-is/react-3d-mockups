@@ -8,7 +8,6 @@ import {
   CREDIT_CARD_DEFAULT_TEXT,
   CREDIT_CARD_REGIONS,
   STAGE_KEY_LIGHT,
-  createSurfaceSheenMaterial,
   creditCardTippingColor,
   layoutStrokeText,
   normalizeStrokeText,
@@ -21,6 +20,7 @@ import {
 } from '../../core'
 import { DeviceScreen } from '../../screen/device-screen'
 import { collectSlots, createSlots, resolveSurface, warnDev, type SurfaceProps } from '../../slots'
+import { StudioMaterial } from '../../studio-material'
 
 type GroupProps = ThreeElements['group']
 
@@ -657,16 +657,14 @@ function CreditCardImpl({
       }),
     []
   )
-  const laminate = React.useMemo(() => createSurfaceSheenMaterial({ roughness: 0.16 }), [])
   React.useEffect(
     () => () => {
       shoulderMaterial.dispose()
       impressionMaterial.dispose()
       crestDepthMaterial.dispose()
       haloMaterial.dispose()
-      laminate.dispose()
     },
-    [shoulderMaterial, impressionMaterial, crestDepthMaterial, haloMaterial, laminate]
+    [shoulderMaterial, impressionMaterial, crestDepthMaterial, haloMaterial]
   )
 
   /* --- chip --- */
@@ -691,9 +689,8 @@ function CreditCardImpl({
     [chipGeometry]
   )
 
-  /* --- the laminate, and the back hardware --- */
+  /* --- the back hardware --- */
 
-  const faceGeometry = React.useMemo(() => new THREE.ShapeGeometry(roundedRectShape(face.width, face.height, face.radius), 12), [face])
   const signatureGeometry = React.useMemo(() => {
     const { width, height, radius } = CREDIT_CARD.signature
     return new THREE.ShapeGeometry(roundedRectShape(width, height, radius), 6)
@@ -701,11 +698,10 @@ function CreditCardImpl({
   const signatureTint = React.useMemo(() => signatureTexture(), [])
   React.useEffect(
     () => () => {
-      faceGeometry.dispose()
       signatureGeometry.dispose()
       signatureTint.dispose()
     },
-    [faceGeometry, signatureGeometry, signatureTint]
+    [signatureGeometry, signatureTint]
   )
 
   /* --- faces --- */
@@ -763,13 +759,14 @@ function CreditCardImpl({
       </mesh>
 
       {/* live front face */}
-      <DeviceScreen {...faceProps} {...resolveSurface(regions.front, surfaceDefaults)} position={[0, 0, faceZ]}>
+      <DeviceScreen finish={glossy ? 'gloss' : 'matte'} {...faceProps} {...resolveSurface(regions.front, surfaceDefaults)} position={[0, 0, faceZ]}>
         {regions.front?.children}
       </DeviceScreen>
 
       {/* live back face - only mounted when there's a design for it */}
       {backPrinted && (
         <DeviceScreen
+          finish={glossy ? 'gloss' : 'matte'}
           {...faceProps}
           {...resolveSurface(regions.back, surfaceDefaults)}
           position={[0, 0, -faceZ]}
@@ -777,13 +774,6 @@ function CreditCardImpl({
         >
           {regions.back!.children}
         </DeviceScreen>
-      )}
-
-      {/* the gloss laminate over the print (an unprinted back is the stock
-          itself, already lit with a clearcoat) */}
-      {glossy && <mesh geometry={faceGeometry} material={laminate} position-z={faceZ + 0.0002} />}
-      {glossy && backPrinted && (
-        <mesh geometry={faceGeometry} material={laminate} position-z={-faceZ - 0.0002} rotation={[0, Math.PI, 0]} />
       )}
 
       {/* the EMV module: one plated sheet in its milled cavity, the contacts
@@ -874,7 +864,7 @@ function CreditCardImpl({
                 reflections turned it into a grey band at most angles - the
                 print around it is DOM and reflects nothing, so a stripe that
                 does outshines the card it is on */}
-            <meshPhysicalMaterial color="#171514" metalness={0} roughness={0.55} envMapIntensity={0.35} />
+            <StudioMaterial color="#171514" metalness={0} roughness={0.55} envMapIntensity={0.35} />
           </mesh>
         )}
         {signature && (

@@ -139,6 +139,7 @@ function BrochureImpl({
 
           {/* the live panel: real DOM, CSS3D-transformed onto the front face */}
           <DeviceScreen
+            finish="matte"
             {...screenProps}
             {...resolveSurface(content[i], surfaceDefaults)}
             position={[0, 0, panel.thickness / 2 + 0.003]}
@@ -150,6 +151,7 @@ function BrochureImpl({
           {/* reverse side - only mounted when there's a design for it */}
           {backContent[i] != null && (
             <DeviceScreen
+              finish="matte"
               {...screenProps}
               {...resolveSurface(backContent[i], surfaceDefaults)}
               position={[0, 0, -panel.thickness / 2 - 0.003]}
