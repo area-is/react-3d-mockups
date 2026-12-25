@@ -11,6 +11,11 @@ when the build succeeds. Share the "Pull Request/Branch Preview URL" from that
 comment: it stays the same and follows each new push. If the build fails, say
 so and link to it instead.
 
+After every push, wait for that commit's build to finish before you end your
+turn, so the link you give shows the work you just described. A build takes
+a few minutes. If it is still running after ten, give the URL anyway and say
+that it does not show the latest push yet.
+
 ## Generating images
 
 Make every generated image with OpenAI's GPT Image 2.6:
