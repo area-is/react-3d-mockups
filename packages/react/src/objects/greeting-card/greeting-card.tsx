@@ -107,6 +107,7 @@ function GreetingCardImpl({
           {/* outward face (front or back cover) */}
           {outer != null && (
             <DeviceScreen
+              finish="matte"
               {...screenProps}
               {...resolveSurface(outer, surfaceDefaults)}
               position={[0, 0, panel.thickness / 2 + 0.003]}
@@ -119,6 +120,7 @@ function GreetingCardImpl({
           {/* inside-spread face */}
           {inner != null && (
             <DeviceScreen
+              finish="matte"
               {...screenProps}
               {...resolveSurface(inner, surfaceDefaults)}
               position={[0, 0, -panel.thickness / 2 - 0.003]}

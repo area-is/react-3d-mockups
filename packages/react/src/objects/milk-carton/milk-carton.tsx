@@ -522,6 +522,7 @@ function MilkCartonImpl({
           front is the face a carton is designed on, so `surfaceBackground`
           answers for it even before there is artwork */}
       <DeviceScreen
+        finish="satin"
         {...shared}
         {...resolveSurface(regions.front, panelDefaults)}
         width={body.face.width}
@@ -534,6 +535,7 @@ function MilkCartonImpl({
       {/* live back panel */}
       {regions.back != null && (
         <DeviceScreen
+          finish="satin"
           {...shared}
           {...resolveSurface(regions.back, panelDefaults)}
           width={body.face.width}
@@ -548,6 +550,7 @@ function MilkCartonImpl({
       {/* live end panels */}
       {regions.right != null && (
         <DeviceScreen
+          finish="satin"
           {...shared}
           {...resolveSurface(regions.right, endDefaults)}
           width={body.face.depth}
@@ -560,6 +563,7 @@ function MilkCartonImpl({
       )}
       {regions.left != null && (
         <DeviceScreen
+          finish="satin"
           {...shared}
           {...resolveSurface(regions.left, endDefaults)}
           width={body.face.depth}
@@ -582,6 +586,7 @@ function MilkCartonImpl({
         return (
           <group key={`gable-${s}`} rotation-y={s === 1 ? 0 : Math.PI}>
             <DeviceScreen
+              finish="satin"
               {...shared}
               {...resolveSurface(slot, roofDefaults)}
               width={body.width}

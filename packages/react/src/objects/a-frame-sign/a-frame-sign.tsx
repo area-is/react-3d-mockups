@@ -173,6 +173,7 @@ function AFrameSignImpl({
 
             {/* live face */}
             <DeviceScreen
+              finish="satin"
               {...screenProps}
               {...resolveSurface(slot, surfaceDefaults)}
               position={[0, 0, isFront ? panel.frameDepth / 2 - 0.02 : -(panel.frameDepth / 2 - 0.02)]}

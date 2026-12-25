@@ -28,12 +28,14 @@ import {
   cameraDistance,
   canvasTouchAction,
   createCaptureHolds,
+  drawLightformer,
   orbitDistanceRange,
   takeCaptureHold,
   toggleFullscreen,
   turntablePosition,
   type CaptureHolds,
   type DelayCapture,
+  type SurfaceFinish,
 } from './core'
 
 /**
@@ -206,7 +208,7 @@ const STUDIO = STUDIO_LIGHTFORMERS.map((lf, i) => (
     form={lf.form}
     intensity={lf.intensity}
     position={lf.position}
-    scale={lf.scale}
+    {...drawLightformer(lf)}
     rotation-x={lf.rotationX ?? 0}
     rotation-y={lf.rotationY ?? 0}
   />
@@ -393,6 +395,15 @@ export interface MockupCanvasProps {
    */
   screenAccessibility?: ScreenAccessibility
   /**
+   * How every live surface takes the studio's light, in place of what each
+   * model is made of. Unset, a phone's display reflects like coated glass, a
+   * book jacket is satin and a mailer is matte. `'none'` turns the light off,
+   * for content whose colours must come through exactly; `'antiglare'` gives
+   * a display an etched-glass finish. A slot's own `surfaceFinish` overrides
+   * this for its region.
+   */
+  surfaceFinish?: SurfaceFinish
+  /**
    * EXPERIMENTAL - may change or go away in any release. Let pointers reach
    * the screens: clicks, hover, scrolling, typing and focus all work on the
    * content, as they would on the page. Each screen's DOM stacks above the
@@ -454,6 +465,7 @@ export function MockupCanvas({
   screenAccessibility = 'hidden',
   experimentalScreenInput = false,
   screenDrag = true,
+  surfaceFinish,
   className,
   style,
 }: MockupCanvasProps) {
@@ -667,8 +679,9 @@ export function MockupCanvas({
       screenInput: experimentalScreenInput,
       orbitControls: controls,
       screenDrag,
+      surfaceFinish,
     }),
-    [screenAccessibility, capture, experimentalScreenInput, controls, screenDrag]
+    [screenAccessibility, capture, experimentalScreenInput, controls, screenDrag, surfaceFinish]
   )
 
   // The canvas's own container is a stacking context (see isolateCanvasStack

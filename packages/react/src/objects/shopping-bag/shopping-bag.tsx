@@ -294,6 +294,7 @@ function ShoppingBagImpl({
 
       {/* live front face - full bleed to the top edge */}
       <DeviceScreen
+        finish="matte"
         {...faceProps}
         {...resolveSurface(regions.front, surfaceDefaults)}
         position={[0, 0, body.depth / 2 + 0.004]}
@@ -304,6 +305,7 @@ function ShoppingBagImpl({
       {/* live back face */}
       {regions.back != null && (
         <DeviceScreen
+          finish="matte"
           {...faceProps}
           {...resolveSurface(regions.back, surfaceDefaults)}
           position={[0, 0, -body.depth / 2 - 0.004]}

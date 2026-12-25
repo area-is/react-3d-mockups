@@ -89,6 +89,7 @@ function CustomBoxImpl({
         (face, i) =>
           face.slot != null && (
             <DeviceScreen
+              finish="satin"
               key={i}
               {...shared}
               {...resolveSurface(face.slot, {

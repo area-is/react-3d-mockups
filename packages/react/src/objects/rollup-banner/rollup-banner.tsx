@@ -275,6 +275,7 @@ function RollupBannerImpl({
 
       {/* the live graphic: real DOM, CSS3D-transformed onto the vinyl */}
       <DeviceScreen
+        finish="matte"
         width={graphic.width}
         height={graphic.height}
         radius={graphic.radius}

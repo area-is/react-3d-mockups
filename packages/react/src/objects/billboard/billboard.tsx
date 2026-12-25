@@ -279,6 +279,7 @@ function BillboardImpl({
 
       {/* the live face: real DOM, CSS3D-transformed onto the vinyl */}
       <DeviceScreen
+        finish="satin"
         width={face.width}
         height={face.height}
         radius={face.radius}

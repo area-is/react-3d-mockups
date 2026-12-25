@@ -23,10 +23,11 @@
  */
 import * as React from 'react'
 import * as ReactDOM from 'react-dom/client'
-import { DoubleSide, OrthographicCamera, PerspectiveCamera, Vector3 } from 'three'
+import { OrthographicCamera, PerspectiveCamera, Vector3 } from 'three'
 import type * as THREE from 'three'
 import { addAfterEffect, useFrame, useThree } from '@react-three/fiber'
 import { stackSurfaces, surfaceCorners } from '../core/screen/stacking'
+import { createSurfaceMaterial, type SurfaceFinish } from '../core/screen/finish'
 import { screenDepthScale } from '../core/screen/surface'
 import type { ScreenDragHandoff } from '../core/screen/drag-handoff'
 
@@ -134,13 +135,6 @@ const objectCssMatrix = (matrix: THREE.Matrix4, f: number) =>
     'translate(-50%,-50%)'
   )
 
-/** Clears the canvas to transparent wherever the mask is the nearest surface. */
-const CLEAR_FRAGMENT = /* glsl */ `
-  void main() {
-    gl_FragColor = vec4(0.0, 0.0, 0.0, 0.0);
-  }
-`
-
 /** One mount of the portal: its wrapper element, its React root, and that root's refs. */
 interface Mounted {
   element: HTMLDivElement
@@ -175,6 +169,8 @@ export interface ScreenPortalProps {
    * has no controls to hand to.
    */
   dragToRotate?: boolean
+  /** How the surface takes the studio's light, drawn by its depth mask (see `SurfaceFinish`). */
+  finish?: SurfaceFinish
   children?: React.ReactNode
 }
 
@@ -187,6 +183,7 @@ export function ScreenPortal({
   pointerEvents = 'auto',
   input = false,
   dragToRotate = false,
+  finish = 'none',
   children,
 }: ScreenPortalProps) {
   const gl = useThree((state) => state.gl)
@@ -372,11 +369,14 @@ export function ScreenPortal({
     }
   })
 
+  // With `input` the DOM is above the canvas, where no reflection could show,
+  // and its clip is traced from the pixels the mask leaves fully transparent.
+  const mask = React.useMemo(() => createSurfaceMaterial(input ? 'none' : finish), [input, finish])
+  React.useEffect(() => () => mask.dispose(), [mask])
+
   return (
     <group ref={group}>
-      <mesh geometry={geometry}>
-        <shaderMaterial side={DoubleSide} fragmentShader={CLEAR_FRAGMENT} />
-      </mesh>
+      <mesh geometry={geometry} material={mask} />
     </group>
   )
 }

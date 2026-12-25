@@ -2,6 +2,7 @@ import * as React from 'react'
 import * as THREE from 'three'
 import type { ThreeElements } from '@react-three/fiber'
 import {
+  DISPLAY_GLASS,
   HOMEVIEW_BASE,
   HOMEVIEW_COLORWAYS,
   HOMEVIEW_DEFAULT_VARIANT,
@@ -21,6 +22,7 @@ import {
 import { checkColorway, checkDeviceVariant } from '../../core/lifecycle'
 import { DeviceScreen } from '../../screen/device-screen'
 import { collectSlots, createSlots, resolveSurface, type SurfaceProps } from '../../slots'
+import { StudioMaterial } from '../../studio-material'
 
 type GroupProps = ThreeElements['group']
 
@@ -401,7 +403,7 @@ function HomeViewImpl({
 
       {/* cover glass: the black border round the panel, to the bevel */}
       <mesh geometry={glassGeometry} position-z={face + 0.001}>
-        <meshPhysicalMaterial color="#020205" metalness={0.1} roughness={0.07} clearcoat={1} />
+        <meshPhysicalMaterial color="#020205" {...DISPLAY_GLASS} />
       </mesh>
 
       {/* the Center Stage camera, centred in the top border, and the front
@@ -442,6 +444,7 @@ function HomeViewImpl({
 
       {/* the live screen: real DOM, CSS3D-transformed onto the panel */}
       <DeviceScreen
+        finish="glass"
         width={display.width}
         height={display.height}
         radius={display.radius}
@@ -470,7 +473,7 @@ function HomeViewImpl({
                   from just inside it, through the pivot and on into the dome */}
               <mesh rotation-x={Math.PI / 2} position-z={(hinge.standoff + SEAT - hinge.sink) / 2}>
                 <cylinderGeometry args={[hinge.radius, hinge.radius, hinge.standoff + SEAT + hinge.sink, 48]} />
-                <meshPhysicalMaterial {...STEEL} />
+                <StudioMaterial {...STEEL} />
               </mesh>
             </group>
             <group position={[0, -hinge.height, -hinge.reach]}>

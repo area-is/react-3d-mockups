@@ -2,6 +2,7 @@ import * as React from 'react'
 import * as THREE from 'three'
 import type { ThreeElements } from '@react-three/fiber'
 import {
+  DISPLAY_GLASS,
   PIXEL_COLORWAYS,
   PIXEL_DEFAULT_VARIANT,
   PIXEL_VARIANTS,
@@ -32,6 +33,7 @@ import {
   smoothShaded,
   stadiumCutter,
 } from '../details'
+import { StudioMaterial } from '../../studio-material'
 
 type GroupProps = ThreeElements['group']
 
@@ -137,7 +139,7 @@ function BarLens({ lens }: { lens: PixelLens }) {
       )}
       <mesh scale={[1, 1, (WELL * 0.7) / front]} position-z={-0.001}>
         <sphereGeometry args={[front, 32, 20]} />
-        <meshPhysicalMaterial
+        <StudioMaterial
           color="#27336a"
           metalness={0.35}
           roughness={0.05}
@@ -311,7 +313,7 @@ function PixelImpl({
 
         {/* cover glass (the black ring visible around the display) */}
         <mesh geometry={glassGeometry} position-z={body.depth / 2 + 0.002}>
-          <meshPhysicalMaterial color="#020205" metalness={0.1} roughness={0.08} clearcoat={1} />
+          <meshPhysicalMaterial color="#020205" {...DISPLAY_GLASS} />
         </mesh>
 
         {/* camera bar: the metal rim, the black floor of its well, the optics
@@ -320,7 +322,7 @@ function PixelImpl({
           <meshPhysicalMaterial color={frameColor} {...metal} />
         </mesh>
         <mesh geometry={coverGeometry} rotation-y={Math.PI} position={[0, bar.y, -(glassZ - WELL)]}>
-          <meshPhysicalMaterial color="#040506" metalness={0.1} roughness={0.6} envMapIntensity={0.2} />
+          <StudioMaterial color="#040506" metalness={0.1} roughness={0.6} envMapIntensity={0.2} />
         </mesh>
         <group position-z={-(glassZ - WELL)}>
           {bar.lenses.map((lens, i) => (
@@ -332,7 +334,7 @@ function PixelImpl({
           </mesh>
         </group>
         <mesh geometry={coverGeometry} rotation-y={Math.PI} position={[0, bar.y, -glassZ]}>
-          <meshPhysicalMaterial
+          <StudioMaterial
             color="#05060a"
             transparent
             opacity={0.34}
@@ -352,7 +354,7 @@ function PixelImpl({
         </mesh>
         <mesh position={[bar.mic.x, bar.mic.y, -(glassZ + 0.0008)]} rotation-y={Math.PI}>
           <circleGeometry args={[bar.mic.r, 16]} />
-          <meshPhysicalMaterial color="#000000" metalness={0} roughness={0.9} envMapIntensity={0.1} />
+          <StudioMaterial color="#000000" metalness={0} roughness={0.9} envMapIntensity={0.1} />
         </mesh>
 
         {/* the G */}
@@ -411,6 +413,7 @@ function PixelImpl({
 
         {/* the live screen: real DOM, CSS3D-transformed onto the display */}
         <DeviceScreen
+          finish="glass"
           width={landscape ? display.height : display.width}
           height={landscape ? display.width : display.height}
           radius={display.radius}

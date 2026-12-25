@@ -1,4 +1,5 @@
 import * as THREE from 'three'
+import { StudioPhysicalMaterial } from './studio-material'
 import { mergeVertices } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 
 /**
@@ -46,7 +47,7 @@ export function createSurfaceSheenMaterial({
   envMapIntensity = 1,
   clearcoat = 0,
 }: SurfaceSheenOptions = {}): THREE.MeshPhysicalMaterial {
-  const material = new THREE.MeshPhysicalMaterial({
+  const material = new StudioPhysicalMaterial({
     color: '#000000',
     metalness: 0,
     roughness,

@@ -72,6 +72,11 @@ What that puts in the core today:
   the depth buffer masks it per-pixel, which also means nothing has to deal with
   pointer input, hit-testing or gesture handoff on a screen. The canvas owns every
   gesture.
+
+  The mask that cuts the hole also lights the content behind it
+  (`src/core/screen/finish.ts`). The canvas is premultiplied, so what the mask
+  writes to rgb is added to the DOM and what it writes to alpha is taken away
+  from it: a reflection in the one, the shading of a printed face in the other.
 - **Stage** (`src/core/stage`) - the shared look and feel of every mockup canvas:
   camera pose, orbit constraints and damping, contact-shadow settings, the
   procedural studio light rig (`STUDIO_LIGHTFORMERS`), the idle float animation

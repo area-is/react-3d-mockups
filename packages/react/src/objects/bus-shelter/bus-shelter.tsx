@@ -6,10 +6,8 @@ import {
   BUS_SHELTER,
   BUS_SHELTER_REGIONS,
   WOOD,
-  createSurfaceSheenMaterial,
   grainMap,
   grainNormal,
-  roundedRectShape,
   smoothShaded,
 } from '../../core'
 import { DeviceScreen } from '../../screen/device-screen'
@@ -93,9 +91,8 @@ function BusShelterImpl({
       color="#bfd0dc"
       metalness={0.08}
       roughness={0.05}
-      transmission={0.78}
       transparent
-      opacity={0.34}
+      opacity={0.26}
       clearcoat={1}
       clearcoatRoughness={0.06}
     />
@@ -137,23 +134,11 @@ function BusShelterImpl({
     return smoothShaded(g)
   }, [bench.height, bench.depth])
 
-  // Lightbox glazing sheen: physically-lit Fresnel reflection over both live posters.
-  const posterGlassGeometry = React.useMemo(
-    () => new THREE.ShapeGeometry(roundedRectShape(poster.width, poster.height, poster.radius), 8),
-    [poster]
-  )
-  const posterSheen = React.useMemo(
-    () => createSurfaceSheenMaterial({ roughness: 0.06, envMapIntensity: 0.95 }),
-    []
-  )
-
   React.useEffect(() => {
     return () => {
       benchLegGeometry.dispose()
-      posterGlassGeometry.dispose()
-      posterSheen.dispose()
     }
-  }, [benchLegGeometry, posterGlassGeometry, posterSheen])
+  }, [benchLegGeometry])
 
   // Three tempered glass bays spanning cleanly along the rear wall to the lightbox.
   const glassLeft = -body.width / 2 + 0.34
@@ -447,6 +432,7 @@ function BusShelterImpl({
             <meshPhysicalMaterial color="#1c1e22" metalness={0.38} roughness={0.42} />
           </RoundedBox>
           <DeviceScreen
+            finish="antiglare"
             width={display.width}
             height={display.height}
             radius={0.01}
@@ -458,6 +444,7 @@ function BusShelterImpl({
           {/* the waiting-area face - mirrors the street face by default */}
           {backBoard != null && (
             <DeviceScreen
+              finish="antiglare"
               width={display.width}
               height={display.height}
               radius={0.01}
@@ -529,13 +516,12 @@ function BusShelterImpl({
                 <meshPhysicalMaterial color="#1b1e23" metalness={0.35} roughness={0.42} />
               </RoundedBox>
             ))}
-            {/* physically-lit Fresnel glazing sheen over the backlit poster */}
-            <mesh geometry={posterGlassGeometry} material={posterSheen} position-z={lightbox.depth / 2 + 0.009} />
           </group>
         ))}
 
         {/* live 6-sheet posters, outward (+X) and inward (−X) */}
         <DeviceScreen
+          finish="glass"
           {...posterProps}
           {...resolveSurface(regions.poster, surfaceDefaults)}
           position={[lightbox.depth / 2 + 0.006, 0, 0]}
@@ -545,6 +531,7 @@ function BusShelterImpl({
         </DeviceScreen>
         {regions.inner != null && (
           <DeviceScreen
+            finish="glass"
             {...posterProps}
             {...resolveSurface(regions.inner, surfaceDefaults)}
             position={[-lightbox.depth / 2 - 0.006, 0, 0]}

@@ -8,7 +8,6 @@ import {
   magazineSpec,
   type MagazineSize,
   SHEETS,
-  createSurfaceSheenMaterial,
   grainMap,
   grainNormal,
   roundedRectShape,
@@ -100,16 +99,6 @@ function MagazineImpl({
     [body]
   )
 
-  const coverSheenGeometry = React.useMemo(
-    () => new THREE.ShapeGeometry(roundedRectShape(cover.width, cover.height, cover.radius), 12),
-    [cover]
-  )
-
-  const glossSheen = React.useMemo(
-    () => (glossy ? createSurfaceSheenMaterial({ roughness: 0.14, envMapIntensity: 0.92 }) : null),
-    [glossy]
-  )
-
   // the trimmed block's three open edges show their leaves; the cuts are
   // square, so a plain box loses nothing to the old hair of rounding
   const blockGeometry = React.useMemo(
@@ -119,11 +108,9 @@ function MagazineImpl({
   React.useEffect(
     () => () => {
       backGeometry.dispose()
-      coverSheenGeometry.dispose()
-      glossSheen?.dispose()
       blockGeometry.dispose()
     },
-    [backGeometry, coverSheenGeometry, glossSheen, blockGeometry]
+    [backGeometry, blockGeometry]
   )
 
   const surfaceDefaults = {
@@ -161,21 +148,9 @@ function MagazineImpl({
         {coverStockMaterial}
       </mesh>
 
-      {/* physically-lit coated gloss sheen over the printed covers when glossy */}
-      {glossSheen && (
-        <mesh geometry={coverSheenGeometry} material={glossSheen} position-z={body.thickness / 2 + 0.0055} />
-      )}
-      {glossSheen && regions.back != null && (
-        <mesh
-          geometry={coverSheenGeometry}
-          material={glossSheen}
-          position-z={-body.thickness / 2 - 0.0055}
-          rotation={[0, Math.PI, 0]}
-        />
-      )}
-
       {/* the live cover: real DOM, CSS3D-transformed onto the front */}
       <DeviceScreen
+        finish={glossy ? 'gloss' : 'matte'}
         {...resolveSurface(regions.cover, surfaceDefaults)}
         width={cover.width}
         height={cover.height}
@@ -188,6 +163,7 @@ function MagazineImpl({
       {/* live back cover - same stock, same sheen */}
       {regions.back != null && (
         <DeviceScreen
+          finish={glossy ? 'gloss' : 'matte'}
           {...resolveSurface(regions.back, surfaceDefaults)}
           width={cover.width}
           height={cover.height}
@@ -206,6 +182,7 @@ function MagazineImpl({
           and small type needs the extra pixels to stay crisp. */}
       {regions.spine != null && (
         <DeviceScreen
+          finish={glossy ? 'gloss' : 'matte'}
           {...resolveSurface(regions.spine, {
             ...surfaceDefaults,
             resolution: Math.round(resolution * 3 * ((body.height - 0.008) / cover.width)),

@@ -236,6 +236,7 @@ function BookImpl({
 
       {/* the live cover: real DOM, CSS3D-transformed onto the front board */}
       <DeviceScreen
+        finish="satin"
         {...resolveSurface(regions.cover, surfaceDefaults)}
         width={cover.width}
         height={cover.height}
@@ -248,6 +249,7 @@ function BookImpl({
       {/* live back cover */}
       {regions.back != null && (
         <DeviceScreen
+          finish="satin"
           {...resolveSurface(regions.back, surfaceDefaults)}
           width={cover.width}
           height={cover.height}
@@ -262,6 +264,7 @@ function BookImpl({
       {/* live spine strip on the backbone crown */}
       {regions.spine != null && (
         <DeviceScreen
+          finish="satin"
           {...resolveSurface(regions.spine, {
             ...surfaceDefaults,
             // the spine shares the cover's dpi unless its slot overrides

@@ -705,6 +705,7 @@ function TVSetImpl({
 
       {/* the live screen: real DOM, CSS3D-transformed onto the panel */}
       <DeviceScreen
+        finish={variant === 'frame' ? 'antiglare' : 'glass'}
         width={display.width}
         height={display.height}
         radius={display.radius}

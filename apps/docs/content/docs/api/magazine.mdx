@@ -9,8 +9,8 @@ the three open sides, the cover stock wrapping the bound spine, and live
 480×620 DOM front and back covers. The spine itself is a live surface too -
 the narrow strip where magazines carry the title and issue number, reading
 top-to-bottom like a shelf spine. The stock is matte paper by default -
-flat under any light; opt into `glossy` for the coated look with a soft
-diagonal sheen.
+flat under any light; opt into `glossy` for the coated look, which catches
+the studio lights as the magazine turns.
 
 Real editorial CSS lays out exactly as it would in a browser at 480×620.
 
@@ -50,7 +50,7 @@ Beyond the [shared screen props](/docs/screen-content):
 | `size` | `{ width?, height?, thickness? }` | `216×279×6` | Physical trim in mm - e.g. `{ width: 210, height: 297 }` for A4, `{ thickness: 12 }` for a thick issue. |
 | `pageColor` | `string` | `'#fbfaf7'` | Paper color of the trimmed page edges. |
 | `backColor` | `string` | `'#e9e7e2'` | Back cover and spine-wrap color. |
-| `glossy` | `boolean` | `false` | Coated gloss stock: a soft diagonal sheen over the cover art and a clearcoat on the spine and back. Off = matte paper. |
+| `glossy` | `boolean` | `false` | Coated gloss stock: the covers and the spine reflect the studio lights. Off = matte paper. |
 | `surfaceBackground` | `string` | `'#ffffff'` | CSS background behind your cover content. |
 | `resolution` | `number` | `480` | Virtual cover width in CSS px; height follows the trim aspect. |
 

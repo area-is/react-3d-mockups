@@ -56,7 +56,7 @@ import {
   type GalaxyWatchVariant,
   type MockupInfo,
 } from 'react-3d-mockups'
-import { carouselArtNode } from '@/components/mockup-explorer/carousel-art'
+import { CAROUSEL_ART, SAMPLE_ART, carouselArtName, carouselArtNode } from '@/components/mockup-explorer/carousel-art'
 import { BillboardAdArt, BusAdArt } from '@/components/screens/print-art'
 import { SampleWebsite } from '@/components/screens/device-apps'
 import { SampleHalftoneGraphics } from '@/components/screens/swiss-art'
@@ -137,6 +137,34 @@ const PLAIN = {
   bag: ShoppingBagMockup,
   vinyl: VinylRecordMockup,
 } as const satisfies Record<string, React.ComponentType<Record<string, unknown>>>
+
+/** Every print object, by the kind the artwork tables are keyed on (`device=dressed`). */
+const DRESSED = {
+  aFrameSign: AFrameSignMockup,
+  billboard: BillboardMockup,
+  book: BookMockup,
+  brochure: BrochureMockup,
+  bus: BusMockup,
+  busShelter: BusShelterMockup,
+  businessCard: BusinessCardMockup,
+  creditCard: CreditCardMockup,
+  customBox: CustomBoxMockup,
+  customPanel: CustomPanelMockup,
+  doohTotem: DOOHTotemMockup,
+  greetingCard: GreetingCardMockup,
+  idCard: IDCardMockup,
+  magazine: MagazineMockup,
+  mailerBox: MailerBoxMockup,
+  milkCarton: MilkCartonMockup,
+  posterFrame: PosterFrameMockup,
+  productBox: ProductBoxMockup,
+  rollupBanner: RollupBannerMockup,
+  semiTrailer: SemiTrailerMockup,
+  shoppingBag: ShoppingBagMockup,
+  storefront: StorefrontMockup,
+  van: VanMockup,
+  vinylRecord: VinylRecordMockup,
+} as const satisfies Record<string, unknown>
 
 /**
  * Fill EVERY live region of a mockup with its own flat hue, labelled. A DOM
@@ -221,6 +249,10 @@ function regionProbe(Mockup: object, measuredAt: Record<string, unknown> = {}): 
  *   art         artwork for `screen=art`: any piece the carousel stages
  *               (SampleWebsite, CartonFront, …) or BusAdArt | BillboardAdArt;
  *               printed pieces take `color` as their stock
+ *   device      …also `dressed` with `kind=<artwork kind>`: a print object with
+ *               the reference page's own artwork on every face at once, which
+ *               is what shows whether the faces are lit like the body between
+ *               them
  *   device      …also `composed`: a laptop and a phone in ONE canvas, the
  *               home page's "Composable by design" picture
  *   shadows     1 | 0                              (default 0 - clean poses)
@@ -284,6 +316,33 @@ function HarnessScene() {
         }}
       />
     )
+
+  if (device === 'dressed') {
+    const kind = params.get('kind') ?? 'productBox'
+    const Mockup = DRESSED[kind as keyof typeof DRESSED] as unknown as React.ComponentType<Record<string, unknown>> &
+      Record<string, React.ComponentType<{ children?: React.ReactNode }>>
+    const distParam = params.get('dist')
+    const extra = parseProps(params.get('props'))
+    const coverage = typeof extra.coverage === 'string' ? extra.coverage : undefined
+    return (
+      <Mockup
+        color={color}
+        controls={controls}
+        camera={distParam ? { position: [0, cy, Number(distParam)], fov: 40 } : undefined}
+        shadows={shadows}
+        rotation={[rx, ry, 0]}
+        {...extra}
+      >
+        {Object.keys(CAROUSEL_ART[kind] ?? SAMPLE_ART[kind] ?? {}).map((region) => {
+          const Slot = Mockup[region.charAt(0).toUpperCase() + region.slice(1)]
+          const art = carouselArtName(kind, region)
+          return Slot && art ? (
+            <Slot key={region}>{carouselArtNode(art, color ?? '#f4f3ef', { region, coverage })}</Slot>
+          ) : null
+        })}
+      </Mockup>
+    )
+  }
 
   // Everything with no extra wiring: posed from the object's own framing
   // unless `dist` overrides it, so the probe sees what a caller gets.

@@ -387,6 +387,7 @@ function PosterFrameImpl({
 
       {/* the live art: real DOM, CSS3D-transformed onto the recessed sheet */}
       <DeviceScreen
+        finish="matte"
         width={art.width}
         height={art.height}
         radius={matted ? 0.002 : opening.radius}

@@ -104,6 +104,7 @@ function CustomPanelImpl({
       </mesh>
 
       <DeviceScreen
+        finish="satin"
         {...faceProps}
         {...resolveSurface(regions.front, surfaceDefaults)}
         position={[0, 0, t / 2 + 0.003]}
@@ -112,6 +113,7 @@ function CustomPanelImpl({
       </DeviceScreen>
       {regions.back != null && (
         <DeviceScreen
+          finish="satin"
           {...faceProps}
           {...resolveSurface(regions.back, surfaceDefaults)}
           position={[0, 0, -t / 2 - 0.003]}

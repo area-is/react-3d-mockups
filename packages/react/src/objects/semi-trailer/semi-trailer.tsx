@@ -628,6 +628,7 @@ function SemiTrailerImpl({
 
       {/* the live wraps: both smooth sides and the rear doors */}
       <DeviceScreen
+        finish="satin"
         {...resolveSurface(regions.curbSide, { ...surfaceDefaults, resolution })}
         width={side.width}
         height={side.height}
@@ -638,6 +639,7 @@ function SemiTrailerImpl({
       </DeviceScreen>
       {regions.streetSide != null && (
         <DeviceScreen
+          finish="satin"
           {...resolveSurface(regions.streetSide, { ...surfaceDefaults, resolution })}
           width={side.width}
           height={side.height}
@@ -650,6 +652,7 @@ function SemiTrailerImpl({
       )}
       {regions.rear != null && (
         <DeviceScreen
+          finish="satin"
           {...resolveSurface(regions.rear, {
             ...surfaceDefaults,
             // the rear panel shares the side panel's dpi

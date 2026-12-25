@@ -98,6 +98,7 @@ function BusinessCardImpl({
 
       {/* live front face */}
       <DeviceScreen
+        finish="matte"
         {...faceProps}
         {...resolveSurface(regions.front, surfaceDefaults)}
         position={[0, 0, body.thickness / 2 + 0.003]}
@@ -108,6 +109,7 @@ function BusinessCardImpl({
       {/* live back face - only mounted when there's a design for it */}
       {regions.back != null && (
         <DeviceScreen
+          finish="matte"
           {...faceProps}
           {...resolveSurface(regions.back, surfaceDefaults)}
           position={[0, 0, -body.thickness / 2 - 0.003]}

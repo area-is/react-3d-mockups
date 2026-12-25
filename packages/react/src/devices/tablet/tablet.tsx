@@ -3,6 +3,7 @@ import * as THREE from 'three'
 import { RoundedBox } from '@react-three/drei'
 import type { ThreeElements } from '@react-three/fiber'
 import {
+  DISPLAY_GLASS,
   GALAXY_TAB_COLORWAYS,
   GALAXY_TAB_DEFAULT_VARIANT,
   IPAD_COLORWAYS,
@@ -28,6 +29,7 @@ import { createLogoGeometry } from '../logos'
 import { createWordmarkTexture } from '../wordmark'
 import { FlashModule, LensRing, SensorWindow, UsbC, cutGeometry, smoothShaded, stadiumCutter, USB_CUT_DEPTH } from '../details'
 import { collectSlots, createSlots, resolveSurface, type SurfaceProps } from '../../slots'
+import { StudioMaterial } from '../../studio-material'
 
 type GroupProps = ThreeElements['group']
 
@@ -251,17 +253,17 @@ function TabletBody({
         {/* chassis - bead-blasted aluminum: mostly dielectric response so the
             anodized albedo reads true under the studio rig */}
         <mesh geometry={bodyGeometry}>
-          <meshPhysicalMaterial color={color} metalness={0.6} roughness={0.4} envMapIntensity={0.9} />
+          <StudioMaterial color={color} metalness={0.6} roughness={0.4} envMapIntensity={0.9} />
         </mesh>
 
         {/* back panel */}
         <mesh geometry={backGeometry} rotation-y={Math.PI} position-z={backZ - 0.002}>
-          <meshPhysicalMaterial color={color} metalness={0.15} roughness={0.5} envMapIntensity={1.2} />
+          <StudioMaterial color={color} metalness={0.15} roughness={0.5} envMapIntensity={1.2} />
         </mesh>
 
         {/* cover glass (thin uniform bezel ring around the display) */}
         <mesh geometry={glassGeometry} position-z={body.depth / 2 + 0.002}>
-          <meshPhysicalMaterial color="#020205" metalness={0.1} roughness={0.08} clearcoat={1} />
+          <meshPhysicalMaterial color="#020205" {...DISPLAY_GLASS} />
         </mesh>
 
         {/* front camera - a dot in the bezel on the landscape-top (portrait
@@ -293,7 +295,7 @@ function TabletBody({
               position={[rearCamera.x, rearCamera.y, backZ - 0.002]}
             >
               {/* the same bead-blasted aluminium as the back it rises from */}
-              <meshPhysicalMaterial color={color} metalness={0.15} roughness={0.5} envMapIntensity={1.2} />
+              <StudioMaterial color={color} metalness={0.15} roughness={0.5} envMapIntensity={1.2} />
             </mesh>
             {(() => {
               // Apple's drawing places every element on a 20.04 mm-centered pod
@@ -346,7 +348,7 @@ function TabletBody({
             {rearCamera.boss && (
               <mesh rotation-x={Math.PI / 2} position={[rearCamera.x, rearCamera.y, backZ - 0.009]}>
                 <cylinderGeometry args={[rearCamera.boss * 0.96, rearCamera.boss, 0.019, 48]} />
-                <meshPhysicalMaterial color={color} metalness={0.15} roughness={0.5} envMapIntensity={1.2} />
+                <StudioMaterial color={color} metalness={0.15} roughness={0.5} envMapIntensity={1.2} />
               </mesh>
             )}
             <group position={[rearCamera.x, rearCamera.y, backZ - (rearCamera.boss ? 0.019 : 0)]}>
@@ -389,7 +391,7 @@ function TabletBody({
         {logo && logoGeometry && (
           <group position={[logo.x ?? 0, logo.y, backZ - 0.004]} rotation-y={Math.PI}>
             <mesh geometry={logoGeometry}>
-              <meshPhysicalMaterial
+              <StudioMaterial
                 color={logoColor}
                 metalness={0.75}
                 roughness={0.16}
@@ -429,7 +431,7 @@ function TabletBody({
             radius={0.005}
             position={[body.width / 2 - 0.002, stylus.offsetY, 0]}
           >
-            <meshPhysicalMaterial color={color} metalness={0.3} roughness={0.6} envMapIntensity={0.5} />
+            <StudioMaterial color={color} metalness={0.3} roughness={0.6} envMapIntensity={0.5} />
           </RoundedBox>
         )}
 
@@ -546,6 +548,7 @@ function TabletBody({
 
         {/* the live screen: real DOM, CSS3D-transformed onto the display */}
         <DeviceScreen
+          finish="glass"
           width={landscape ? display.height : display.width}
           height={landscape ? display.width : display.height}
           radius={display.radius}

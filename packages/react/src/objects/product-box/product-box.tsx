@@ -134,6 +134,7 @@ function ProductBoxImpl({
 
       {/* front panel */}
       <DeviceScreen
+        finish="satin"
         {...shared}
         {...resolveSurface(regions.front, panelDefaults)}
         width={body.width}
@@ -146,6 +147,7 @@ function ProductBoxImpl({
       {/* right side panel */}
       {regions.right != null && (
         <DeviceScreen
+          finish="satin"
           {...shared}
           {...resolveSurface(regions.right, sideDefaults)}
           width={body.depth}
@@ -160,6 +162,7 @@ function ProductBoxImpl({
       {/* left side panel */}
       {regions.left != null && (
         <DeviceScreen
+          finish="satin"
           {...shared}
           {...resolveSurface(regions.left, sideDefaults)}
           width={body.depth}
@@ -177,6 +180,7 @@ function ProductBoxImpl({
           the flap painted over it - the printed top read as blank board. */}
       {regions.top != null && (
         <DeviceScreen
+          finish="satin"
           {...shared}
           {...resolveSurface(regions.top, panelDefaults)}
           width={body.width}
@@ -191,6 +195,7 @@ function ProductBoxImpl({
       {/* bottom panel */}
       {regions.bottom != null && (
         <DeviceScreen
+          finish="satin"
           {...shared}
           {...resolveSurface(regions.bottom, panelDefaults)}
           width={body.width}
@@ -205,6 +210,7 @@ function ProductBoxImpl({
       {/* back panel */}
       {regions.back != null && (
         <DeviceScreen
+          finish="satin"
           {...shared}
           {...resolveSurface(regions.back, panelDefaults)}
           width={body.width}

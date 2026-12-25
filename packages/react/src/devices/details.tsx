@@ -2,6 +2,7 @@ import * as React from 'react'
 import * as THREE from 'three'
 import { Brush, Evaluator, SUBTRACTION } from 'three-bvh-csg'
 import { roundedRectShape, smoothShaded, type HingeSpine } from '../core'
+import { StudioMaterial } from '../studio-material'
 
 export { smoothShaded }
 
@@ -220,7 +221,7 @@ export function LensRing({
           shoulder, rim and chamfer below close its face */}
       <mesh rotation-x={Math.PI / 2} position-z={(seat - proud + shoulder) / 2}>
         <cylinderGeometry args={[r, r * 0.97, proud + seat - shoulder, 48, 1, true]} />
-        <meshPhysicalMaterial
+        <StudioMaterial
           color={frameColor}
           metalness={matte ? 0.5 : 0.92}
           roughness={matte ? 0.4 : 0.22}
@@ -232,7 +233,7 @@ export function LensRing({
           the wall */}
       <mesh rotation-x={Math.PI / 2} position-z={faceZ + shoulder / 2}>
         <cylinderGeometry args={[r * 0.97, r * rimOuter, shoulder, 48, 1, true]} />
-        <meshPhysicalMaterial
+        <StudioMaterial
           color={frameColor}
           metalness={matte ? 0.62 : 0.94}
           roughness={matte ? 0.24 : 0.16}
@@ -243,7 +244,7 @@ export function LensRing({
       {/* the collar's lit top face */}
       <mesh rotation-y={Math.PI} position-z={faceZ - 0.0005}>
         <ringGeometry args={[r * rimInner, r * rimOuter, 48]} />
-        <meshPhysicalMaterial
+        <StudioMaterial
           color={frameColor}
           metalness={matte ? 0.45 : 0.9}
           roughness={matte ? 0.34 : 0.2}
@@ -255,7 +256,7 @@ export function LensRing({
       {!matte && (
         <mesh rotation-x={Math.PI / 2} position-z={faceZ + chamfer / 2}>
           <cylinderGeometry args={[boreR, r * rimInner, chamfer, 48, 1, true]} />
-          <meshPhysicalMaterial
+          <StudioMaterial
             color={frameColor}
             metalness={0.94}
             roughness={0.18}
@@ -269,7 +270,7 @@ export function LensRing({
           surface in there that still catches light, ring by ring, and that
           is what reads as depth rather than as a hole punched in the plateau */}
       <BarrelSteps outer={boreR} inner={glassR * 1.14} top={-boreTopZ} depth={boreDepth}>
-        <meshPhysicalMaterial
+        <StudioMaterial
           color="#15171c"
           metalness={0.3}
           roughness={0.5}
@@ -281,7 +282,7 @@ export function LensRing({
           standing on however shallow the collar is */}
       <mesh rotation-y={Math.PI} position-z={floorZ}>
         <circleGeometry args={[glassR * 1.14, 48]} />
-        <meshPhysicalMaterial color="#08090c" metalness={0.2} roughness={0.5} envMapIntensity={0.3} />
+        <StudioMaterial color="#08090c" metalness={0.2} roughness={0.5} envMapIntensity={0.3} />
       </mesh>
       {/* the front element: a wide, softly domed dark glass seated on the
           barrel floor (equator on the floor, so its silhouette is exactly its
@@ -291,7 +292,7 @@ export function LensRing({
         {/* kept dark on purpose: at 1.4x the studio softboxes reflected off
             this dome brightly enough to read as a light grey disc, where every
             product shot shows near-black glass with one crisp highlight */}
-        <meshPhysicalMaterial
+        <StudioMaterial
           color={element}
           metalness={0.1}
           roughness={0.06}
@@ -306,7 +307,7 @@ export function LensRing({
           entirely where the real one is transparent. */}
       <mesh position-z={floorZ - glassRise * 0.85} scale={[1, 1, (glassRise * 0.62) / innerR]}>
         <sphereGeometry args={[innerR, 32, 20]} />
-        <meshPhysicalMaterial
+        <StudioMaterial
           color={glint}
           metalness={0.3}
           roughness={0.04}
@@ -325,7 +326,7 @@ export function LensRing({
           bore, and the interior read as pewter where the hardware is black */}
       <mesh rotation-x={Math.PI / 2} position-z={boreTopZ + Math.min(0.002, proud * 0.08)}>
         <cylinderGeometry args={[boreR * 0.99, boreR * 0.99, 0.0016, 48]} />
-        <meshPhysicalMaterial
+        <StudioMaterial
           color="#05070c"
           transparent
           opacity={0.58}
@@ -552,7 +553,7 @@ function AppleLens({
           anodized, bead-blasted metal as the plateau on the Pros, mirror
           polished on the Air and the Duo */}
       <mesh geometry={collarGeometry} rotation-x={-Math.PI / 2}>
-        <meshPhysicalMaterial
+        <StudioMaterial
           color={frameColor}
           metalness={matte ? 0.6 : 0.92}
           roughness={matte ? 0.46 : 0.2}
@@ -562,7 +563,7 @@ function AppleLens({
       </mesh>
       {/* the black lip, crowned just above the glass */}
       <mesh geometry={lipGeometry} rotation-x={-Math.PI / 2}>
-        <meshPhysicalMaterial
+        <StudioMaterial
           color="#050506"
           metalness={0}
           roughness={0.1}
@@ -578,7 +579,7 @@ function AppleLens({
       {/* the barrel's face, stepping down to the bore: dark violet-grey, with
           just enough sheen for each step's chamfer to draw its ring */}
       <BarrelSteps outer={r * maskInner} inner={boreR} top={proud - 0.0004} depth={barrelDepth}>
-        <meshPhysicalMaterial
+        <StudioMaterial
           color="#1d1c24"
           metalness={0.35}
           roughness={0.42}
@@ -589,7 +590,7 @@ function AppleLens({
       {/* the bore */}
       <mesh rotation-x={Math.PI / 2} position-z={glassZ + barrelDepth + (depth - barrelDepth) / 2}>
         <cylinderGeometry args={[boreR * 0.9, boreR, depth - barrelDepth, 48, 1, true]} />
-        <meshPhysicalMaterial
+        <StudioMaterial
           color="#101015"
           metalness={0}
           roughness={0.8}
@@ -605,14 +606,14 @@ function AppleLens({
       {/* the aperture blades, in front of the element */}
       {irisGeometry && (
         <mesh geometry={irisGeometry} rotation-y={Math.PI} position-z={glassZ + depth - elementRise - depth * 0.08}>
-          <meshPhysicalMaterial color="#1b1b21" metalness={0.2} roughness={0.55} envMapIntensity={0.45} />
+          <StudioMaterial color="#1b1b21" metalness={0.2} roughness={0.55} envMapIntensity={0.45} />
         </mesh>
       )}
       {/* the front element on the bore's floor, and the tighter-curved coated
           element that carries the coloured flare */}
       <mesh position-z={glassZ + depth} scale={[1, 1, elementRise / elementR]}>
         <sphereGeometry args={[elementR, 40, 20]} />
-        <meshPhysicalMaterial
+        <StudioMaterial
           color={element}
           metalness={0.1}
           roughness={0.08}
@@ -623,7 +624,7 @@ function AppleLens({
       </mesh>
       <mesh position-z={glassZ + depth - elementRise * 0.5} scale={[1, 1, (elementRise * 0.9) / coreR]}>
         <sphereGeometry args={[coreR, 32, 16]} />
-        <meshPhysicalMaterial
+        <StudioMaterial
           color={glint}
           metalness={0.3}
           roughness={0.04}
@@ -638,7 +639,7 @@ function AppleLens({
       {/* the sapphire cover: its reflection alone, added over the optics */}
       <mesh rotation-y={Math.PI} position-z={glassZ}>
         <circleGeometry args={[r * (collar + lipInner) / 2, 64]} />
-        <meshPhysicalMaterial
+        <StudioMaterial
           color="#000000"
           metalness={0}
           roughness={0.05}
@@ -721,7 +722,7 @@ export function FlashModule({ r, proud = 0.006, fresnel = false }: { r: number; 
             behind it drawn in; a touch self-lit so it stays pale in shadow */}
         <mesh rotation-y={Math.PI} position-z={-0.0013}>
           <circleGeometry args={[r * 0.9, 40]} />
-          <meshPhysicalMaterial
+          <StudioMaterial
             color="#ffffff"
             map={lens}
             emissive="#ffffff"
@@ -742,12 +743,12 @@ export function FlashModule({ r, proud = 0.006, fresnel = false }: { r: number; 
       {/* hairline seam where the window meets the shell */}
       <mesh rotation-y={Math.PI} position-z={-0.0006}>
         <ringGeometry args={[r * 0.95, r, 32]} />
-        <meshPhysicalMaterial color="#4a4b50" metalness={0.3} roughness={0.5} envMapIntensity={0.5} />
+        <StudioMaterial color="#4a4b50" metalness={0.3} roughness={0.5} envMapIntensity={0.5} />
       </mesh>
       {/* the cool glassy margin around the phosphor */}
       <mesh rotation-y={Math.PI} position-z={-0.0011}>
         <ringGeometry args={[core, r * 0.95, 32]} />
-        <meshPhysicalMaterial
+        <StudioMaterial
           color="#a9a7a4"
           metalness={0.08}
           roughness={0.17}
@@ -760,7 +761,7 @@ export function FlashModule({ r, proud = 0.006, fresnel = false }: { r: number; 
           shadow the way the real window does */}
       <mesh scale={[1, 1, proud / core]}>
         <sphereGeometry args={[core, 32, 20]} />
-        <meshPhysicalMaterial
+        <StudioMaterial
           color="#f2ede1"
           emissive="#fff4dc"
           emissiveIntensity={0.18}
@@ -794,7 +795,7 @@ export function SensorWindow({ r, color = '#05060a', lip }: { r: number; color?:
         // matte rim around the window
         <mesh rotation-y={Math.PI} position-z={-0.0025}>
           <ringGeometry args={[r * 0.86, r, 32]} />
-          <meshPhysicalMaterial color="#0a0b0e" metalness={0.2} roughness={0.6} envMapIntensity={0.25} />
+          <StudioMaterial color="#0a0b0e" metalness={0.2} roughness={0.6} envMapIntensity={0.25} />
         </mesh>
       )}
       {/* the window itself. AR-coated black glass, no clearcoat and little
@@ -803,7 +804,7 @@ export function SensorWindow({ r, color = '#05060a', lip }: { r: number; color?:
           product shot shows it black from any side */}
       <mesh rotation-y={Math.PI} position-z={lip ? -0.0013 : -0.0018}>
         <circleGeometry args={[r * (lip ? 0.94 : 0.88), 40]} />
-        <meshPhysicalMaterial color={color} metalness={0} roughness={0.06} specularIntensity={0.15} envMapIntensity={0.8} />
+        <StudioMaterial color={color} metalness={0} roughness={0.06} specularIntensity={0.15} envMapIntensity={0.8} />
       </mesh>
     </group>
   )
@@ -1151,7 +1152,7 @@ export function EdgeSocket({
 
   return (
     <mesh geometry={geometry} position={position}>
-      <meshPhysicalMaterial color={color} metalness={0.12} roughness={0.65} envMapIntensity={0.3} />
+      <StudioMaterial color={color} metalness={0.12} roughness={0.65} envMapIntensity={0.3} />
     </mesh>
   )
 }
@@ -1235,15 +1236,15 @@ export function UsbC({
       {/* stainless receptacle shell - its rim ring catches light just inside the
           lip; kept dim so the inner walls stay in shadow like the real ports */}
       <mesh geometry={parts.shell}>
-        <meshPhysicalMaterial color="#43464c" metalness={0.7} roughness={0.5} envMapIntensity={0.35} />
+        <StudioMaterial color="#43464c" metalness={0.7} roughness={0.5} envMapIntensity={0.35} />
       </mesh>
       {/* matte-black cavity floor behind everything */}
       <mesh geometry={parts.floor}>
-        <meshPhysicalMaterial color="#050608" metalness={0.05} roughness={0.75} envMapIntensity={0.15} />
+        <StudioMaterial color="#050608" metalness={0.05} roughness={0.75} envMapIntensity={0.15} />
       </mesh>
       {/* the gold pin tongue, rooted in the floor */}
       <mesh geometry={parts.tongue}>
-        <meshPhysicalMaterial color="#b18e4c" metalness={0.7} roughness={0.4} envMapIntensity={1.1} />
+        <StudioMaterial color="#b18e4c" metalness={0.7} roughness={0.4} envMapIntensity={1.1} />
       </mesh>
     </group>
   )

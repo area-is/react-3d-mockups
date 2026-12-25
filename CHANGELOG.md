@@ -7,6 +7,47 @@ breaking change can ship in a minor release, and is always listed under
 
 ## Unreleased
 
+### Added
+
+- **`surfaceFinish`: how a live surface takes the studio's light.** Screens and
+  printed faces are DOM behind the canvas, so until now no light reached them:
+  the reflection on a phone's border stopped dead at the edge of the display,
+  and every face of a box was equally bright. Each surface now has a finish,
+  `'glass'`, `'antiglare'`, `'gloss'`, `'satin'`, `'matte'` or `'none'`. Displays
+  reflect the studio's softboxes along with the glass around them, and prints
+  are shaded by the way they face as well.
+
+  Every model sets the finish its real surface has. Override it for a whole
+  mockup or `MockupCanvas` with `surfaceFinish`, or for one region on its slot.
+  `surfaceFinish="none"` draws a surface as before, in your exact colours.
+- `drawLightformer` in `react-3d-mockups/core`: the scale and the falloff map
+  that draw a `StudioLightformer` with its new `feather`.
+
+### Changed
+
+- **Content no longer renders at its exact CSS colour by default.** A printed
+  face square to the camera shows at 97% of it, faces turned away or down
+  darker, and displays gain reflections. Set `surfaceFinish="none"` where a
+  colour has to match.
+- The studio's softboxes fade out at their edges, so a reflection in glass is a
+  gradient rather than a hard-edged band. They put the same light on the
+  models as before.
+- The glass around a display and the display itself are now one material, at
+  1.4% reflectance, where current anti-reflective coatings sit. The borders
+  used to reflect 4%.
+- The MacBook deck and lid lose the clearcoat they had: anodised aluminium has
+  none, and under it the silver deck went to white plastic.
+
+### Fixed
+
+- **`envMapIntensity` had no effect on any model.** three.js ignores a
+  material's own value when the light comes from `scene.environment`, as the
+  studio's does, so none of the reflection levels set on keycaps, tyres, lens
+  bores, chrome and paint did anything. They now do, most visibly on laptop
+  keyboards, which are black again rather than grey.
+- The bus shelter's glass was both transmissive and transparent, which rendered
+  the whole scene a second time to tint the panes twice.
+
 ## 0.3.0 - 2026-12-25
 
 ### Added

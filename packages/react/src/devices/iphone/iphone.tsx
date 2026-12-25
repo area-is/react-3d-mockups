@@ -3,6 +3,7 @@ import * as THREE from 'three'
 import { RoundedBox } from '@react-three/drei'
 import type { ThreeElements } from '@react-three/fiber'
 import {
+  DISPLAY_GLASS,
   IPHONE_COLORWAYS,
   findColorway,
   railColor,
@@ -35,6 +36,7 @@ import {
   USB_CUT_DEPTH,
 } from '../details'
 import { collectSlots, createSlots, resolveSurface, type SurfaceProps } from '../../slots'
+import { StudioMaterial } from '../../studio-material'
 
 type GroupProps = ThreeElements['group']
 
@@ -394,12 +396,12 @@ function IPhoneImpl({
         {/* back shell colorway - glass on the 17 / Air, anodized aluminum on
             the Pros (see `shellFinish`) */}
         <mesh geometry={backGeometry} rotation-y={Math.PI} position-z={-shellZ}>
-          <meshPhysicalMaterial color={color} {...shellFinish} />
+          <StudioMaterial color={color} {...shellFinish} />
         </mesh>
 
         {/* cover glass (the black ring visible around the display) */}
         <mesh geometry={glassGeometry} position-z={body.depth / 2 + 0.002}>
-          <meshPhysicalMaterial color="#020205" metalness={0.1} roughness={0.08} clearcoat={1} />
+          <meshPhysicalMaterial color="#020205" {...DISPLAY_GLASS} />
         </mesh>
 
         {/* Ceramic Shield window on the aluminum unibody (Pro / Pro Max) */}
@@ -427,7 +429,7 @@ function IPhoneImpl({
             rotation-y={Math.PI}
             position={[rearCamera.frame.x, rearCamera.frame.y, -shellZ]}
           >
-            <meshPhysicalMaterial color={pedestalColor} {...pedestalFinish} />
+            <StudioMaterial color={pedestalColor} {...pedestalFinish} />
           </mesh>
         )}
 
@@ -478,7 +480,7 @@ function IPhoneImpl({
               // moment the device turns
               <mesh rotation-y={Math.PI} position-z={-0.0008}>
                 <circleGeometry args={[r, 20]} />
-                <meshPhysicalMaterial
+                <StudioMaterial
                   color="#08090c"
                   metalness={0.1}
                   roughness={0.7}
@@ -497,7 +499,7 @@ function IPhoneImpl({
             rotation-y={Math.PI}
             position={[0, spec.logo.y, -body.depth / 2 - (backWindow ? 0.021 : 0.0085)]}
           >
-            <meshPhysicalMaterial
+            <StudioMaterial
               color={logoColor}
               metalness={0.55}
               roughness={0.08}
@@ -581,6 +583,7 @@ function IPhoneImpl({
 
         {/* the live screen: real DOM, CSS3D-transformed onto the display */}
         <DeviceScreen
+          finish="glass"
           width={landscape ? display.height : display.width}
           height={landscape ? display.width : display.height}
           radius={display.radius}
