@@ -150,14 +150,27 @@ or `gpt-image-2.6-flare`: they are one release at one price, and
 `examples/remotion/scripts/generate-art.py` pins `-sunburst`. The images
 already committed were made with GPT Image 2.5 and do not need regenerating.
 
-Three things about 2.6 that are easy to trip over:
+Send requests through the [Batch API](https://developers.openai.com/api/docs/guides/batch)
+unless there is a reason not to. It is half the price. A batch can take up to
+24 hours, though one-image tests came back in under two minutes. 2.6 did not
+support it at launch, so the two scripts, `generate-art.py` and `apps/docs/scripts/generate-feature-art.py`,
+still send synchronous requests. A batch is a JSONL file with one request per
+line, and each file holds one model and one endpoint:
 
-- **No Batch API.** A batch naming either 2.6 model fails validation with
-  `model_not_found`, so every request is synchronous, on the generations and
-  the edits endpoint alike.
+```json
+{"custom_id": "lemon", "method": "POST", "url": "/v1/images/generations", "body": {"model": "gpt-image-2.6-sunburst", "prompt": "...", "size": "1024x1024", "quality": "low", "background": "transparent", "output_format": "png"}}
+```
+
+An edit goes to `/v1/images/edits`. A JSONL line cannot carry an uploaded file,
+so the source image goes in the body as
+`"images": [{"image_url": "data:image/png;base64,..."}]`, or as a `file_id`.
+
+Two things about 2.6 that are easy to trip over:
+
 - **It costs more at `low` than 2.5 did.** 664 image output tokens at
   1536x1024 or 1024x1536 and 824 at 1024x1024 (2.5 used 158 and 196), so
-  about $0.02-0.025 an image at $30 per 1M.
+  about $0.01-0.012 an image in a batch at $15 per 1M, and twice that
+  synchronously.
 - **A subject comes back at alpha 254, never 255.** Trimming on a low alpha
   threshold, as `generate-art.py` does, is unaffected; a check that treats
   anything under 255 as see-through would flag every picture.

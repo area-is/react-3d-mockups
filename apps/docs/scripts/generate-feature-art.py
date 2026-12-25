@@ -165,7 +165,7 @@ def main(argv):
     unknown = [name for name in wanted if name not in ART]
     if unknown:
         sys.exit(f'unknown art: {", ".join(unknown)}')
-    # Synchronous requests (2.6 has no Batch API), four at once.
+    # Synchronous requests, four at once.
     with ThreadPoolExecutor(max_workers=4) as pool:
         list(pool.map(make, wanted))
 
