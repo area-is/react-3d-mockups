@@ -2,17 +2,17 @@
 
 import type { CSSProperties, ReactNode } from 'react'
 import { useSurfaceOptional } from 'react-3d-mockups'
-import { damier, gyre, halftone, ortho } from 'tabbied/patterns'
-import { FONT, Pattern } from './swiss-art'
+import { FONT } from './swiss-art'
 import { Photo } from './label-art'
 import { asset } from '@/lib/base-path.mjs'
 
 /**
  * Three of the device screens carry a real product rather than a poster: a
- * watch face laid out for a round display, a studio's website on the laptop,
- * and a digital newspaper across the Fold's two pages. They are ordinary
- * React components - which is the point of a live DOM screen - and the
- * newspaper's photographs are generated (see `/art/news-*.webp`).
+ * watch face laid out for a round display and a digital newspaper across the
+ * Fold's two pages, both here, and a studio's website on the laptop, in
+ * `raster-site.tsx`. They are ordinary React components - which is the point
+ * of a live DOM screen - and the newspaper's photographs are generated (see
+ * `/art/news-*.webp`).
  *
  * No headings or landmarks, in these or any of the screen art: every tag here
  * lands in the host page's DOM. Set as `<h1>`/`<article>`/`<nav>`, the laptop's
@@ -101,138 +101,6 @@ export function WatchFace() {
           {stat('68°', 'SUNNY', '#5ec8ff')}
         </div>
       </div>
-    </div>
-  )
-}
-
-/* ------------------------------------------------------------------ */
-/*  MacBook Air                                                        */
-/* ------------------------------------------------------------------ */
-
-const SITE_INK = '#141414'
-const SITE_PAPER = '#f4f2ec'
-const SITE_ACCENT = '#e1341e'
-const SITE_MUTED = '#6b6963'
-
-/**
- * A design studio's website: a strict grid, one typeface set tight, one
- * accent, and the studio's generative pieces doing the work photography
- * would. The hero pattern is live - it reseeds itself - because this is a
- * screen and the page is here to say so.
- */
-export function SampleWebsite() {
-  const cards: [typeof damier, string, string, string, string, string][] = [
-    [damier, 'kunsthalle', 'Kunsthalle Basel', 'Identity system · 2026', '#e6f0ee', '#0f8b8d'],
-    [ortho, 'meridian', 'Meridian Transit', 'Wayfinding · 2025', '#f1e6d8', '#ff6a1a'],
-    [halftone, 'niggli', 'Verlag Niggli', 'Editorial design · 2025', '#e9e4f2', '#5b3fa0'],
-  ]
-  const link: CSSProperties = { fontSize: 15, fontWeight: 600, letterSpacing: '-0.01em' }
-  return (
-    <div
-      style={{
-        width: '100%',
-        height: '100%',
-        boxSizing: 'border-box',
-        background: SITE_PAPER,
-        color: SITE_INK,
-        fontFamily: FONT,
-        letterSpacing: '-0.015em',
-        display: 'flex',
-        flexDirection: 'column',
-        overflow: 'hidden',
-        userSelect: 'none',
-      }}
-    >
-      <div
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          padding: '22px 48px',
-          borderBottom: `1px solid ${SITE_INK}`,
-        }}
-      >
-        <div style={{ display: 'flex', alignItems: 'center', gap: 12, fontWeight: 700, fontSize: 19, letterSpacing: '-0.035em' }}>
-          <span style={{ width: 14, height: 14, background: SITE_ACCENT, display: 'inline-block' }} />
-          Raster Studio
-        </div>
-        <div style={{ display: 'flex', gap: 34, fontSize: 15, fontWeight: 500 }}>
-          <span style={{ borderBottom: `2px solid ${SITE_INK}`, paddingBottom: 2 }}>Work</span>
-          <span>Studio</span>
-          <span>Journal</span>
-          <span>Contact</span>
-        </div>
-        <span
-          style={{
-            background: SITE_INK,
-            color: SITE_PAPER,
-            fontSize: 14,
-            fontWeight: 600,
-            padding: '9px 16px',
-            borderRadius: 999,
-          }}
-        >
-          Start a project →
-        </span>
-      </div>
-
-      <section style={{ display: 'grid', gridTemplateColumns: '7fr 5fr', gap: 48, padding: '52px 48px 40px' }}>
-        <div style={{ display: 'flex', flexDirection: 'column' }}>
-          <div style={{ display: 'flex', gap: 14, alignItems: 'baseline', fontSize: 13, fontWeight: 600, letterSpacing: '-0.01em' }}>
-            <span style={{ color: SITE_ACCENT }}>01</span>
-            <span style={{ color: SITE_MUTED }}>Design studio · Zürich — Lisbon</span>
-          </div>
-          <div style={{ margin: '22px 0 24px', fontSize: 76, lineHeight: 0.97, fontWeight: 700, letterSpacing: '-0.045em', color: SITE_INK }}>
-            Systems that make good work inevitable.
-          </div>
-          <p style={{ margin: 0, maxWidth: 540, fontSize: 19, lineHeight: 1.45, color: '#3a3833' }}>
-            We design identities, interfaces and the grids underneath them, for teams who would rather ship one
-            coherent thing than a hundred clever ones.
-          </p>
-          <div style={{ marginTop: 'auto', display: 'flex', gap: 28, paddingTop: 24 }}>
-            <span style={link}>Selected work →</span>
-            <span style={{ ...link, color: SITE_MUTED }}>How we work →</span>
-          </div>
-        </div>
-        <div style={{ position: 'relative', borderRadius: 6, overflow: 'hidden', background: SITE_INK, minHeight: 300 }}>
-          <div style={{ position: 'absolute', inset: 0 }}>
-            <Pattern pattern={gyre} live palette={[SITE_INK, SITE_PAPER, SITE_ACCENT]} grid="6x9" />
-          </div>
-          <span
-            style={{
-              position: 'absolute',
-              left: 16,
-              bottom: 14,
-              color: SITE_PAPER,
-              fontSize: 12,
-              fontWeight: 600,
-              letterSpacing: '-0.01em',
-              opacity: 0.85,
-            }}
-          >
-            Fig. 01 — Rotation study
-          </span>
-        </div>
-      </section>
-
-      <section style={{ flex: 1, minHeight: 0, display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 24, padding: '0 48px' }}>
-        {cards.map(([pattern, seed, title, meta, ground, accent]) => (
-          <div key={seed} style={{ display: 'flex', flexDirection: 'column', gap: 12, minHeight: 0 }}>
-            <div style={{ flex: 1, minHeight: 0, borderRadius: 6, overflow: 'hidden', background: ground }}>
-              <Pattern pattern={pattern} seed={`raster-${seed}`} palette={[ground, SITE_INK, accent]} grid="4x6" />
-            </div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', fontSize: 14 }}>
-              <strong style={{ fontWeight: 600 }}>{title}</strong>
-              <span style={{ color: SITE_MUTED }}>{meta}</span>
-            </div>
-          </div>
-        ))}
-      </section>
-
-      <footer style={{ display: 'flex', justifyContent: 'space-between', padding: '22px 48px 24px', fontSize: 13, color: SITE_MUTED }}>
-        <span>© 2026 Raster Studio · Zürich — Lisbon</span>
-        <span>Instagram · Are.na · Newsletter</span>
-      </footer>
     </div>
   )
 }

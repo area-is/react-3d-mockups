@@ -69,7 +69,9 @@ import {
 } from '../screens/package-art'
 import { BoxEnd, BoxSide, BoxTop } from '@/app/examples/fleet/fleet-art'
 import { LIVERIES } from '@/app/examples/fleet/fleet-data'
-import { Newspaper, SampleWebsite, WatchFace } from '../screens/device-apps'
+import { Newspaper, WatchFace } from '../screens/device-apps'
+import { SampleWebsite } from '../screens/raster-site'
+import { SampleFilmEdit } from '../screens/film'
 import {
   SamplePrintedFieldGraphics,
   SampleCheckerGraphics,
@@ -77,7 +79,6 @@ import {
   SampleEpicentreGraphics,
   SampleLineFieldGraphics,
   SampleHalftoneGraphics,
-  SampleRhythmGraphics,
   SampleRotationGraphics,
   SampleTurnsGraphics,
 } from '../screens/swiss-art'
@@ -497,7 +498,7 @@ const DEVICES: Entry[] = [
     id: 'studio-display',
     res: pxRes('studioDisplay'),
     colorways: STUDIO_DISPLAY_COLORWAYS,
-    content: () => <SampleRhythmGraphics />,
+    content: () => <SampleFilmEdit />,
     render: ({ color, screen, surface, surfaceStyle, resolution }) => <StudioDisplay color={color} surfaceBackground={surface} surfaceStyle={surfaceStyle} resolution={resolution}>{screen}</StudioDisplay>,
   },
 ]

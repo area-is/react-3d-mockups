@@ -58,7 +58,7 @@ import {
 } from 'react-3d-mockups'
 import { CAROUSEL_ART, SAMPLE_ART, carouselArtName, carouselArtNode } from '@/components/mockup-explorer/carousel-art'
 import { BillboardAdArt, BusAdArt } from '@/components/screens/print-art'
-import { SampleWebsite } from '@/components/screens/device-apps'
+import { SampleWebsite } from '@/components/screens/raster-site'
 import { SampleHalftoneGraphics } from '@/components/screens/swiss-art'
 
 /**

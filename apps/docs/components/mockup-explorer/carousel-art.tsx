@@ -8,13 +8,14 @@ import {
   SampleEpicentreGraphics,
   SampleLineFieldGraphics,
   SampleHalftoneGraphics,
-  SampleRhythmGraphics,
   SampleRotationGraphics,
   SampleTurnsGraphics,
 } from '../screens/swiss-art'
 import { JacketBack, JacketCover, JacketSpine } from '../screens/book-jacket'
 import { SleeveBack, SleeveCover, SleeveLabelA, SleeveLabelB } from '../screens/record-sleeve'
-import { Newspaper, SampleWebsite, WatchFace } from '../screens/device-apps'
+import { Newspaper, WatchFace } from '../screens/device-apps'
+import { SampleWebsite } from '../screens/raster-site'
+import { SampleFilm, SampleFilmEdit } from '../screens/film'
 import { CartonBack, CartonFacts, CartonFront, CartonRoof, CartonRoofBack, CartonStory } from '../screens/carton-art'
 import {
   BagBack,
@@ -136,8 +137,8 @@ export const CAROUSEL_ART: Readonly<Record<string, CarouselFaces>> = {
   galaxyTab: { screen: 'SampleCheckerGraphics' },
   appleWatch: { screen: 'SampleWatchDialGraphics' },
   galaxyWatch: { screen: 'WatchFace' },
-  studioDisplay: { screen: 'SampleRhythmGraphics' },
-  tv: { screen: 'SampleRhythmGraphics' },
+  studioDisplay: { screen: 'SampleFilmEdit' },
+  tv: { screen: 'SampleFilm' },
   homeView: { screen: 'SampleEpicentreGraphics' },
 
   // Print objects carry as many faces as the thing has.
@@ -244,7 +245,8 @@ const ART: Readonly<Record<string, (finish: string, at: ArtPlacement) => ReactNo
   SampleEpicentreGraphics: () => <SampleEpicentreGraphics />,
   SampleCheckerGraphics: () => <SampleCheckerGraphics />,
   SampleWatchDialGraphics: () => <SampleWatchDialGraphics />,
-  SampleRhythmGraphics: () => <SampleRhythmGraphics />,
+  SampleFilmEdit: () => <SampleFilmEdit />,
+  SampleFilm: () => <SampleFilm />,
   SamplePrintedFieldGraphics: () => <SamplePrintedFieldGraphics />,
   BillboardAdArt: () => <BillboardAdArt />,
   Newspaper: () => <Newspaper />,

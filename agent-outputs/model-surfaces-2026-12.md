@@ -131,6 +131,33 @@ On a closed device it is one column, and night falls part way down the page.
 
 ![The Meridian, before and after](model-surfaces-2026-12/meridian.jpg)
 
+## Raster Studio
+
+The website on the laptops was a studio template: cream ground, black pill button, numbered
+eyebrow, three cards. The camera housing covered part of its menu.
+
+*Raster* is the word for a grid and for a halftone screen, and the new page is both. It has
+six columns, and one photograph runs across all of them through a finer screen in each, from
+two dots a column to twenty-one. The headline says what that shows: it holds up at any size.
+The clients along the foot are the other brands on this site's mockups. The page moves
+through them every five seconds, and each dot grows or shrinks into the next picture.
+
+## Slack Water
+
+The Studio Display and the TV showed *Rhythmus*, one more flat geometric pattern in a set
+where the phones, tablets and watches already carry one each. It is gone. The display now
+shows work somebody would do on it: a film being cut.
+
+The picture is a widescreen frame, 2.39 to 1, the full width of the display. What a 16:9
+screen has left under it is the timeline, with every shot as long as it is held and the
+playhead crossing each cut as the picture does. The film is the trailer for *Slack Water*, a
+documentary about life on an island, cut from photographs the site already had. The title
+sits on the still water of the opening shot.
+
+The TV plays the finished film: the same cut on the same clock, full screen and subtitled.
+
+![Raster Studio and Slack Water, before and after](model-surfaces-2026-12/screens.jpg)
+
 ## The visual baselines
 
 Every baseline in `apps/docs/visual-baselines/` changed, because the light changed. On the
