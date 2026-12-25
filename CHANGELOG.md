@@ -7,6 +7,8 @@ breaking change can ship in a minor release, and is always listed under
 
 ## Unreleased
 
+## 0.4.0 - 2026-12-25
+
 ### Added
 
 - **`surfaceFinish`: how a live surface takes the studio's light.** Screens and
