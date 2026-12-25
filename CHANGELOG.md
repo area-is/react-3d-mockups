@@ -7,6 +7,8 @@ breaking change can ship in a minor release, and is always listed under
 
 ## Unreleased
 
+## 0.3.0 - 2026-12-25
+
 ### Added
 
 - **The Google Pixel 11 line (`PixelMockup`, `<Pixel>`).** The library's first
@@ -158,6 +160,35 @@ breaking change can ship in a minor release, and is always listed under
   footing, and four stringers and the torsion tube give the back some relief.
   There are no bolts, gussets or bracing: from any normal viewing distance
   they were noise around the face.
+- **Street furniture and shopfronts are modelled piece by piece.** Five objects
+  whose hardware was plain blocks and cylinders now have the parts the real
+  ones are made of. No prop changes, and every live region keeps its size and
+  place, but the bodies look different enough that a visual regression test
+  will notice.
+  - `BusShelter`: three glass bays clamped to rear columns, where there was
+    one sheet, under a roof with rafters, a recessed soffit and a light bar.
+    The bench is four timber slats on shaped steel legs, and the lightbox has
+    a framed door with a lock.
+  - `Storefront`: panelled stall risers on a slate plinth, scrolled brackets
+    under a stepped cornice that runs round all four sides, and a door with a
+    kickplate, a proper pull handle and a lock.
+  - `DOOHTotem`: slatted louvres where there were flat dark bands, a trim
+    round the cover glass, a light sensor, and a service seam and lock on the
+    side.
+  - `RollupBanner`: a teardrop base cassette with sculpted end caps and rubber
+    feet, in place of a squashed cylinder, and a three-section telescoping
+    pole.
+  - `AFrameSign`: each panel is two full-length stiles and two rails with the
+    grain running along each, so the seam where the legs joined is gone. Leaf
+    hinges replace the plain barrels, and folding steel stays the webbing.
+- **Glass and gloss reflect the studio.** `PosterFrame`'s `glazing` and
+  `Magazine`'s `glossy` laid a fixed white gradient over your design, which
+  stayed put however the object turned. Both are now a physically lit film,
+  faint head on and bright at a grazing angle, whose highlights move as the
+  camera does. `IDCard`, `DOOHTotem` and the `BusShelter` posters have the
+  same film over their live faces. The credit card's laminate already worked
+  this way, and the material is now exported from `/core` as
+  `createSurfaceSheenMaterial`.
 - **Print and packaging bodies have a surface, not just a colour.** Nine
   objects were lit as one flat colour wherever your design does not print,
   which is what gave them away as renders. They now carry procedural grain,
@@ -184,6 +215,22 @@ breaking change can ship in a minor release, and is always listed under
   for the `FIBRE`, `SHEETS`, `WEAVE` and `WOOD` grains, and
   `grainTint(FIBRE, color, 2)` is the `map` that leaves pale stock alone.
 
+- **Print and packaging hardware.**
+  - `PosterFrame`: the optional mat has a 45° bevel showing its white core,
+    and the hanger on the back has real teeth and brass tacks.
+  - `IDCard`: the two halves of the lanyard drape out of a ribbed crimp, which
+    hangs from an oval link, and the hook's gate has a thumb lever.
+  - `ShoppingBag`: the handles are twisted three-ply cord with a round section
+    all the way over. They were a stretched ring, which flattened the cord.
+    The twist is a new `/core` grain, `CORD`.
+  - `VinylRecord`: the dead wax and the outer rim are mirror gloss, the label
+    has its pressing ring, and the inner sleeve has clipped corners.
+  - `Book`: striped burgundy and cream headbands, where they were one red.
+  - `ProductBox`: a faint paperboard fibre, and a tuck-flap seam with a thumb
+    notch when the top is unprinted.
+- **`Bus` mirrors hang from curved tubes**, not two square bars meeting at a
+  corner.
+
 - **Device details that read as drawn rather than made.**
   - **Phone, foldable and tablet cameras.** Every lens barrel now steps down
     to its glass in fine chamfered rings, each catching its own arc of light,
@@ -196,11 +243,22 @@ breaking change can ship in a minor release, and is always listed under
   - **Watch straps.** Both ends of the Ocean Band and the Galaxy bands are
     rounded tongues. They were capped flat, so the end that stands past the
     buckle looked cut off. `sweptStrapGeometry` takes a `tip` for this.
+  - **Galaxy Tab cameras and flash.** These are now the same machined rings
+    and flash the phones have, in place of stacked flat discs.
+  - **Rolled edges.** The iPad Pro's camera pod, the Fold's camera plateau and
+    the Studio Display's enclosure and stand shade as one continuous
+    highlight instead of visible bands. The helper is exported from `/core`
+    as `smoothShaded`.
+  - **Studio Display ports.** Each has a metal sleeve and a contact tongue.
   - **Milk carton.** The sealed fin carries the heat seal's crimp on both
     flanks and is one thickness end to end; the block at each end is gone,
     and `MILK_CARTON.fin.knuckle` with it.
 
-  These cost a device import 0.1 to 0.2 KB gzip, and the carton nothing.
+  These cost a device import 0.1 to 0.2 KB gzip, the Studio Display 0.3 KB
+  and the carton nothing. The signage, gloss and hardware work above costs
+  `BusShelter` 1.6 KB, `VinylRecord` 1.0 KB, and `ProductBox`, `RollupBanner`,
+  `PosterFrame`, `Storefront`, `DOOHTotem` and `IDCard` 0.7 to 0.9 KB each.
+  Every other object pays 0.3 KB or less.
 
 ### Fixed
 
@@ -285,6 +343,22 @@ breaking change can ship in a minor release, and is always listed under
   drawn as its own flat capsule, so every joint showed the rounded end of
   each stroke meeting there. The strokes now sort by depth and read as solid
   pressed characters.
+- **Bus shelter: the flag's pole ran through its sign.** The pole was thicker
+  than the panel and centred on it, so it showed down the middle of both
+  faces. The sign now hangs off the side of the pole on two clamps.
+- **Storefront: the corner posts stood above the roof.** They ended about
+  34 mm over it. They now stop under the cornice.
+- **ID card: the lanyard flickered above the crimp**, where its two halves
+  crossed in the same plane. They are now separate layers.
+- **Product box: the glue seam flickered through a printed left panel**,
+  because both were drawn at the same depth. The seam is now drawn only on
+  bare stock.
+- **Studio Display: a dashed line flickered across the stand**, where the foot
+  and the arm overlapped. The foot now ends inside the arm.
+- **Watches: the short strap ran on past the buckle.** On the Galaxy Watch 8
+  and 9, the Galaxy Watch Ultra 2 and the Ultra 4's Ocean Band it now stops at
+  the buckle's hinge bar, and the tongue pivots from that bar rather than the
+  opposite one. `band.pinStrapEnd` changed to match in those specs.
 - **Shopping bag: the handle cords came through the board.** Each cord drew a
   dark line down the outside of an unprinted back, and stood in front of the
   glued patch meant to cover it. The cords now run inside the wall, under
