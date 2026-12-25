@@ -24,8 +24,9 @@ otherwise**, even for a single image. If a batch is slow or fails, say so and
 ask; don't fall back to synchronous requests on your own.
 
 `examples/remotion/scripts/generate-art.py` and
-`apps/docs/scripts/generate-feature-art.py` predate this rule and still send
-synchronous requests, so don't run them as they are unless told to.
+`apps/docs/scripts/generate-feature-art.py` already do all of this. Run them in
+the background, since they wait for the batch, and don't pass `--sync` unless
+told to.
 
 "Generated images" in [CONTRIBUTING.md](CONTRIBUTING.md#generated-images) has
 the batch format, the costs and how to prompt for a clean cut-out.

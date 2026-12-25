@@ -164,6 +164,11 @@ OPENAI_API_KEY=... npm run art                   # only the missing ones
 OPENAI_API_KEY=... npm run art -- kite-runner    # just these
 ```
 
+Requests go through OpenAI's Batch API, at half the price, and the script waits
+for the result, which can take anything from a minute to 24 hours. Stop it
+whenever you like; the next run picks the same batch up again. `--sync` asks for
+each picture directly instead.
+
 Two things it learned. Asked for a transparent background alone, the model
 stood a lemon on an opaque white studio floor; naming every kind of ground it
 must leave out (floor, shadow, backdrop, reflection, glow) gave clean

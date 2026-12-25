@@ -15,6 +15,11 @@ images; see CONTRIBUTING.md), trims the empty margin, and writes
     OPENAI_API_KEY=... python3 scripts/generate-feature-art.py rendering    # just these (regenerates)
     OPENAI_API_KEY=... python3 scripts/generate-feature-art.py --all        # everything again
 
+Requests go through the Batch API: half the price, but it can take anything from
+a minute to 24 hours. The script waits. Stop it whenever you like, and the next
+run picks the same batch up again (delete `out/feature-art-raw/batch.json` to forget it).
+`--sync` asks for each picture directly instead.
+
 Raw PNGs are kept in `out/feature-art-raw/` (git-ignored), and `--finish`
 re-trims them without asking for new ones.
 
@@ -22,6 +27,7 @@ Needs Python 3 with Pillow and requests.
 """
 
 import base64
+import json
 import os
 import sys
 import time
@@ -36,6 +42,13 @@ QUALITY = 'low'
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / 'out' / 'feature-art-raw'
 OUT = ROOT / 'public' / 'features'
+
+# The batch that is under way. A batch can take up to 24 hours, so a run that
+# is stopped must not lose it: the next run waits for this one before it asks
+# (and pays) for anything else.
+PENDING = RAW / 'batch.json'
+FINISHED = ('completed', 'failed', 'expired', 'cancelled')
+POLL_SECONDS = 15
 
 # Asking for "transparent" is not enough on its own: the model reaches for
 # paper, a vignette or a dark plate behind white lines unless each is ruled
@@ -102,8 +115,9 @@ def headers():
     return {'Authorization': f'Bearer {key}'}
 
 
-def request(name, size, prompt):
-    fields = {
+def fields(name):
+    size, prompt = ART[name]
+    return {
         'model': MODEL,
         'prompt': f'{prompt} {STYLE}',
         'size': size,
@@ -111,9 +125,80 @@ def request(name, size, prompt):
         'background': 'transparent',
         'output_format': 'png',
     }
+
+
+def api(method, path, **kwargs):
+    """Call the API. Only a GET is retried: a repeated POST could pay for a batch twice."""
+    for attempt in range(5 if method == 'GET' else 1):
+        if attempt:
+            time.sleep(2 ** attempt)
+        try:
+            res = requests.request(method, f'https://api.openai.com/v1{path}', headers=headers(), timeout=300, **kwargs)
+        except requests.RequestException as problem:
+            error = str(problem)
+            continue
+        if res.ok:
+            return res
+        error = f'{res.status_code} {res.text[:300]}'
+        if res.status_code < 500 and res.status_code != 429:
+            break
+    raise RuntimeError(f'{method} {path}: {error}')
+
+
+def submit(names):
+    """Send one batch and write down its id, so a run that is stopped can pick it up again."""
+    endpoint = '/v1/images/generations'
+    lines = []
+    for name in names:
+        body = fields(name)
+        lines.append(json.dumps({'custom_id': name, 'method': 'POST', 'url': endpoint, 'body': body}))
+    upload = api('POST', '/files', data={'purpose': 'batch'}, files={'file': ('feature-art.jsonl', '\n'.join(lines) + '\n')}).json()
+    batch = api(
+        'POST',
+        '/batches',
+        json={'input_file_id': upload['id'], 'endpoint': endpoint, 'completion_window': '24h'},
+    ).json()
+    RAW.mkdir(parents=True, exist_ok=True)
+    PENDING.write_text(json.dumps({'id': batch['id'], 'names': names}))
+    print(f'{batch["id"]}: sent {", ".join(names)}', flush=True)
+    return batch['id']
+
+
+def collect(batch_id):
+    """Wait for a batch, save the pictures it made, and return their names."""
+    status = None
+    while status not in FINISHED:
+        if status:
+            time.sleep(POLL_SECONDS)
+        batch = api('GET', f'/batches/{batch_id}').json()
+        if batch['status'] != status:
+            status = batch['status']
+            print(f'{batch_id}: {status}', flush=True)
+    for problem in (batch.get('errors') or {}).get('data') or []:
+        print(f'  {problem.get("message")}', flush=True)
+    made = []
+    # An expired batch still returns whatever it finished, with the rest as errors.
+    for file_id in filter(None, (batch.get('output_file_id'), batch.get('error_file_id'))):
+        for line in api('GET', f'/files/{file_id}/content').content.splitlines():
+            result = json.loads(line)
+            name = result['custom_id']
+            body = (result.get('response') or {}).get('body') or {}
+            if not body.get('data'):
+                print(f'  {name}: {result.get("error") or body.get("error")}', flush=True)
+                continue
+            (RAW / f'{name}.png').write_bytes(base64.b64decode(body['data'][0]['b64_json']))
+            width, height = finish(name)
+            made.append(name)
+            print(f'  {name}: {width}x{height}', flush=True)
+    PENDING.unlink(missing_ok=True)
+    return made
+
+
+def request(name):
+    """Ask for one picture directly (`--sync`)."""
     for attempt in range(4):
         try:
-            res = requests.post('https://api.openai.com/v1/images/generations', headers=headers(), json=fields, timeout=300)
+            res = requests.post('https://api.openai.com/v1/images/generations', headers=headers(), json=fields(name), timeout=300)
             res.raise_for_status()
             return base64.b64decode(res.json()['data'][0]['b64_json'])
         except requests.RequestException as error:
@@ -145,10 +230,9 @@ def finish(name):
 
 
 def make(name):
-    size, prompt = ART[name]
     started = time.time()
     RAW.mkdir(parents=True, exist_ok=True)
-    (RAW / f'{name}.png').write_bytes(request(name, size, prompt))
+    (RAW / f'{name}.png').write_bytes(request(name))
     width, height = finish(name)
     print(f'{name}: {width}x{height} in {time.time() - started:.0f}s', flush=True)
 
@@ -159,15 +243,29 @@ def main(argv):
             if (RAW / f'{name}.png').exists():
                 print(name, finish(name))
         return
-    wanted = list(ART) if '--all' in argv else [a for a in argv if not a.startswith('--')]
-    if not wanted:
-        wanted = [name for name in ART if not (OUT / f'pen-{name}.webp').exists()]
-    unknown = [name for name in wanted if name not in ART]
+    named = list(dict.fromkeys(a for a in argv if not a.startswith('--')))
+    unknown = [name for name in named if name not in ART]
     if unknown:
         sys.exit(f'unknown art: {", ".join(unknown)}')
-    # Synchronous requests, four at once.
-    with ThreadPoolExecutor(max_workers=4) as pool:
-        list(pool.map(make, wanted))
+    sync = '--sync' in argv
+    made = []
+    if PENDING.exists() and not sync:
+        pending = json.loads(PENDING.read_text())
+        print(f'{pending["id"]}: picking up {", ".join(pending["names"])}', flush=True)
+        made = collect(pending['id'])
+    if '--all' in argv or named:
+        wanted = [name for name in (list(ART) if '--all' in argv else named) if name not in made]
+    else:
+        wanted = [name for name in ART if not (OUT / f'pen-{name}.webp').exists()]
+    if sync:
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            list(pool.map(make, wanted))
+        return
+    if wanted:
+        made += collect(submit(wanted))
+    failed = [name for name in wanted if name not in made]
+    if failed:
+        sys.exit(f'not made: {", ".join(failed)}')
 
 
 if __name__ == '__main__':

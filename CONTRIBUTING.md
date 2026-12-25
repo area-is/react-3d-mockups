@@ -152,10 +152,12 @@ already committed were made with GPT Image 2.5 and do not need regenerating.
 
 Send requests through the [Batch API](https://developers.openai.com/api/docs/guides/batch)
 unless there is a reason not to. It is half the price. A batch can take up to
-24 hours, though one-image tests came back in under two minutes. 2.6 did not
-support it at launch, so the two scripts, `generate-art.py` and `apps/docs/scripts/generate-feature-art.py`,
-still send synchronous requests. A batch is a JSONL file with one request per
-line, and each file holds one model and one endpoint:
+24 hours, though one-image tests came back in under two minutes. The two
+scripts, `generate-art.py` and `apps/docs/scripts/generate-feature-art.py`, do
+this and wait for the result. One that is stopped picks its batch up again on
+the next run, and `--sync` skips the batch when you cannot wait. For anything
+else, a batch is a JSONL file with one request per line, and each file holds
+one model and one endpoint:
 
 ```json
 {"custom_id": "lemon", "method": "POST", "url": "/v1/images/generations", "body": {"model": "gpt-image-2.6-sunburst", "prompt": "...", "size": "1024x1024", "quality": "low", "background": "transparent", "output_format": "png"}}
