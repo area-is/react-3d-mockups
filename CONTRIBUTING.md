@@ -152,8 +152,8 @@ already committed were made with GPT Image 2.5 and do not need regenerating.
 
 Send requests through the [Batch API](https://developers.openai.com/api/docs/guides/batch)
 unless there is a reason not to. It is half the price. A batch can take up to
-24 hours, though one-image tests came back in under two minutes. The two
-scripts, `generate-art.py` and `apps/docs/scripts/generate-feature-art.py`, do
+24 hours: one-image tests took under two minutes for a new picture and 22 for
+an edit, so a quiet batch is not a stuck one. The two scripts, `generate-art.py` and `apps/docs/scripts/generate-feature-art.py`, do
 this and wait for the result. One that is stopped picks its batch up again on
 the next run, and `--sync` skips the batch when you cannot wait. For anything
 else, a batch is a JSONL file with one request per line, and each file holds
