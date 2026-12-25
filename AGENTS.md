@@ -3,6 +3,14 @@
 [CONTRIBUTING.md](CONTRIBUTING.md) covers how this repo works. The docs app has
 its own [`apps/docs/AGENTS.md`](apps/docs/AGENTS.md) as well.
 
+## Pull requests
+
+Always give the user the preview URL once it is available. Cloudflare builds
+the docs site for every push to a pull request, and a bot comments on the PR
+when the build succeeds. Share the "Pull Request/Branch Preview URL" from that
+comment: it stays the same and follows each new push. If the build fails, say
+so and link to it instead.
+
 ## Generating images
 
 Make every generated image with OpenAI's GPT Image 2.6:
